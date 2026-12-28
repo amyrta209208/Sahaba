@@ -5,7 +5,7 @@ with an English option. It is the `public/` folder: plain files, with no build
 step, database or keys. Vercel serves it as set in `vercel.json`.
 
 - `public/apps/<id>/` holds each app's own files. `quraysh` is the map of the
-  clans of Quraysh and Madinah.
+  clans of Quraysh and Madinah. `taqrib` is Ibn Hajar's Taqrib al-Tahdhib.
 - `apps.json` lists the apps in the sidebar. After changing it, run
   `python3 tools/pages.py`, which writes the public page of each app.
 - `public/shell.css` and `public/shell.js` are the sidebar.
@@ -18,3 +18,7 @@ To see it on your own computer: `python3 -m http.server -d public`, then open
 http://localhost:8000.
 
 The fonts, Alexandria and IBM Plex Sans Arabic, are under the SIL Open Font License.
+
+The text of Taqrib al-Tahdhib is from the [OpenITI](https://github.com/OpenITI/0875AH)
+corpus (the 1406 AH Dar al-Rashid edition). In `public/apps/taqrib/`, `people.json` holds
+what a script read out of each entry and `text.json` holds the entries themselves.

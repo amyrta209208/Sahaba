@@ -12,7 +12,7 @@
   {
     "id": "taqrib",
     "path": "/taqrib/",
-    "ready": false,
+    "ready": true,
     "ar": "تقريب التهذيب",
     "en": "Taqrib al-Tahdhib",
     "title": "تقريب التهذيب",
