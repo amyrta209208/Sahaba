@@ -27,3 +27,7 @@ Paste a hadith into the Taqrib app and `chain.js` finds each narrator. `links.js
 who narrated from whom, read by a script from the OpenITI copy of al-Mizzi's Tahdhib
 al-Kamal. A computer matches the names, so the page shows other candidates when a name is
 unclear.
+
+`life.json` feeds the page on teachers, students and timelines. Its sentences are quoted
+word for word, with volume and page, from the OpenITI copies of Tahdhib al-Kamal and of
+al-Dhahabi's Siyar A'lam al-Nubala'. A script collected them; no scholar has reviewed them.
