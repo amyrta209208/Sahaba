@@ -431,7 +431,9 @@ const call=p=>p.aka.split('،')[0]||(!p.id.endsWith('b')&&NICK[p.n])||short(p)
 const FAME=['6425','6296','2451','96','5727','8633']
 const ntHash=()=>'net'+(ntMe>=0?'-'+P[ntMe].id:'')
 const ntLoad=()=>ntReady=ntReady||Promise.all([kLoad(),fetch('life.json').then(r=>{if(!r.ok)throw 0;return r.json()})]).then(([k,l])=>{NK=k.from;LIFE=l.people;NEB=new Set(l.prophet);TO=P.map(()=>[]);NK.forEach((a,i)=>a.forEach(j=>TO[j].push(i)));DEG=NK.map((a,i)=>a.length+TO[i].length);ntFail=false}).catch(e=>{ntReady=null;ntFail=true;throw e})
-const known=a=>[...a].sort((x,y)=>DEG[y]-DEG[x]||x-y)
+// best known first, and people of his own generation, who often narrate from each other, after them
+const known=(a,i,up)=>{const g=P[i].g,peer=j=>g&&P[j].g&&(up?P[j].g>=g:P[j].g<=g)?1:0;return[...a].sort((x,y)=>peer(x)-peer(y)||DEG[y]-DEG[x]||x-y)}
+const elders=i=>{const a=known(NK[i],i,true),e=a.filter(j=>!P[i].g||!P[j].g||P[j].g<P[i].g);return e.length?e:a}
 function short(p){const w=p.t.split(' ');let n=0,k=0;for(;k<w.length;k++)if(w[k]==='بن'||w[k]==='بنت'){if(++n===3)break}return w.slice(0,Math.min(k,8)).join(' ')}
 function ntShow(i){const fresh=!ntOn;ntOn=true;$('#nt').classList.add('on');if(i===undefined)i=-1;if(i!==ntMe||fresh){if(i!==ntMe||ntSel<0)ntSel=i;ntMe=i;ntUp=false;ntDraw();$('#nm').scrollTop=0}
  if(!LIFE)ntLoad().then(()=>ntOn&&ntDraw(),()=>ntOn&&ntDraw());if(fresh&&i<0&&matchMedia('(hover:hover)').matches)$('#ni').focus()}
@@ -439,7 +441,7 @@ function ntHide(){ntOn=false;$('#nt').classList.remove('on')}
 $('#no').onclick=()=>{location.hash='net'}
 const row=(i,at)=>{const p=P[i];return`<button class="pn" ${at}><i style="background:${COL[p.r]}"></i><span><b>${ar(at.includes('data-l')?call(p):short(p)+(call(p)!==short(p)?' ('+call(p)+')':''))}</b><small>${p.y?t('ت ','d. ')+died(p):p.g?t('الطبقة '+GEN[p.g][0],GEN[p.g][1]+' generation'):''}</small></span></button>`}
 const chip=i=>`<button data-l="${i}"><i style="background:${COL[P[i].r]}"></i>${ar(call(P[i]))}</button>`
-function side(a,neb){return`<ul class="tw">${neb?`<li><div class="pn"><i style="background:#1f6b4f"></i><span><b>${t('النبي ﷺ','The Prophet ﷺ')}</b></span></div></li>`:''}${known(a).map(i=>`<li>${row(i,`data-l="${i}" aria-pressed="${i===ntSel}"`)}</li>`).join('')}</ul>`}
+function side(a,up,neb){return`<ul class="tw">${neb?`<li><div class="pn"><i style="background:#1f6b4f"></i><span><b>${t('النبي ﷺ','The Prophet ﷺ')}</b></span></div></li>`:''}${known(a,ntMe,up).map(i=>`<li>${row(i,`data-l="${i}" aria-pressed="${i===ntSel}"`)}</li>`).join('')}</ul>`}
 function ntDraw(){$('#nt').ariaLabel=t('الشيوخ والتلاميذ','Teachers and students');const p=P[ntMe]
  let h=`<div class="ht"><h2>${t('الشيوخ والتلاميذ','Teachers and students')}</h2><button class="b" id="nx" aria-label="${t('إغلاق','Close')}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div id="ns" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="ni" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-controls="nl" aria-expanded="false" placeholder="${t('اكتب اسم الراوي','Type a name in Arabic')}" aria-label="${t('اكتب اسم الراوي','Type a name in Arabic')}"><div id="nl" role="listbox"></div></div>`
@@ -447,9 +449,9 @@ function ntDraw(){$('#nt').ariaLabel=t('الشيوخ والتلاميذ','Teache
  else{h+=`<div class="me"><button data-l="${ntMe}"><i style="background:${COL[p.r]}"></i><b>${ar(p.t)}</b><small>${mini(ntMe)}</small></button></div>`
   if(!LIFE)h+=`<p class="hm" style="text-align:center">${ntFail?t('تعذر تحميل البيانات. تحقق من الاتصال ثم أعد المحاولة.','The data could not be loaded. Check your connection and try again.'):t('لحظة…','One moment…')}</p>`
   else{const a=NK[ntMe],b=TO[ntMe],neb=NEB.has(ntMe);h+=`<svg class="fk" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V14M25 34V20Q25 14 31 14H69Q75 14 75 20V34"/></svg>
-<div class="sd"><div><h3>${t('الشيوخ','Heard from')} <span>${num(a.length+(neb?1:0))}</span><small>${t('من روى عنهم','teachers')}</small></h3>${a.length||neb?side(a,neb):`<p class="hn" style="text-align:center">${t('لم أجد له قائمة شيوخ في النسخة الرقمية.','No list of teachers found in the digital copy.')}</p>`}</div>
-<div><h3>${t('التلاميذ','Heard by')} <span>${num(b.length)}</span><small>${t('من رووا عنه','students')}</small></h3>${b.length?side(b):`<p class="hn" style="text-align:center">${t('لم أجد له تلاميذ في النسخة الرقمية.','No students found in the digital copy.')}</p>`}</div></div>
-<p class="hn">${t('الأسماء من قوائم المزي في «تهذيب الكمال»، والأشهر أولًا. وقد يروي الرجل عمن لم يسمع منه مباشرة. طابق الأسماءَ برنامجٌ وقد يخطئ.','The names are from the lists in al-Mizzi’s Tahdhib al-Kamal, best known first. A person sometimes narrates from someone without hearing them directly. A program matched the names and can be wrong.')}</p>`}}
+<div class="sd"><div><h3>${t('الشيوخ','Heard from')} <span>${num(a.length+(neb?1:0))}</span><small>${t('من روى عنهم','teachers')}</small></h3>${a.length||neb?side(a,true,neb):`<p class="hn" style="text-align:center">${t('لم أجد له قائمة شيوخ في النسخة الرقمية.','No list of teachers found in the digital copy.')}</p>`}</div>
+<div><h3>${t('التلاميذ','Heard by')} <span>${num(b.length)}</span><small>${t('من رووا عنه','students')}</small></h3>${b.length?side(b,false):`<p class="hn" style="text-align:center">${t('لم أجد له تلاميذ في النسخة الرقمية.','No students found in the digital copy.')}</p>`}</div></div>
+<p class="hn">${t('الأسماء من قوائم المزي في «تهذيب الكمال»، والأشهر أولًا ثم الأقران. وقد يروي الرجل عمن لم يسمع منه مباشرة. طابق الأسماءَ برنامجٌ وقد يخطئ.','The names are from the lists in al-Mizzi’s Tahdhib al-Kamal, best known first, then people of the same generation. A person sometimes narrates from someone without hearing them directly. A program matched the names and can be wrong.')}</p>`}}
  $('#nm').innerHTML=h;tlDraw()}
 const LAB={b:['الولادة','Born'],d:['الوفاة','Died'],o:['ولاية','Office'],m:['سماع ولقاء','Learning and meeting'],j:['سفر','Journey'],t:['حدث','Event']}
 function lab(e){const q=norm(e[2]);if(e[0]==='j'||e[0]==='t'){if(/(^| )[وف]?(اسلم|اسلامه)( |$)/.test(q))return t('الإسلام','Became Muslim');if(/(^| )[وف]?(حج|حججت|حججنا|حاجا)( |$)/.test(q))return t('الحج','Hajj');if(/اختلط|تغير/.test(q))return t('تغير الحفظ','Memory changed');if(/تزوجها|بني بها|دخل بها/.test(q))return t('الزواج','Marriage');if(/بويع/.test(q))return t('البيعة','Pledge of allegiance')}return t(...LAB[e[0]])}
@@ -465,7 +467,7 @@ function tlDraw(){const T=$('#tl'),i=ntSel;if(i<0||!P[i]){T.innerHTML='';return}
  if(p.y){const s=D.find(e=>e[1]===p.y);R.push({y:p.y,o:3,c:'#26211a',h:`<b>${t('الوفاة','Died')}${p.q?` <span class="k" style="font-weight:400">(${died(p)})</span>`:''}</b>${s?quote(s):`<p class="qs">${t(`التقريب، رقم ${yr(p.n)}`,`Taqrib, no. ${p.n}`)}</p>`}`})}
  for(const e of D)if(e[1]!==p.y)R.push({y:e[1],o:2,c:'#8a7f70',h:`<b>${p.y?t('قول آخر في الوفاة','Another date of death'):t('الوفاة','Died')}</b>${quote(e)}`})
  // the deaths of the best known teachers, from the Taqrib, to place the life among them
- const te=known(NK[i]),lo=born||(dy?dy-70:0)
+ const te=elders(i),lo=born||(dy?dy-70:0)
  for(const j of te.filter(j=>P[j].y&&!P[j].q&&dy&&P[j].y<=dy&&P[j].y>lo+5).slice(0,6))R.push({y:P[j].y,o:1.5,t:1,c:COL[P[j].r],h:`<button data-l="${j}">${t('وفاة شيخه ','Death of the teacher ')}<u>${ar(call(P[j]))}</u></button>`})
  R.sort((a,b)=>a.y-b.y||a.o-b.o)
  if(p.y||born)h+=`<p class="lf">${born?`<span>${yr(born)}</span>`:''}${born&&dy?'<span>–</span>':''}${dy?`<span>${born?yr(dy):t('ت ','d. ')+yr(dy)}</span>`:''}<small>${ah}${born&&dy&&one&&!p.q?' · '+t(`العمر نحو ${yr(dy-born)} سنة`,`about ${dy-born} years`):''}</small></p>`
