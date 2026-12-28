@@ -102,18 +102,16 @@ header{grid-template-columns:1fr auto;padding:8px 12px 0;gap:6px 8px}#top{grid-c
 .al{display:grid;gap:4px;margin:6px 0 0}.al button{display:grid;grid-template-columns:14px 1fr;gap:10px;align-items:center;text-align:start;min-height:44px;padding:6px 12px;background:var(--card);border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);font-size:15px;line-height:1.45}.al i{width:14px;height:14px;border-radius:50%}.al small{color:var(--mut);font-size:13px}
 @media(min-width:1100px){body.hc #hb{margin-inline-start:440px;margin-inline-end:24px}}
 #nt{position:fixed;inset:0;background:var(--bg);z-index:4;visibility:hidden;opacity:0;transition:opacity .22s,visibility .22s;display:grid;grid-template-columns:1fr 410px}#nt.on{visibility:visible;opacity:1}
-#nm{isolation:isolate;z-index:0;overflow-y:auto;overscroll-behavior:contain;padding:16px 24px 40px}#nm>*{max-width:900px;margin-inline:auto}
+#nm{isolation:isolate;z-index:0;position:relative;overflow:hidden}#nh{position:absolute;inset:0 0 auto;z-index:2;padding:16px 24px 14px;background:linear-gradient(#fbf7ee 78%,#fbf7ee00);pointer-events:none}#nh>*{max-width:900px;margin-inline:auto;pointer-events:auto}
+#nt .ht div{display:flex;gap:8px}#nb{gap:7px;grid-auto-flow:column}#nt .ht #nb{padding:0 15px}
+#tc{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}#tc.g{cursor:grabbing}#tc.p{cursor:pointer}
+#nw{position:absolute;inset:0;overflow-y:auto;padding:140px 24px 30px}#nw>*{max-width:900px;margin-inline:auto}
 #nt .ht .b{padding:0;flex:none}
 #ns{position:relative;margin-top:12px}#ns>svg{position:absolute;inset-inline-start:17px;top:15px;color:var(--mut);pointer-events:none}
 #ni{width:100%;height:50px;border:1.5px solid #d8cbb1;border-radius:25px;background:var(--card);padding:0 48px;font-size:17px}#ni:focus{outline:0;border-color:#26211a;box-shadow:0 0 0 3px #26211a1f}#ni::placeholder{color:#7d7364}#ni::-webkit-search-cancel-button{display:none}
 #nl{position:absolute;inset-inline:0;top:56px;z-index:2;background:var(--card);border-radius:22px;box-shadow:0 1px 2px #5a431f1f,0 18px 50px #5a431f2b;max-height:min(56vh,480px);overflow-y:auto;overscroll-behavior:contain;padding:6px;display:none}#nl.on{display:block}#nl p{margin:0;padding:12px 14px;color:var(--mut)}
 .pn{display:grid;grid-template-columns:14px 1fr;gap:0 11px;width:100%;text-align:start;align-items:center;padding:8px 10px;border-radius:14px;min-height:44px}.pn>i{width:14px;height:14px;border-radius:50%}.pn b{font-weight:500;font-size:15.5px;line-height:1.45;display:block}.pn small{display:block;color:var(--mut);font-size:13px;line-height:1.4}.pn[aria-pressed=true],.pn[aria-selected=true]{background:#efe4cf}
-.st0{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:18px 10px;margin-top:26px}.st0 button{display:grid;justify-items:center;gap:8px;font-weight:500;font-size:15.5px;line-height:1.4}.st0 i,.me i{width:76px;height:76px;border-radius:50%;transition:transform .2s}.st0 button:active i{transform:scale(.94)}
-.me{position:relative;display:grid;justify-items:center;text-align:center;margin:20px auto 0;width:100%}.me button{display:grid;justify-items:center;max-width:460px;border-radius:18px;padding:0 10px}.me b{font:600 20px/1.45 var(--h);margin-top:8px}.me small{color:var(--mut);font-size:14px;line-height:1.5}
-.sd{display:grid;grid-template-columns:1fr 1fr;gap:0 34px;margin-top:0;position:relative}
-.fk{display:block;width:100%;height:34px;color:#cdbfa5;margin-top:8px}.fk path{vector-effect:non-scaling-stroke;stroke-width:3}
-.sd h3{font-size:17px;color:var(--ink);margin:0;text-align:center}.sd h3 small{display:block;font:400 13px/1.5 "IBM Plex Sans Arabic",sans-serif;color:var(--mut)}
-.tw{position:relative;margin:8px 0 0;padding:0;list-style:none}.tw li{position:relative;padding-inline-start:16px}.tw li::before{content:'';position:absolute;inset-inline-start:0;top:0;bottom:0;border-inline-start:3px solid #e2d6bd}.tw li:last-child::before{bottom:auto;height:24px}.tw li::after{content:'';position:absolute;inset-inline-start:0;top:22px;width:20px;border-top:3px solid #e2d6bd}.tw li>*{position:relative;z-index:1}
+.st0{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:18px 10px;margin-top:26px}.st0 button{display:grid;justify-items:center;gap:8px;font-weight:500;font-size:15.5px;line-height:1.4}.st0 i{width:76px;height:76px;border-radius:50%;transition:transform .2s}.st0 button:active i{transform:scale(.94)}
 #tl{border-inline-start:1px solid var(--line);background:var(--card);overflow-y:auto;overscroll-behavior:contain;padding:20px 22px 40px}#tl:empty{visibility:hidden}
 #tl h2{font-size:20px}.lf{display:flex;align-items:baseline;gap:10px;margin:12px 0 0;font:600 25px/1.3 var(--h)}.lf small{font:400 14px/1.4 "IBM Plex Sans Arabic",sans-serif;color:var(--mut)}.lf span{white-space:nowrap}
 #tl .ti{font-size:14.5px;padding:3px 12px}.tb{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}.tb .b{box-shadow:none;background:#f1e8d6;font-size:14px;padding:0 14px}.tb .b.go{background:#26211a;color:#fff8ea}
@@ -126,9 +124,9 @@ header{grid-template-columns:1fr auto;padding:8px 12px 0;gap:6px 8px}#top{grid-c
 #tl h3{color:var(--ink);font-size:15.5px;margin:24px 0 4px}.un{border-inline-start:3px solid #e2d6bd;padding-inline-start:14px;margin:12px 0 0}
 #th{display:none}
 @media(hover:hover){.pn:hover,.cp button:hover{background:#efe4cf}}
-@media(max-width:900px){#nt{display:block}#nm{position:absolute;inset:0;padding:12px 12px 110px}.sd{gap:0 8px}.pn{padding:7px 6px;gap:0 8px}.tw li{padding-inline-start:10px}.tw li::after{width:12px}.pn b{font-size:14.5px}.pn small{font-size:12.5px}.pn>i,.pn{--d:12px}
+@media(max-width:900px){#nt{display:block}#nm{position:absolute;inset:0}#nh{padding:10px 12px 12px}#nw{padding:130px 12px 20px}#ny,#nu,#nb span{display:none}#nt .ht #nb{padding:0}#nt .ht h2{font-size:18px}
 #tl{position:absolute;z-index:2;inset-inline:0;bottom:0;height:min(66%,620px);border:0;border-radius:26px 26px 0 0;box-shadow:0 -1px 2px #5a431f1f,0 -14px 44px #5a431f30;padding:0 18px calc(30px + env(safe-area-inset-bottom,0px));transform:translateY(calc(100% - 66px - env(safe-area-inset-bottom,0px)));transition:transform .35s cubic-bezier(.2,.9,.25,1);overflow:hidden}#tl.up{transform:none;overflow-y:auto}#tl:empty{display:none}
-#th{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;background:var(--card);z-index:3;width:calc(100% + 36px);margin-inline:-18px;padding:0 18px;height:66px;font:600 16px/1.35 var(--h);text-align:start}#th span:first-child{overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}#th em{font-style:normal;flex:none;display:flex;align-items:center;gap:6px;background:#26211a;color:#fff8ea;border-radius:20px;padding:0 14px;height:40px;font-size:14px;font-weight:500}#th svg{width:16px;height:16px;transition:transform .3s}#tl.up #th svg{transform:rotate(180deg)}#tl>h2{display:none}}
+#th{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;background:var(--card);z-index:3;width:calc(100% + 36px);margin-inline:-18px;padding:0 18px;height:66px;font:600 16px/1.35 var(--h);text-align:start}#th small{display:block;font:400 13.5px/1.4 "IBM Plex Sans Arabic",sans-serif;color:var(--mut)}#th span:first-child b{font-weight:600;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}#th em{font-style:normal;flex:none;display:flex;align-items:center;gap:6px;background:#26211a;color:#fff8ea;border-radius:20px;padding:0 14px;height:40px;font-size:14px;font-weight:500}#th svg{width:16px;height:16px;transition:transform .3s}#tl.up #th svg{transform:rotate(180deg)}#tl>h2{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <canvas id="v" tabindex="0"></canvas>
@@ -336,7 +334,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#res').classList.conta
 const panel=(h,gp)=>{const p=$('#p');p.classList.toggle('gp',!!gp);p.innerHTML=`<button id="x" aria-label="${t('إغلاق','Close')}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`+h;p.scrollTop=0;p.classList.add('on');document.body.classList.toggle('hc',hdOn)}
 function shut(){$('#p').classList.remove('on');document.body.classList.remove('hc');cur=-1;draw()}
 function close(){shut();const h=hdOn?'hadith':ntOn?ntHash():'';if(location.hash.slice(1)!==h)location.hash=h}
-$('#p').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='x')close();else if(b.dataset.n){ntSel=-1;location.hash='net-'+b.dataset.n}else if(b.dataset.o)open(+b.dataset.o);else if(b.id==='cp'){const p=P[cur];navigator.clipboard.writeText(`${TX[cur]}\n(${'تقريب التهذيب'}، ابن حجر العسقلاني، رقم ${p.n}، ص ${p.pg})`).then(()=>b.textContent=t('نُسخ','Copied'),()=>b.textContent=t('تعذر النسخ','Could not copy'))}}
+$('#p').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='x')close();else if(b.dataset.n)location.hash='net-'+b.dataset.n;else if(b.dataset.o)open(+b.dataset.o);else if(b.id==='cp'){const p=P[cur];navigator.clipboard.writeText(`${TX[cur]}\n(${'تقريب التهذيب'}، ابن حجر العسقلاني، رقم ${p.n}، ص ${p.pg})`).then(()=>b.textContent=t('نُسخ','Copied'),()=>b.textContent=t('تعذر النسخ','Could not copy'))}}
 function open(i){location.hash==='#'+P[i].id?show(i):location.hash=P[i].id}
 function show(i){cur=i;card(i);toPoint(X1[i],Y1[i],Math.max(Math.min(S,11),W<761?6.5:7.5))}
 function route(){const h=location.hash.slice(1),i=byId.get(h);if(i!==undefined)return show(i);if(cur>=0)shut();if(h==='hadith')hdShow();else if(hdOn)hdHide();if(/^net/.test(h))ntShow(byId.get(h.slice(4)));else if(ntOn)ntHide()}
@@ -424,9 +422,9 @@ $('#hd').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.d
 const redraw=()=>{HT=$('#ha').value;$('#hz').innerHTML=chains()}
 
 // ---- teachers, students and the timeline of a life
-let ntOn=false,ntMe=-1,ntSel=-1,ntUp=false,NK=null,LIFE=null,NEB=null,TO=null,DEG=null,ntFail=false,ntReady=null,nHits=[],nSel=0
+let ntOn=false,ntMe=-1,ntTrail=[],ntUp=false,NK=null,LIFE=null,NEB=null,TO=null,DEG=null,ntFail=false,ntReady=null,nHits=[],nSel=0
 // names people know them by, where the entry's own first words do not say it
-const NICK={5401:'أبو نعيم الفضل بن دكين',5065:'أبو إسحاق السبيعي',2977:'أبو عاصم النبيل',5841:'أبو معاوية الضرير',1487:'أبو أسامة',2550:'أبو داود الطيالسي',416:'ابن علية',4199:'أبو عامر العقدي',6291:'أبو الزبير المكي',7301:'أبو الوليد الطيالسي',6082:'ابن أبي ذئب',7557:'يحيى بن سعيد القطان',7559:'يحيى بن سعيد الأنصاري',3591:'ابن أبي الدنيا',4119:'الدراوردي',2575:'سليمان التيمي',1544:'حميد الطويل',605:'أيوب السختياني',7817:'يعقوب بن سفيان الفسوي',4064:'عبد الرزاق الصنعاني',2321:'سعيد المقبري',4513:'عثمان بن أبي شيبة',6875:'مكحول',2365:'ابن أبي عروبة',2787:'شريك القاضي'}
+const NICK={6425:'مالك بن أنس',2451:'سفيان بن عيينة',2790:'شعبة بن الحجاج',7414:'وكيع بن الجراح',565:'أنس بن مالك',4753:'علي بن أبي طالب',4888:'عمر بن الخطاب',8633:'عائشة بنت أبي بكر',3499:'عبد الله بن عمرو بن العاص',871:'جابر بن عبد الله',2396:'سعيد بن المسيب',4561:'عروة بن الزبير',5684:'الليث بن سعد',7651:'يحيى بن معين',4018:'عبد الرحمن بن مهدي',7789:'يزيد بن هارون',1498:'حماد بن زيد',1499:'حماد بن سلمة',5401:'أبو نعيم الفضل بن دكين',5065:'أبو إسحاق السبيعي',2977:'أبو عاصم النبيل',5841:'أبو معاوية الضرير',1487:'أبو أسامة',2550:'أبو داود الطيالسي',416:'ابن علية',4199:'أبو عامر العقدي',6291:'أبو الزبير المكي',7301:'أبو الوليد الطيالسي',6082:'ابن أبي ذئب',7557:'يحيى بن سعيد القطان',7559:'يحيى بن سعيد الأنصاري',3591:'ابن أبي الدنيا',4119:'الدراوردي',2575:'سليمان التيمي',1544:'حميد الطويل',605:'أيوب السختياني',7817:'يعقوب بن سفيان الفسوي',4064:'عبد الرزاق الصنعاني',2321:'سعيد المقبري',4513:'عثمان بن أبي شيبة',6875:'مكحول',2365:'ابن أبي عروبة',2787:'شريك القاضي'}
 const call=p=>p.aka.split('،')[0]||(!p.id.endsWith('b')&&NICK[p.n])||short(p)
 const FAME=['6425','6296','2451','96','5727','8633']
 const ntHash=()=>'net'+(ntMe>=0?'-'+P[ntMe].id:'')
@@ -435,31 +433,105 @@ const ntLoad=()=>ntReady=ntReady||Promise.all([kLoad(),fetch('life.json').then(r
 const known=(a,i,up)=>{const g=P[i].g,peer=j=>g&&P[j].g&&(up?P[j].g>=g:P[j].g<=g)?1:0;return[...a].sort((x,y)=>peer(x)-peer(y)||DEG[y]-DEG[x]||x-y)}
 const elders=i=>{const a=known(NK[i],i,true),e=a.filter(j=>!P[i].g||!P[j].g||P[j].g<P[i].g);return e.length?e:a}
 function short(p){const w=p.t.split(' ');let n=0,k=0;for(;k<w.length;k++)if(w[k]==='بن'||w[k]==='بنت'){if(++n===3)break}return w.slice(0,Math.min(k,8)).join(' ')}
-function ntShow(i){const fresh=!ntOn;ntOn=true;$('#nt').classList.add('on');if(i===undefined)i=-1;if(i!==ntMe||fresh){if(i!==ntMe||ntSel<0)ntSel=i;ntMe=i;ntUp=false;ntDraw();$('#nm').scrollTop=0}
+function ntShow(i){const fresh=!ntOn;ntOn=true;$('#nt').classList.add('on');if(i===undefined)i=-1
+ if(fresh)ntTrail=[];if(i!==ntMe||fresh){if(i<0)ntTrail=[];else if(ntTrail.at(-2)===i)ntTrail.pop();else ntTrail.push(i);ntMe=i;if(fresh||i<0)ntUp=false;ntDraw()}
  if(!LIFE)ntLoad().then(()=>ntOn&&ntDraw(),()=>ntOn&&ntDraw());if(fresh&&i<0&&matchMedia('(hover:hover)').matches)$('#ni').focus()}
 function ntHide(){ntOn=false;$('#nt').classList.remove('on')}
 $('#no').onclick=()=>{location.hash='net'}
-const row=(i,at)=>{const p=P[i];return`<button class="pn" ${at}><i style="background:${COL[p.r]}"></i><span><b>${ar(at.includes('data-l')?call(p):short(p)+(call(p)!==short(p)?' ('+call(p)+')':''))}</b><small>${p.y?t('ت ','d. ')+died(p):p.g?t('الطبقة '+GEN[p.g][0],GEN[p.g][1]+' generation'):''}</small></span></button>`}
+const row=(i,at)=>{const p=P[i];return`<button class="pn" ${at}><i style="background:${COL[p.r]}"></i><span><b>${ar(short(p)+(call(p)!==short(p)?' ('+call(p)+')':''))}</b><small>${p.y?t('ت ','d. ')+died(p):p.g?t('الطبقة '+GEN[p.g][0],GEN[p.g][1]+' generation'):''}</small></span></button>`}
 const chip=i=>`<button data-l="${i}"><i style="background:${COL[P[i].r]}"></i>${ar(call(P[i]))}</button>`
-function side(a,up,neb){return`<ul class="tw">${neb?`<li><div class="pn"><i style="background:#1f6b4f"></i><span><b>${t('النبي ﷺ','The Prophet ﷺ')}</b></span></div></li>`:''}${known(a,ntMe,up).map(i=>`<li>${row(i,`data-l="${i}" aria-pressed="${i===ntSel}"`)}</li>`).join('')}</ul>`}
-function ntDraw(){$('#nt').ariaLabel=t('الشيوخ والتلاميذ','Teachers and students');const p=P[ntMe]
- let h=`<div class="ht"><h2>${t('الشيوخ والتلاميذ','Teachers and students')}</h2><button class="b" id="nx" aria-label="${t('إغلاق','Close')}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+function ntDraw(){$('#nt').ariaLabel=t('الشيوخ والتلاميذ','Teachers and students');const p=P[ntMe],M=$('#nm'),X_='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+ if(!M.firstChild)M.innerHTML='<canvas id="tc"></canvas><div id="nw"></div><div id="nh"></div>'
+ $('#nh').innerHTML=`<div class="ht"><h2>${t('الشيوخ والتلاميذ','Teachers and students')}</h2><div>${p&&LIFE?`<button class="b" id="ny" aria-label="${t('تكبير','Zoom in')}"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="b" id="nu" aria-label="${t('تصغير','Zoom out')}"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="b" id="nf" aria-label="${t('عرض الشجرة كلها','Show the whole tree')}"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>`:''}${ntTrail.length>1?`<button class="b" id="nb" aria-label="${t('رجوع','Back')}"><svg viewBox="0 0 24 24"><path d="${L==='ar'?'M9 5l7 7-7 7':'M15 5l-7 7 7 7'}"/></svg><span>${t('رجوع','Back')}</span></button>`:''}<button class="b" id="nx" aria-label="${t('إغلاق','Close')}">${X_}</button></div></div>
 <div id="ns" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="ni" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-controls="nl" aria-expanded="false" placeholder="${t('اكتب اسم الراوي','Type a name in Arabic')}" aria-label="${t('اكتب اسم الراوي','Type a name in Arabic')}"><div id="nl" role="listbox"></div></div>`
- if(!p)h+=`<div class="st0">${FAME.filter(n=>byId.has(n)).map(n=>{const i=byId.get(n),q=P[i];return`<button data-g="${i}"><i style="background:${COL[q.r]}"></i>${ar(call(q))}</button>`}).join('')}</div>`
- else{h+=`<div class="me"><button data-l="${ntMe}"><i style="background:${COL[p.r]}"></i><b>${ar(p.t)}</b><small>${mini(ntMe)}</small></button></div>`
-  if(!LIFE)h+=`<p class="hm" style="text-align:center">${ntFail?t('تعذر تحميل البيانات. تحقق من الاتصال ثم أعد المحاولة.','The data could not be loaded. Check your connection and try again.'):t('لحظة…','One moment…')}</p>`
-  else{const a=NK[ntMe],b=TO[ntMe],neb=NEB.has(ntMe);h+=`<svg class="fk" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V14M25 34V20Q25 14 31 14H69Q75 14 75 20V34"/></svg>
-<div class="sd"><div><h3>${t('الشيوخ','Heard from')} <span>${num(a.length+(neb?1:0))}</span><small>${t('من روى عنهم','teachers')}</small></h3>${a.length||neb?side(a,true,neb):`<p class="hn" style="text-align:center">${t('لم أجد له قائمة شيوخ في النسخة الرقمية.','No list of teachers found in the digital copy.')}</p>`}</div>
-<div><h3>${t('التلاميذ','Heard by')} <span>${num(b.length)}</span><small>${t('من رووا عنه','students')}</small></h3>${b.length?side(b,false):`<p class="hn" style="text-align:center">${t('لم أجد له تلاميذ في النسخة الرقمية.','No students found in the digital copy.')}</p>`}</div></div>
-<p class="hn">${t('الأسماء من قوائم المزي في «تهذيب الكمال»، والأشهر أولًا ثم الأقران. وقد يروي الرجل عمن لم يسمع منه مباشرة. طابق الأسماءَ برنامجٌ وقد يخطئ.','The names are from the lists in al-Mizzi’s Tahdhib al-Kamal, best known first, then people of the same generation. A person sometimes narrates from someone without hearing them directly. A program matched the names and can be wrong.')}</p>`}}
- $('#nm').innerHTML=h;tlDraw()}
+ $('#nw').hidden=!!p&&!!LIFE;$('#tc').hidden=!p||!LIFE
+ $('#nw').innerHTML=!p?`<div class="st0">${FAME.filter(n=>byId.has(n)).map(n=>{const i=byId.get(n),q=P[i];return`<button data-g="${i}"><i style="background:${COL[q.r]}"></i>${ar(call(q))}</button>`}).join('')}</div>`:LIFE?'':`<p class="hm" style="text-align:center">${ntFail?t('تعذر تحميل البيانات. تحقق من الاتصال ثم أعد المحاولة.','The data could not be loaded. Check your connection and try again.'):t('لحظة…','One moment…')}</p>`
+ tlDraw();if(p&&LIFE)grow();else TR=null}
+
+// ---- the tree: teachers above, the person in the middle, students below, drawn like the family trees of the clans map
+let TR=null,tw=0,th=0,tk=1,tC={s:1,x:0,y:0},tF=null,tA=0,tOld=new Map,tPend=0
+const PRO=-7
+function sprout(i,pin){const sm=innerWidth<=900,CW=sm?112:132,CH=sm?98:102,G=sm?8:14,K=[],Ls=[],near=[],pills=[],dirn=L==='ar'?1:-1
+ K.push({i,x:0,y:0,w:sm?190:204,h:sm?112:118,me:1});const half=K[0].h/2
+ const side=(list,d,neb,label)=>{const n=list.length,tot=n+(neb?1:0);if(!tot)return
+  pills.push({x:0,y:d*(half+26),w:sm?128:140,h:34,s:label+' '+num(tot),d})
+  const base=(sm?4:6)*(CW+G)+24,rows=[];let at=0
+  const tier=(k,max,wide)=>{const per=Math.max(2,2*Math.floor((wide-20)/((CW+G)*k)/2));for(let q=0;q<max&&at<n;q++){rows.push({k,a:list.slice(at,at+per)});at+=per}}
+  tier(1,2,base);tier(.76,3,base);tier(.58,1e3,Math.max(base,Math.min(3000,Math.sqrt((n-at)*(CW+G)*.58*(CH*.58+34)*(sm?1.5:3)))))
+  let y=d*(half+48),far=0
+  rows.forEach((w,q)=>{const k=w.k,h=CH*k,bus=y+d*4,cy=bus+d*(15+h/2),last=q===rows.length-1&&!neb,m=w.a.length,cell=(CW+G)*k,xs=[]
+   w.a.forEach((j,z)=>{const x=dirn*(last?((z%2?-1:1)*Math.ceil(z/2)*cell-(m%2?0:-cell/2)):(z%2?-1:1)*(10+cell/2+(z>>1)*cell));xs.push(x);K.push({i:j,x,y:cy,w:CW*k,h,k,pin:j===pin})})
+   const e=cy-d*h/2,lo=Math.min(...xs),hi=Math.max(...xs);for(const x of xs)Ls.push(x===lo&&x<0||x===hi&&x>0?[[0,bus],[x,bus],[x,e]]:[[x,bus],[x,e]]);far=bus
+   if(q<2)near.push([lo-CW*k/2,cy-h/2,hi+CW*k/2,cy+h/2]);y=cy+d*(h/2+14+8*k)})
+  if(neb){const w=sm?190:204,cy=y+d*(15+50);K.push({i:PRO,x:0,y:cy,w,h:100});far=cy-d*50;if(rows.length<4)near.push([-w/2,cy-50,w/2,cy+50])}
+  Ls.unshift([[0,d*half],[0,far]])}
+ const up=known(NK[i],i,true),dn=known(TO[i],i,false),first=a=>a.includes(pin)?[pin,...a.filter(j=>j!==pin)]:a
+ side(first(up),-1,NEB.has(i),t('الشيوخ','Teachers'));side(first(dn),1,false,t('التلاميذ','Students'))
+ const box=a=>[Math.min(...a.map(b=>b[0])),Math.min(...a.map(b=>b[1])),Math.max(...a.map(b=>b[2])),Math.max(...a.map(b=>b[3]))],me=[-K[0].w/2,-half,K[0].w/2,half]
+ return{me:i,K,Ls,pills,near:box([me,...near]),all:box(K.map(c=>[c.x-c.w/2,c.y-c.h/2,c.x+c.w/2,c.y+c.h/2])),byI:new Map(K.map(c=>[c.i,c]))}}
+const room=()=>{const h=$('#nh').offsetHeight||130;return{t:h-6,b:innerWidth<=900?78:14,l:10,r:10}}
+function frame(b,max){const o=room(),w=tw-o.l-o.r,h=th-o.t-o.b,s=Math.min(max,w/(b[2]-b[0]),h/(b[3]-b[1]));return{s,x:o.l+w/2-(b[0]+b[2])/2*s,y:o.t+h/2-(b[1]+b[3])/2*s}}
+function opening(){const w=frame(TR.all,1.12);if(w.s>.66)return w;return frame(TR.near,1.12)}
+function tSize(){const c=$('#tc');if(!c)return;tw=c.clientWidth;th=c.clientHeight;tk=Math.min(2.5,devicePixelRatio||1);c.width=tw*tk;c.height=th*tk}
+function grow(){tSize();const was=TR,now=performance.now();if(was&&was.me===ntMe&&was.L===L){tDraw();return}
+ const N_=sprout(ntMe,ntTrail.at(-2));N_.L=L;tOld=new Map;const c=was&&was.byI.get(ntMe)
+ if(c&&!still()){ // keep the pressed card where it is on the screen, then let the new tree settle round it
+  for(const k of was.K)tOld.set(k.i,[k.x-c.x,k.y-c.y,k.w/N_.K[0].w]);tC={s:tC.s,x:tC.x+c.x*tC.s,y:tC.y+c.y*tC.s};TR=N_;tFly(opening(),700)}
+ else{TR=N_;tC=opening();tF=null}
+ tA=now;tDraw()}
+const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches
+function tFly(c,ms){if(still())ms=0;if(!ms){tC=c;tF=null}else tF={a:performance.now(),ms,o:{...tC},c};tDraw()}
+function tZoom(k,x,y,ms){const s=Math.max(Math.min(frame(TR.all,1).s*.8,.3),Math.min(2.6,tC.s*k)),q=s/tC.s,c={s,x:x-(x-tC.x)*q,y:y-(y-tC.y)*q};if(ms)tFly(c,ms);else{tC=c;tF=null;tDraw()}}
+function tBound(){const b=TR.all,s=tC.s;tC.x=Math.max(60-b[2]*s,Math.min(tw-60-b[0]*s,tC.x));tC.y=Math.max(190-b[3]*s,Math.min(th-120-b[1]*s,tC.y))}
+function tDraw(){if(!tPend)tPend=requestAnimationFrame(tPaint)}
+const fitC=new Map
+function fitName(g,n,w,f,max){const key=n+w+f+max;let v=fitC.get(key);if(v)return v;v=fitLine(g,n,w,f,max);for(let a=n;v[1]<max*.86;){const b=a.replace(/ (?:بن|بنت) (?:(?!بن |بنت ).)*$/,'');if(b===a||!/ (?:بن|بنت) /.test(b))break;a=b;v=fitLine(g,a,w,f,max)}fitC.set(key,v);return v}
+function fitLine(g,n,w,f,max){let px=max,o;for(;px>9;px-=.5){g.font=f.replace('#',px);o=[];let a='';for(const q of n.split(' ')){const b=a?a+' '+q:q;if(a&&g.measureText(b).width>w){o.push(a);a=q}else a=b}o.push(a);if(o.length<3&&o.every(q=>g.measureText(q).width<=w))break}return[o.slice(0,2),px]}
+const NF='600 #px "IBM Plex Sans Arabic",sans-serif',SF='400 #px "IBM Plex Sans Arabic",sans-serif'
+function tPaint(now){tPend=0;const c=$('#tc');if(!TR||!c||!ntOn)return;let go=false;const g=c.getContext('2d')
+ if(tF){const k=Math.min(1,Math.max(0,(now-tF.a)/tF.ms)),e=io(k),{o,c:z}=tF;tC={s:o.s+(z.s-o.s)*e,x:o.x+(z.x-o.x)*e,y:o.y+(z.y-o.y)*e};if(k>=1){tC=z;tF=null}else go=true}
+ const m=still()?1:Math.min(1,Math.max(0,(now-tA)/650)),e=ease(m);if(m<1)go=true;const s=tC.s
+ g.setTransform(tk,0,0,tk,0,0);g.clearRect(0,0,tw,th);g.setTransform(tk*s,0,0,tk*s,tk*tC.x,tk*tC.y);const x0=-tC.x/s,y0=-tC.y/s,x1=x0+tw/s,y1=y0+th/s
+ g.strokeStyle='#cbb68c';g.lineWidth=Math.max(2.2,1/s);g.lineCap='round';g.globalAlpha=Math.max(0,(m-.45)/.55);g.beginPath()
+ for(const q of TR.Ls){g.moveTo(...q[0]);if(q[2]){g.arcTo(...q[1],...q[2],Math.min(12,Math.abs(q[1][0]-q[0][0]),Math.abs(q[2][1]-q[1][1])));g.lineTo(...q[2])}else g.lineTo(...q[1])}g.stroke()
+ const put=(n,x,y,px,f,col)=>{g.font=f.replace('#',px);g.fillStyle=col;g.fillText(n,x,y)};g.textAlign='center';g.textBaseline='middle';g.direction='rtl'
+ for(const k of TR.K){const o=tOld.get(k.i),K=k.k||1;let x=k.x,y=k.y,z=1,a=1;if(m<1){if(o){x=o[0]+(k.x-o[0])*e;y=o[1]+(k.y-o[1])*e}else{x=k.x*(.55+.45*e);y=k.y*(.55+.45*e);a=e}}
+  const w=k.w,h=k.h;if(x+w/2<x0||x-w/2>x1||y+h/2<y0||y-h/2>y1)continue
+  const p=k.i===PRO?null:P[k.i],R=20*K,dark=k.me||!p;g.globalAlpha=a
+  if(s*K>.3){g.fillStyle='#5a431f14';g.beginPath();g.roundRect(x-w/2+1,y-h/2+5*K,w-2,h,R);g.fill()}
+  g.fillStyle=!p?'#125c4c':k.me?'#26211a':'#fffdf8';g.strokeStyle=!p?'#125c4c':k.pin?'#b88f4d':k.i===tHov?'#b9a67c':'#e2d5ba';g.lineWidth=k.pin?4:1.8;g.beginPath();g.roundRect(x-w/2,y-h/2,w,h,R);g.fill();g.stroke()
+  const r=(k.me?15:12)*K,oy=y-h/2+(k.me?24:20)*K;g.fillStyle=p?COL[p.r]:'#fbf7ee';g.beginPath();g.arc(x,oy,r,0,TW);g.fill();if(!p){g.strokeStyle='#c79f5f';g.lineWidth=2.4;g.beginPath();g.arc(x,oy,r+4,0,TW);g.stroke()}else if(k.me){g.strokeStyle='#fff8ea';g.lineWidth=2;g.stroke()}
+  if(17*K*s<4.5)continue;const nm=p?call(p):t('النبي ﷺ','The Prophet ﷺ'),[l,px]=fitName(g,nm,(w-14*K)/K,NF,k.me||!p?21:17.5),lh=px*1.25*K,sub=p?(p.y?t('ت ','d. ')+died(p):p.g?t('الطبقة '+GEN[p.g][0],GEN[p.g][1]+' generation'):''):''
+  const top=oy+r,bot=y+h/2-7*K,sh=sub?16*K:0;let yy=(top+bot-sh)/2-(l.length-1)*lh/2+1;for(const q of l){put(q,x,yy,px*K,NF,dark?'#fff8ea':'#26211a');yy+=lh}
+  if(sub){g.direction=L==='ar'?'rtl':'ltr';put(sub,x,bot-7*K,13.5*K,SF,dark?'#d9c7a0':'#6d6456');g.direction='rtl'}}
+ g.globalAlpha=Math.max(0,(m-.45)/.55);g.direction=L==='ar'?'rtl':'ltr';for(const q of TR.pills){g.fillStyle='#8f6b2f';g.beginPath();g.roundRect(q.x-q.w/2,q.y-q.h/2,q.w,q.h,q.h/2);g.fill();put(q.s,q.x,q.y+1,17,NF,'#fff')}
+ g.globalAlpha=1;if(go)tDraw()}
+let tHov=-1;const tp=new Map;let tm0=0,tl0=0,tv=[0,0]
+function tHit(x,y){const a=(x-tC.x)/tC.s,b=(y-tC.y)/tC.s,on=(k,e)=>Math.abs(k.x-a)<=k.w/2+e&&Math.abs(k.y-b)<=k.h/2+e;return TR.pills.find(q=>on(q,4))||TR.K.find(k=>on(k,2))}
+const tXY=e=>{const r=$('#tc').getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
+$('#nm').addEventListener('pointerdown',e=>{if(e.target.id!=='tc'||!TR)return;e.target.setPointerCapture(e.pointerId);if(!tp.size){tm0=0;tv=[0,0]}tp.set(e.pointerId,tXY(e));tF=null;e.target.classList.add('g');$('#nl').classList.remove('on');$('#ni').blur()})
+$('#nm').addEventListener('pointermove',e=>{if(e.target.id!=='tc'||!TR)return;const o=tp.get(e.pointerId),[x,y]=tXY(e)
+ if(!o){if(e.pointerType==='mouse'){const h=tHit(x,y),i=h&&h.i!==undefined?h.i:-1;e.target.classList.toggle('p',!!h&&h.i!==PRO);if(i!==tHov){tHov=i;tDraw()}}return}
+ if(tp.size===1){const dx=x-o[0],dy=y-o[1];tm0+=Math.abs(dx)+Math.abs(dy);if(tm0>7){tC.x+=dx;tC.y+=dy;const n=performance.now(),q=Math.max(8,n-tl0);tv=[dx/q*16,dy/q*16];tl0=n;tBound();tDraw()}}
+ else{const q=[...tp].find(a=>a[0]!==e.pointerId)[1],a=Math.hypot(o[0]-q[0],o[1]-q[1]),b=Math.hypot(x-q[0],y-q[1]);tm0=99;tC.x+=(x-o[0])/2;tC.y+=(y-o[1])/2;if(a>0)tZoom(b/a,(x+q[0])/2,(y+q[1])/2)}
+ o[0]=x;o[1]=y})
+const tUp=e=>{if(!tp.delete(e.pointerId)||tp.size)return;$('#tc').classList.remove('g');if(e.type==='pointerup'&&tm0<=7&&TR){const [x,y]=tXY(e),h=tHit(x,y);if(!h||h.i===PRO)return
+  if(h.d){const a=TR.K.filter(k=>k.me||Math.sign(k.y)===h.d).map(c=>[c.x-c.w/2,c.y-c.h/2,c.x+c.w/2,c.y+c.h/2]);return tFly(frame([Math.min(...a.map(b=>b[0])),Math.min(...a.map(b=>b[1])),Math.max(...a.map(b=>b[2])),Math.max(...a.map(b=>b[3]))],1.12),600)}
+  if(h.me){if(innerWidth<=900){ntUp=true;tlDraw()}return}
+  if(17*(h.k||1)*tC.s<8)return tZoom(.8/tC.s,x,y,450);return ntGo(h.i)}
+ if(tm0>7&&tm0<9e9&&performance.now()-tl0<60&&Math.hypot(...tv)>2)(function f(){if(tp.size||tF||!TR)return;tv=[tv[0]*.93,tv[1]*.93];tC.x+=tv[0];tC.y+=tv[1];tBound();tDraw();if(Math.hypot(...tv)>.4)requestAnimationFrame(f)})()}
+$('#nm').addEventListener('pointerup',tUp);$('#nm').addEventListener('pointercancel',tUp)
+$('#nm').addEventListener('wheel',e=>{if(e.target.id!=='tc'||!TR)return;e.preventDefault();tZoom(Math.exp(-Math.max(-120,Math.min(120,e.deltaY*(e.deltaMode?30:1)))*(e.ctrlKey?.01:.002)),...tXY(e))},{passive:false})
+addEventListener('resize',()=>{if(ntOn&&TR){const m=TR.me;TR=null;if(m===ntMe)grow()}})
+
 const LAB={b:['الولادة','Born'],d:['الوفاة','Died'],o:['ولاية','Office'],m:['سماع ولقاء','Learning and meeting'],j:['سفر','Journey'],t:['حدث','Event']}
 function lab(e){const q=norm(e[2]);if(e[0]==='j'||e[0]==='t'){if(/(^| )[وف]?(اسلم|اسلامه)( |$)/.test(q))return t('الإسلام','Became Muslim');if(/(^| )[وف]?(حج|حججت|حججنا|حاجا)( |$)/.test(q))return t('الحج','Hajj');if(/اختلط|تغير/.test(q))return t('تغير الحفظ','Memory changed');if(/تزوجها|بني بها|دخل بها/.test(q))return t('الزواج','Marriage');if(/بويع/.test(q))return t('البيعة','Pledge of allegiance')}return t(...LAB[e[0]])}
 const BK={M:['تهذيب الكمال','Tahdhib al-Kamal'],S:['سير أعلام النبلاء','Siyar A‘lam al-Nubala’']}
 const quote=e=>`<p class="qt" lang="ar" dir="rtl">${esc(e[2])}</p><p class="qs">${t(...BK[e[3]])} ${yr(e[4])}/${yr(e[5])}</p>${e[7].length?`<div class="cp">${e[7].map(chip).join('')}</div>`:''}`
-function tlDraw(){const T=$('#tl'),i=ntSel;if(i<0||!P[i]){T.innerHTML='';return}
+const span=i=>{const p=P[i],B=(LIFE[i]||[]).filter(e=>e[0]==='b').map(e=>e[1]);return p.y&&B.length&&!p.q?yr(Math.min(...B))+' – '+yr(p.y)+t(' هـ',' AH'):p.y?t('ت ','d. ')+died(p):p.g?t('الطبقة '+GEN[p.g][0],GEN[p.g][1]+' generation'):''}
+function tlDraw(){const T=$('#tl'),i=ntMe;if(i<0||!P[i]){T.innerHTML='';return}
  const p=P[i];T.classList.toggle('up',ntUp)
- let h=`<button id="th" aria-expanded="${ntUp}"><span>${ar(short(p))}</span><em>${t('خط الحياة','Timeline')}<svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></em></button><h2>${ar(p.t)}</h2><span class="ti${DARK.has(p.r)?' dk':''}" style="background:${COL[p.r]}">${p.w?ar(p.w):t(RANK[p.r][0],RANK[p.r][1])}</span>`
+ let h=`<button id="th" aria-expanded="${ntUp}"><span><b>${ar(call(p))}</b><small>${LIFE?span(i):died(p)}</small></span><em>${t('خط الحياة','Timeline')}<svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></em></button><h2>${ar(p.t)}</h2><span class="ti${DARK.has(p.r)?' dk':''}" style="background:${COL[p.r]}">${p.w?ar(p.w):t(RANK[p.r][0],RANK[p.r][1])}</span>`
  if(!LIFE){T.innerHTML=h;return}
  const E=LIFE[i]||[],B=E.filter(e=>e[0]==='b'),D=E.filter(e=>e[0]==='d'),born=B.length?Math.min(...B.map(e=>e[1])):0,dy=p.y||(D[0]?D[0][1]:0),one=new Set(B.map(e=>e[1])).size===1
  const ah=t(' هـ',' AH'),R=[]
@@ -471,23 +543,22 @@ function tlDraw(){const T=$('#tl'),i=ntSel;if(i<0||!P[i]){T.innerHTML='';return}
  for(const j of te.filter(j=>P[j].y&&!P[j].q&&dy&&P[j].y<=dy&&P[j].y>lo+5).slice(0,6))R.push({y:P[j].y,o:1.5,t:1,c:COL[P[j].r],h:`<button data-l="${j}">${t('وفاة شيخه ','Death of the teacher ')}<u>${ar(call(P[j]))}</u></button>`})
  R.sort((a,b)=>a.y-b.y||a.o-b.o)
  if(p.y||born)h+=`<p class="lf">${born?`<span>${yr(born)}</span>`:''}${born&&dy?'<span>–</span>':''}${dy?`<span>${born?yr(dy):t('ت ','d. ')+yr(dy)}</span>`:''}<small>${ah}${born&&dy&&one&&!p.q?' · '+t(`العمر نحو ${yr(dy-born)} سنة`,`about ${dy-born} years`):''}</small></p>`
- h+=`<div class="tb">${i!==ntMe?`<button class="b go" data-g="${i}">${t('الشيوخ والتلاميذ','Teachers and students')}</button>`:''}<button class="b" data-o="${i}">${t('الترجمة في التقريب','Entry in the Taqrib')}</button></div>`
+ h+=`<div class="tb"><button class="b" data-o="${i}">${t('الترجمة في التقريب','Entry in the Taqrib')}</button></div>`
  let py=null;const rich=E.some(e=>!'bd'.includes(e[0]))
  if(R.length)h+=`<ol class="ev">${R.map((e,k)=>{const n=R[k+1],g=n?Math.min(54,14+(n.y-e.y)*1.3):0,sy=e.y===py;py=e.y;return`<li class="${e.t?'t':''}" style="--c:${e.c};--g:${g}px">${sy?'':`<time>${yr(e.y)}${born&&one&&e.y>born?`<small>${t('عمره ','age ')}${yr(e.y-born)}</small>`:''}</time>`}${e.h}</li>`}).join('')}</ol>`
  const U=E.filter(e=>e[0]==='u');if(U.length)h+=`<h3>${t('لقاءات بلا تاريخ في الكتابين','Meetings the books do not date')}</h3>${U.map(e=>`<div class="un">${quote(e)}</div>`).join('')}`
  if(te.length)h+=`<h3>${t('من أشهر الشيوخ','Best known teachers')}</h3><div class="cp">${te.slice(0,10).map(chip).join('')}</div>`
- h+=`<p class="hn">${rich?'':t('لم أجد في الكتابين أحداثًا مؤرخة أخرى لهذا الراوي. ','I found no other dated events for this person in the two books. ')}${R.some(e=>e.t)?t('الدوائر المفرغة: وفيات الشيوخ من «التقريب»، وليست حدثًا في الكتابين. ','Hollow circles are the teachers’ death years from the Taqrib, not events in the two books. '):''}${t('العبارات منقولة بنصها، وجمعها برنامج ولم يراجعها أهل العلم.','The sentences are quoted word for word. A program collected them and no scholar has reviewed them.')}</p>`
+ h+=`<p class="hn">${rich?'':t('لم أجد في الكتابين أحداثًا مؤرخة أخرى لهذا الراوي. ','I found no other dated events for this person in the two books. ')}${R.some(e=>e.t)?t('الدوائر المفرغة: وفيات الشيوخ من «التقريب»، وليست حدثًا في الكتابين. ','Hollow circles are the teachers’ death years from the Taqrib, not events in the two books. '):''}${t('أسماء الشيوخ والتلاميذ من قوائم المزي في «تهذيب الكمال»، والأشهر أقرب إليه ثم الأقران. وقد يروي الرجل عمن لم يسمع منه مباشرة. العبارات منقولة بنصها، وجمعها وطابق الأسماءَ برنامج، ولم يراجعها أهل العلم.','The teachers and students are from the lists in al-Mizzi’s Tahdhib al-Kamal; the best known stand closest, then people of the same generation. A person sometimes narrates from someone without hearing them directly. The sentences are quoted word for word. A program collected them and matched the names, and no scholar has reviewed them.')}</p>`
  T.innerHTML=h;T.scrollTop=0}
-function ntPick(i){ntSel=i;ntUp=true;$('#nm').querySelectorAll('[aria-pressed]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.l===i));tlDraw()}
 function nList(){const q=$('#ni').value.trim(),R=$('#nl');nSel=0;if(!q){R.classList.remove('on');$('#ni').ariaExpanded='false';return}
  nHits=find(q).filter(h=>h.i!==undefined);if(DEG)nHits=nHits.map(h=>({i:h.i,s:(h.s||0)+Math.log2(1+DEG[h.i])*3})).sort((a,b)=>b.s-a.s)
  R.innerHTML=nHits.length?nHits.map((h,k)=>row(h.i,`role="option" data-g="${h.i}" aria-selected="${!k}"`)).join(''):`<p>${/[a-z]/i.test(q)?t('اكتب الاسم بالعربية.','Type the name in Arabic, for example مالك بن أنس.'):t('لا نتيجة. جرّب جزءًا من الاسم.','No match. Try part of the name.')}</p>`;R.scrollTop=0;R.classList.add('on');$('#ni').ariaExpanded='true'}
 let nT;$('#nt').addEventListener('input',e=>{if(e.target.id==='ni'){clearTimeout(nT);nT=setTimeout(nList,90)}})
-function ntGo(i){$('#nl').classList.remove('on');$('#ni').blur();if(i===ntMe){$('#ni').value='';return}ntSel=-1;location.hash='net-'+P[i].id}
+function ntGo(i){$('#nl').classList.remove('on');$('#ni').blur();if(i===ntMe){$('#ni').value='';return}$('#ni').value='';location.hash='net-'+P[i].id}
 $('#nt').addEventListener('keydown',e=>{if(e.target.id!=='ni')return;const d={ArrowDown:1,ArrowUp:-1}[e.key],b=$('#nl').querySelectorAll('button');if(d&&b.length){e.preventDefault();b[nSel]?.setAttribute('aria-selected','false');nSel=(nSel+d+b.length)%b.length;b[nSel].setAttribute('aria-selected','true');b[nSel].scrollIntoView({block:'nearest'})}else if(e.key==='Enter'){clearTimeout(nT);nList();if(nHits[nSel])ntGo(nHits[nSel].i)}})
 $('#nt').onclick=e=>{const b=e.target.closest('button');if(!e.target.closest('#ns'))$('#nl').classList.remove('on');if(!b)return;const d=b.dataset
- if(b.id==='nx'){ntMe=ntSel=-1;location.hash=''}else if(b.id==='th'){ntUp=!ntUp;$('#tl').classList.toggle('up',ntUp);b.ariaExpanded=ntUp;if(!ntUp)$('#tl').scrollTop=0}
- else if(d.g)ntGo(+d.g);else if(d.l)ntPick(+d.l);else if(d.o)open(+d.o)}
+ if(b.id==='nx'){ntMe=-1;TR=null;location.hash=''}else if(b.id==='nb')history.back();else if(b.id==='ny'||b.id==='nu')tZoom(b.id==='ny'?1.5:1/1.5,tw/2,th/2,250);else if(b.id==='nf')tFly(tC.s>frame(TR.all,1.12).s*1.05?frame(TR.all,1.12):opening(),650);else if(b.id==='th'){ntUp=!ntUp;$('#tl').classList.toggle('up',ntUp);b.ariaExpanded=ntUp;if(!ntUp)$('#tl').scrollTop=0}
+ else if(d.g)ntGo(+d.g);else if(d.l)ntGo(+d.l);else if(d.o)open(+d.o)}
 
 // ---- search
 let hits=[],sel=0,ST=null
