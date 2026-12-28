@@ -1,0 +1,22 @@
+[
+  {
+    "id": "quraysh",
+    "path": "/",
+    "ready": true,
+    "ar": "بطون قريش",
+    "en": "Clans map",
+    "title": "خريطة بطون قريش والمدينة",
+    "about": "خريطة تفاعلية لبطون قريش والمدينة وأنسابهم · An interactive map of the clans of Quraysh and Madinah",
+    "icon": "<circle cx='12' cy='5' r='2.6'/><circle cx='5' cy='18.5' r='2.6'/><circle cx='19' cy='18.5' r='2.6'/><path d='M12 7.6V12M5 15.9V12h14v3.9'/>"
+  },
+  {
+    "id": "taqrib",
+    "path": "/taqrib/",
+    "ready": false,
+    "ar": "تقريب التهذيب",
+    "en": "Taqrib al-Tahdhib",
+    "title": "تقريب التهذيب",
+    "about": "رواة الحديث من كتاب تقريب التهذيب لابن حجر · The hadith narrators of Ibn Hajar's Taqrib al-Tahdhib",
+    "icon": "<path d='M12 6.5C10 5 7 4.5 3.5 4.8v13.4c3.5-.3 6.5.2 8.5 1.7 2-1.5 5-2 8.5-1.7V4.8C17 4.5 14 5 12 6.5zM12 6.5v13.4'/>"
+  }
+]

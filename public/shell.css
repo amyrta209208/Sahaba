@@ -1,0 +1,25 @@
+/* The sidebar around the apps: at the left on a computer, along the top on a phone. */
+@view-transition{navigation:auto}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden;background:#fbf7ee;color:#26211a}
+body{display:flex;height:100dvh;direction:ltr}
+nav{flex:none;width:92px;display:flex;flex-direction:column;gap:6px;padding:14px 8px;background:#f3ebda;border-right:1px solid #e6dcc8;overflow-y:auto}
+iframe{flex:1;min-width:0;min-height:0;border:0;display:block}
+.app{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border-radius:16px;color:#5f5748;text-align:center;text-decoration:none;font:500 12.5px/1.35 "IBM Plex Sans Arabic",system-ui,sans-serif;transition:background .2s,color .2s,transform .2s;-webkit-tap-highlight-color:transparent}
+.app b{font-weight:inherit}
+.app svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.app small{font-size:11.5px}
+.app[aria-current]{background:#26211a;color:#fff8ea}
+a.app:active{transform:scale(.96)}
+a.app:focus-visible{outline:2px solid #26211a;outline-offset:2px}
+@media(hover:hover){a.app:not([aria-current]):hover{background:#e9dec7;color:#26211a}}
+.soon svg,.soon b{opacity:.75}
+html[lang=ar] nav [lang=en],html[lang=en] nav [lang=ar]{display:none}
+@media(max-width:700px){
+body{flex-direction:column}
+nav{width:auto;height:52px;flex-direction:row;padding:6px 8px;border-right:0;border-bottom:1px solid #e6dcc8;overflow:auto hidden;scrollbar-width:none}
+html[lang=ar] nav{direction:rtl}
+.app{flex:none;flex-direction:row;gap:7px;padding:0 13px;border-radius:20px;font-size:14px;white-space:nowrap}
+.app svg{width:20px;height:20px}
+}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}.app{transition:none}}

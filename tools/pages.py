@@ -1,0 +1,56 @@
+"""Write the public page of each app in apps.json: the sidebar with the app beside it.
+
+    python3 tools/pages.py
+
+An app's own files are in public/apps/<id>/. Set "ready" to true once they are
+there; until then the sidebar lists the app as coming soon.
+"""
+import html, json, pathlib
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT = ROOT / 'public'
+APPS = json.loads((ROOT / 'apps.json').read_text(encoding='utf8'))
+
+
+def names(app):
+    return f'<span lang="ar" dir="rtl">{app["ar"]}</span><span lang="en" dir="ltr">{app["en"]}</span>'
+
+
+def item(app, current):
+    inside = f'<svg viewBox="0 0 24 24" aria-hidden="true">{app["icon"]}</svg><b>{names(app)}</b>'
+    if not app['ready']:
+        return f'<span class="app soon">{inside}<small>{names({"ar": "قريبًا", "en": "Soon"})}</small></span>'
+    here = ' aria-current="page"' if app is current else ''
+    return f'<a class="app" href="{app["path"]}"{here}>{inside}</a>'
+
+
+for app in APPS:
+    if not app['ready']:
+        continue
+    source = f'/apps/{app["id"]}/'
+    assert (OUT / source.strip('/') / 'index.html').exists(), f'{source} has no index.html'
+    title, about = html.escape(app['title']), html.escape(app['about'])
+    page = f'''<!DOCTYPE html>
+<html lang="ar"><head><meta charset="utf-8">
+<title>{title}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{about}">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{about}">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f3ebda">
+<link rel="icon" type="image/png" href="/icon.png">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<link rel="stylesheet" href="/shell.css">
+</head><body>
+<nav>{''.join(item(a, app) for a in APPS)}</nav>
+<iframe title="{title}" data-src="{source}"></iframe>
+<script src="/shell.js"></script>
+</body></html>
+'''
+    folder = OUT / app['path'].strip('/')
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / 'index.html').write_text(page, encoding='utf8')
+    print(app['path'])
