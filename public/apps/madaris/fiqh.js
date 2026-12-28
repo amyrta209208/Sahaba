@@ -1,134 +1,135 @@
-// The schools of fiqh: how the Companions spread, each city's teachers and students, and the four madhahib.
+// The schools of fiqh: a map of the cities, each city's teachers and students, and the four madhahib as routes.
+// Little is written on screen; the texts and quotes open with the "Text" button on the card.
 // fiqh.json holds the places, people and quotes; it is generated, see the README.
 const $=s=>document.querySelector(s)
 let L='ar'; try{if(localStorage.getItem('quraysh-lang')==='en')L='en'}catch{}
 const t=(a,e)=>L==='ar'?a:e, yr=n=>L==='ar'?n.toLocaleString('ar-EG',{useGrouping:false}):''+n
 const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'), ar=s=>`<span lang="ar" dir="rtl">${esc(s)}</span>`
-let FQ=null,fqAt='',fqStep=0,fqSel=-1,fqUp=false,fC={s:.3,x:1400,y:800},fF=null,fLay=[],fT0=0,fPlay=0,fRaf=0
+let FQ=null,at='',step=0,sel=-1,open=false,info=false,play=0
 const fB=[-9,9,66,44],fW=2730,fH=1458,fM=a=>Math.asinh(Math.tan(a*Math.PI/180)),fX=o=>(o-fB[0])/(fB[2]-fB[0])*fW,fY=a=>(fM(fB[3])-fM(a))/(fM(fB[3])-fM(fB[1]))*fH
 const FBK={TF:['طبقات الفقهاء للشيرازي','al-Shirazi, Tabaqat al-Fuqaha'],IL:['العلل لابن المديني','Ibn al-Madini, al-‘Ilal'],IM:['إعلام الموقعين لابن القيم','Ibn al-Qayyim, I‘lam al-Muwaqqi‘in',1],SN:['سير أعلام النبلاء للذهبي','al-Dhahabi, Siyar A‘lam al-Nubala’',1],KH:['مقدمة ابن خلدون','Ibn Khaldun, al-Muqaddimah'],SY:['أخبار أبي حنيفة للصيمري','al-Saymari, Akhbar Abi Hanifah'],TM:['ترتيب المدارك للقاضي عياض','Qadi ‘Iyad, Tartib al-Madarik',1],MA:['مناقب الإمام أحمد لابن الجوزي','Ibn al-Jawzi, Manaqib Ahmad'],MS:['مناقب الشافعي للبيهقي','al-Bayhaqi, Manaqib al-Shafi‘i',1]}
 const fQt=q=>`<p class="qt" lang="ar" dir="rtl">«${esc(q[0])}»</p><p class="qs">${t(...FBK[q[1]])} ${FBK[q[1]][2]?yr(q[2])+'/':''}${yr(q[3])}</p>`
-const fSm=()=>innerWidth<=900,fCalm=matchMedia('(prefers-reduced-motion:reduce)').matches
-const fName=k=>typeof k==='number'?FQ.n[k][2]:FQ.out[k][0],AH=()=>t(' هـ',' AH')
-const fDied=k=>{const[y,q]=typeof k==='number'?FQ.n[k].slice(3):[FQ.out[k][1],0];return y?t('ت ','d. ')+['',t('قبل ','before '),t('بعد ','after '),t('نحو ','about ')][q]+yr(y)+AH():typeof k==='number'&&FQ.n[k][5]?t('صحابي','Companion'):''}
-const fOrb=k=>`<i${typeof k==='number'&&FQ.n[k][5]?' class="co"':''}></i>` // blue for a Companion
-const fIm=k=>Object.entries(FQ.m).find(([,m])=>m.i===k),fMad=()=>FQ&&FQ.m[fqAt],fCity=()=>FQ&&FQ.c[fqAt],pl=k=>t(FQ.pl[k][2],FQ.pl[k][3])
-const fChip=k=>`<button data-w="${k}">${fOrb(k)}${ar(fName(k))}</button>`
-const fIc=d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`
-const fHome={madinah:'maliki',kufa:'hanafi',baghdad:'hanbali',misr:'shafii'}
+const small=()=>innerWidth<=900,calm=matchMedia('(prefers-reduced-motion:reduce)').matches
+const name=k=>typeof k==='number'?FQ.n[k][2]:FQ.out[k][0],AH=()=>t(' هـ',' AH'),comp=k=>typeof k==='number'&&FQ.n[k][5]
+const died=k=>{const[y,q]=typeof k==='number'?FQ.n[k].slice(3):[FQ.out[k][1],0];return y?t('ت ','d. ')+['',t('قبل ','before '),t('بعد ','after '),t('نحو ','about ')][q]+yr(y)+AH():comp(k)?t('صحابي','Companion'):''}
+const imam=k=>Object.entries(FQ.m).find(([,m])=>m.i===k),mad=()=>FQ&&FQ.m[at],city=()=>FQ&&FQ.c[at],pl=k=>t(FQ.pl[k][2],FQ.pl[k][3])
+const ic=d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`,back=()=>ic(L==='ar'?'M9 5l7 7-7 7':'M15 5l-7 7 7 7'),fore=()=>ic(L==='ar'?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')
+const HOME={madinah:'maliki',kufa:'hanafi',baghdad:'hanbali',misr:'shafii'}
+const key=k=>typeof k==='number'?FQ.n[k][0]:k,find=v=>{const e=Object.entries(FQ.n).find(e=>e[1][0]===v);return e?+e[0]:v},has=(c,k)=>FQ.c[c]?.L.some(l=>l[2].some(x=>x[0]===k))
 
-// the address: #kufa, #hanafi, or #kufa.7153 for one person in a city
-const fKey=k=>typeof k==='number'?FQ.n[k][0]:k,fOf=v=>{const e=Object.entries(FQ.n).find(e=>e[1][0]===v);return e?+e[0]:v},fHas=(c,k)=>FQ.c[c]?.L.some(l=>l[2].some(x=>x[0]===k))
-function route(){if(!FQ)return;const[a,b]=location.hash.slice(1).split('.'),at=FQ.c[a]||FQ.m[a]?a:'',first=!$('#fi'),same=at===fqAt&&!first,k=b?fOf(b):-1
- fqSel=fHas(at,k)?k:-1
- if(same&&fCity()){if(fqSel!==-1&&fSm())fqUp=true;fPanel();fLines();return fSee()}
- fqAt=at;if(!same){fqStep=0;fPlayOff();fqUp=!!FQ.m[at]||fqSel!==-1}
- fqDraw();fGo(!first);fSee()}
+// ---- the address: #kufa, #hanafi, or #kufa.7153 for one person in a city
+const go=(a,k)=>{const h=a+(k===undefined?'':'.'+key(k));if(location.hash.slice(1)!==h)location.hash=h}
+function route(){if(!FQ)return;const[a,b]=location.hash.slice(1).split('.'),to=FQ.c[a]||FQ.m[a]?a:'',first=!$('#mv'),same=to===at&&!first,k=b?find(b):-1
+ sel=has(to,k)?k:-1;info=false
+ if(same){card();if(city()){lines();see()}return}
+ at=to;step=0;open=false;stop();draw();fly(!first);see()}
 const load=()=>{$('#fm').innerHTML=`<p class="hm">${t('لحظة…','One moment…')}</p>`
  fetch('fiqh.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{FQ=d;route()}).catch(()=>{$('#fm').innerHTML=`<div class="hm"><p>${t('تعذر تحميل الخريطة. تحقق من الاتصال ثم أعد المحاولة.','The map could not be loaded. Check your connection and try again.')}</p><button class="b" data-a="again">${t('إعادة','Try again')}</button></div>`})}
-const go=(at,k)=>{const h=at+(k===undefined?'':'.'+fKey(k));if(location.hash.slice(1)!==h)location.hash=h}
-function setLang(l,save){if(l===L)return;L=l;if(save)try{localStorage.setItem('quraysh-lang',L)}catch{}lang();if(FQ){fqDraw();fGo(false)}}
 const lang=()=>{document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr';document.title=t('المدارس','Schools')}
+function setLang(l,save){if(l===L)return;L=l;if(save)try{localStorage.setItem('quraysh-lang',L)}catch{}lang();if(FQ){draw();fly(false)}}
 addEventListener('storage',e=>{if(e.key==='quraysh-lang')setLang(e.newValue==='en'?'en':'ar')})
 addEventListener('hashchange',route)
 
-function fqDraw(){if(!FQ)return;const M=$('#fm');
- if(!$('#fi'))M.innerHTML='<div id="fv"><img id="fi" src="fiqh.webp" alt="" draggable="false"><svg id="fs"></svg><div id="fc"></div></div><div id="ft"></div><div id="fh"></div>'
- $('#fh').innerHTML=`<div class="ht"><h1>${t('المدارس','Schools')}</h1><div>${fCity()?'':`<button class="b" data-z="1.5" aria-label="${t('تكبير','Zoom in')}">${fIc('M12 5v14M5 12h14')}</button><button class="b" data-z=".667" aria-label="${t('تصغير','Zoom out')}">${fIc('M5 12h14')}</button>`}<button class="b" data-a="lang">${t('English','العربية')}</button></div></div>
-<div class="fk"><button data-t="" aria-pressed="${!fqAt}">${t('كل المدن','All cities')}</button>${Object.entries(FQ.m).map(([k,m])=>`<button data-t="${k}" aria-pressed="${k===fqAt}" style="--m:${m.c}"><i></i>${t(...m.n)}</button>`).join('')}</div>
-<div class="fk c" id="fk">${Object.keys(FQ.c).map(k=>`<button data-t="${k}" aria-pressed="${k===fqAt}">${t(...({maghrib:fSm()?['المغرب','West']:['المغرب والأندلس','West, al-Andalus'],sham:['الشام','Sham']}[k]||FQ.pl[k].slice(2)))}</button>`).join('')}</div>`
- M.classList.toggle('tree',!!fCity());fTree();fCards();fPanel()}
+function draw(){const M=$('#fm')
+ if(!$('#mv')){M.innerHTML='<div id="mv"><img id="im" src="fiqh.webp" alt="" draggable="false"><div id="ov"><svg id="ln"></svg><div id="fc"></div></div></div><div id="ft"></div><header id="fh"></header>';size()}
+ $('#fh').innerHTML=`<div class="ht">${at?`<button class="b sq" data-t="" aria-label="${t('كل المدن','All cities')}">${back()}</button>`:''}<h1>${city()?pl(at):mad()?t('المذهب '+mad().n[0],mad().n[1]+' madhhab'):t('المدارس','Schools')}</h1><button class="b sq" data-a="info" aria-label="${t('عن الخريطة','About')}">i</button><button class="b" data-a="lang">${t('English','العربية')}</button></div>
+<div class="fk">${Object.entries(FQ.m).map(([k,m])=>`<button data-t="${k}" aria-pressed="${k===at}" style="--m:${m.c}"><i></i>${t(...m.n)}</button>`).join('')}</div>`
+ M.classList.toggle('tree',!!city());tree();labels();card()}
 
-// ---- the side panel: the story of what the map shows
-function fPanel(){const A=$('#fp'),c=fCity(),m=fMad();A.classList.toggle('up',fqUp);$('#fm').classList.toggle('up',fqUp);let ttl,sub,h=''
- if(c&&fqSel!==-1){const k=fqSel,q=FQ.q[k],L_=c.L.flatMap(l=>l[2]),me=L_.find(x=>x[0]===k),te=me?me[1].map(fId):[],st=L_.filter(x=>x[1].map(fId).includes(k)).map(x=>x[0]),im=fIm(k)
-  ttl=ar(fName(k));sub=fDied(k)
-  h=`<button class="bk1" data-a="city">${fIc(L==='ar'?'M9 5l7 7-7 7':'M15 5l-7 7 7 7')}${pl(fqAt)}</button><h2>${ar(typeof k==='number'?FQ.n[k][1]:fName(k))}</h2><p class="fd">${sub}</p>${q?fQt(q):''}`
-  if(te.length)h+=`<h3>${t('أخذ عن','Learned from')}</h3><div class="cp">${te.map(fChip).join('')}</div>`
-  if(st.length)h+=`<h3>${t('أخذ عنه','Taught')}</h3><div class="cp">${st.map(fChip).join('')}</div>`
-  h+=`<div class="tb">${im?`<button class="b go" style="background:${im[1].c}" data-t="${im[0]}">${t('كيف نشأ المذهب '+im[1].n[0],'How the '+im[1].n[1]+' madhhab began')}</button>`:''}${typeof k==='number'?`<a class="b go" target="_top" href="/taqrib/#net-${FQ.n[k][0]}">${t('الشجرة وخط الحياة','Tree and timeline')}</a><a class="b" target="_top" href="/taqrib/#${FQ.n[k][0]}">${t('الترجمة في التقريب','Entry in the Taqrib')}</a>`:`<p class="qs">${t('ليست له ترجمة في «التقريب».','He has no entry in the Taqrib.')}</p>`}</div>`}
- else if(c){ttl=pl(fqAt);sub=t('فقهاؤها طبقة بعد طبقة','Its fuqaha, generation by generation');h=`<h2>${ttl}</h2><p class="fx">${esc(t(...c.t))}</p>${c.q.map(fQt).join('')}`
-  const M_=Object.entries(FQ.m).filter(([,m])=>m.S.some(s=>s.p===fqAt));if(M_.length)h+=`<h3>${t('مذاهب مرت بها','Madhahib that passed through it')}</h3>${fMs(M_)}`
-  h+=`<p class="hn">${t('الخطوط من الشيخ إلى تلميذه، وكلها من قوائم المزي في «تهذيب الكمال» أو من كتاب مذكور. وقد ذُكر المشهورون فقط. اختار الأسماء وجمعها برنامج، ولم يراجعها أهل العلم.','Lines run from teacher to student, and every line is in al-Mizzi’s lists in Tahdhib al-Kamal or in a book named here. Only well known people are shown. The names were chosen and put together by a computer and no scholar has reviewed them.')}</p>`}
- else if(m){const s=m.S[fqStep],n=m.S.length;ttl=t('المذهب '+m.n[0],m.n[1]+' madhhab');sub=t(...s.h)
-  h=`<h2>${ttl}</h2><div class="fst" style="--m:${m.c}"><div class="fsn"><button class="b" data-s="-1" ${fqStep?'':'disabled'} aria-label="${t('السابق','Previous')}">${fIc(L==='ar'?'M9 5l7 7-7 7':'M15 5l-7 7 7 7')}</button><span>${yr(fqStep+1)} / ${yr(n)}</span><button class="b" data-s="1" ${fqStep<n-1?'':'disabled'} aria-label="${t('التالي','Next')}">${fIc(L==='ar'?'M15 5l-7 7 7 7':'M9 5l7 7-7 7')}</button><button class="b pl" data-a="play">${fPlay?t('إيقاف','Stop'):t('تشغيل','Play')}</button></div>
-<h3>${esc(t(...s.h))}</h3><p class="fd">${pl(s.p)}${s.y?' · '+t(s.y,s.y.replace(/[٠-٩]/g,d=>d.charCodeAt()-1632).replace('هـ','AH')):''}</p><p class="fx">${esc(t(...s.t))}</p>${s.w.length?`<div class="cp">${s.w.map(fChip).join('')}</div>`:''}${s.q.map(fQt).join('')}${FQ.c[s.p]?`<div class="tb"><button class="b" data-t="${s.p}">${t('فقهاء '+pl(s.p),'Fuqaha of '+pl(s.p))}</button></div>`:''}</div>
-<ol class="fsl" style="--m:${m.c}">${m.S.map((s,i)=>`<li><button data-i="${i}" aria-current="${i===fqStep}"><b>${yr(i+1)}</b><span>${esc(t(...s.h))}<small>${pl(s.p)}</small></span></button></li>`).join('')}</ol>`}
- else{ttl=t('كيف انتشر الفقه','How fiqh spread');sub=t('اضغط مدينة أو مذهبًا','Press a city or a madhhab');h=`<h2>${ttl}</h2><p class="fx">${esc(t(...FQ.o.t))}</p>${FQ.o.q.map(fQt).join('')}<h3>${t('كيف نشأت المذاهب الأربعة','How the four madhahib came to be')}</h3>${fMs(Object.entries(FQ.m))}<p class="hn">${t('العبارات بين القوسين منقولة بنصها من الكتاب المذكور تحتها، من نسخ OpenITI الرقمية. وما سواها تلخيص كتبه برنامج، ولم يراجعه أهل العلم. وسنوات الوفاة من «التقريب»، ومن ليس فيه فمن الكتب المذكورة. والفقهاء أكثر من هؤلاء بكثير.','Words in quotation marks are quoted exactly from the book named below them, from OpenITI digital copies. Death years are from the Taqrib, or from the books named here for those who are not in it. The rest is a summary written by a computer, and no scholar has reviewed it. There were many more fuqaha than these.')}</p>`}
- A.innerHTML=`<button id="fe" aria-expanded="${fqUp}"><span><b>${ttl}</b><small>${sub}</small></span><em>${fqUp?fBack():t('اقرأ','Read')}${fIc('M5 15l7-7 7 7')}</em></button>`+h;A.scrollTop=0}
-const fBack=()=>fCity()?t('الشجرة','Tree'):t('الخريطة','Map')
-const fMs=a=>`<div class="fms">${a.map(([k,m])=>`<button data-t="${k}" style="--m:${m.c}"><b>${t(...m.n)}</b><small>${ar(fName(m.i))}</small></button>`).join('')}</div>`
-const fId=x=>typeof x==='string'&&x[0]==='@'?+x.split(':')[1]:x
+// ---- the card: a name and its buttons; the text only when asked for
+function card(){const A=$('#fp'),c=city(),m=mad();let h='',x='',b=''
+ const by=`<p class="hn">${t('التلخيص كتبه برنامج ولم يراجعه أهل العلم. وما بين القوسين منقول بنصه.','The summary was written by a computer and no scholar has reviewed it. Words in quotation marks are exact quotes.')}</p>`
+ const T=`<button class="b" data-a="text" aria-expanded="${open}">${open?t('إخفاء','Hide'):t('النص','Text')}</button>`
+ if(info){h=`<h2>${t('كيف انتشر الفقه','How fiqh spread')}</h2><button class="b sq" data-a="info" aria-label="${t('إغلاق','Close')}">${ic('M6 6l12 12M18 6L6 18')}</button>`
+  x=`<p class="fx">${esc(t(...FQ.o.t))}</p>${FQ.o.q.map(fQt).join('')}<p class="hn">${t('العبارات بين القوسين منقولة بنصها من الكتاب المذكور تحتها، من نسخ OpenITI الرقمية. وما سواها تلخيص كتبه برنامج، ولم يراجعه أهل العلم. وسنوات الوفاة من «التقريب»، ومن ليس فيه فمن الكتب المذكورة. والفقهاء أكثر من هؤلاء بكثير.','Words in quotation marks are quoted exactly from the book named below them, from OpenITI digital copies. Death years are from the Taqrib, or from the books named here for those who are not in it. The rest is a summary written by a computer, and no scholar has reviewed it. There were many more fuqaha than these.')}</p><p class="hn">${t('خطوط الشيوخ والتلاميذ من قوائم المزي في «تهذيب الكمال» أو من كتاب مذكور.','The lines between teachers and students are from al-Mizzi’s lists in Tahdhib al-Kamal, or from a book named here.')}</p>`}
+ else if(c&&sel!==-1){const k=sel,q=FQ.q[k],im=imam(k)
+  h=`<h2>${ar(name(k))}<small>${died(k)}</small></h2>${T}${im?`<button class="b go" style="background:${im[1].c}" data-t="${im[0]}">${t('مذهبه','His madhhab')}</button>`:typeof k==='number'?`<a class="b go" target="_top" href="/taqrib/#net-${FQ.n[k][0]}">${t('الشجرة','Tree')}</a>`:''}`
+  x=(q?fQt(q):'')+(typeof k==='number'?`<div class="tb">${im?`<a class="b" target="_top" href="/taqrib/#net-${FQ.n[k][0]}">${t('الشجرة وخط الحياة','Tree and timeline')}</a>`:''}<a class="b" target="_top" href="/taqrib/#${FQ.n[k][0]}">${t('الترجمة في التقريب','Entry in the Taqrib')}</a></div>`:'')}
+ else if(c){h=`<h2>${pl(at)}<small>${t('اضغط اسمًا','Press a name')}</small></h2>${T}`;x=`<p class="fx">${esc(t(...c.t))}</p>${c.q.map(fQt).join('')}${by}`}
+ else if(m){const s=m.S[step],n=m.S.length,y=s.y?' · '+t(s.y,s.y.replace(/[٠-٩]/g,d=>d.charCodeAt()-1632).replace('هـ','AH')):''
+  b=`<div class="sg">${m.S.map((s,i)=>`<button data-i="${i}" class="${i<=step?'on':''}" aria-current="${i===step}" aria-label="${esc(t(...s.h))}"></button>`).join('')}</div>`
+  h=`<h2>${esc(t(...s.h))}<small>${pl(s.p)}${y}</small></h2>${T}`
+  b+=`<div class="nv"><button class="b sq" data-s="-1" ${step?'':'disabled'} aria-label="${t('السابق','Previous')}">${back()}</button><button class="b go" data-a="play">${play?t('إيقاف','Stop'):t('تشغيل','Play')}</button><button class="b sq" data-s="1" ${step<n-1?'':'disabled'} aria-label="${t('التالي','Next')}">${fore()}</button></div>`
+  x=`<p class="fx">${esc(t(...s.t))}</p>${s.q.map(fQt).join('')}${s.w.length?`<div class="cp">${s.w.map(k=>`<button data-w="${k}">${ar(name(k))}</button>`).join('')}</div>`:''}${by}`}
+ A.classList.toggle('on',!!h);A.style.setProperty('--m',m?m.c:'#26211a')
+ A.innerHTML=h?`<div class="cd">${h}</div>${b}${info||open?`<div class="xx">${x}</div>`:''}`:'';area()}
 
-// ---- one city's people: rows of cards, with a line from each teacher to his student
-function fTree(){const T=$('#ft'),c=fCity();if(!c){T.innerHTML='';return}
- T.innerHTML=`<div id="fg"><svg></svg><h2>${pl(fqAt)}</h2>${c.L.map(l=>`<div class="fl"><span>${t(l[0],l[1])}</span></div><div class="fr">${l[2].map(([k,te])=>{const g=te.filter(x=>typeof x==='string'&&x[0]==='@'),im=fIm(k);return`<button class="fn${im?' im':''}" data-p="${k}"${im?` style="--m:${im[1].c}"`:''}>${fOrb(k)}<b>${ar(fName(k))}</b><small>${fDied(k)}</small>${g.length?`<em>${t('عن ','from ')}${g.map(x=>ar(fName(fId(x)))+t('، ',', ')+pl(x.slice(1).split(':')[0])).join(t(' و',' and '))}</em>`:''}</button>`}).join('')}</div>`).join('')}</div>`
- T.scrollTop=0;fLines();document.fonts?.ready.then(()=>fCity()&&fLines())}
-function fLines(){const G=$('#fg'),c=fCity();if(!G||!c)return;const s=G.querySelector('svg'),r=G.getBoundingClientRect(),at={};for(const b of G.querySelectorAll('.fn')){const q=b.getBoundingClientRect();at[b.dataset.p]=[q.left-r.left+q.width/2,q.top-r.top,q.bottom-r.top,b]}
- const E=c.L.flatMap(l=>l[2].flatMap(([k,te])=>te.filter(x=>at[x]).map((x,i)=>[x,k,i]))),first=k=>E.find(e=>e[1]===k&&!e[2]),gold=new Map
- for(const k in at){const im=fIm(isNaN(k)?k:+k);if(im&&(fHome[fqAt]===im[0]||fqAt==='makkah'))for(let e=first(+k);e;e=first(e[0]))gold.set(e,im[1].c)}
+// ---- one city's people: rows of names, with a line from each teacher to his student
+function tree(){const T=$('#ft'),c=city();if(!c){T.innerHTML='';return}
+ T.innerHTML=`<div id="fg"><svg></svg>${c.L.map(l=>`<div class="fr">${l[2].map(([k])=>{const im=imam(k);return`<button class="fn${im?' im':comp(k)?' co':''}" data-p="${k}"${im?` style="--m:${im[1].c}"`:''}>${ar(name(k))}</button>`}).join('')}</div>`).join('')}</div>`
+ T.scrollTop=0;lines();document.fonts?.ready.then(()=>city()&&lines())}
+function lines(){const G=$('#fg'),c=city();if(!G||!c)return;const s=G.querySelector('svg'),r=G.getBoundingClientRect(),p={};for(const b of G.querySelectorAll('.fn')){const q=b.getBoundingClientRect();p[b.dataset.p]=[q.left-r.left+q.width/2,q.top-r.top,q.bottom-r.top,b]}
+ const E=c.L.flatMap(l=>l[2].flatMap(([k,te])=>te.filter(x=>p[x]).map((x,i)=>[x,k,i]))),first=k=>E.find(e=>e[1]===k&&!e[2]),main=new Map
+ for(const k in p){const im=imam(isNaN(k)?k:+k);if(im&&(HOME[at]===im[0]||at==='makkah'))for(let e=first(+k);e;e=first(e[0]))main.set(e,im[1].c)}
  s.style.width=r.width+'px';s.style.height=r.height+'px'
- const mine=e=>e[0]===fqSel||e[1]===fqSel
- s.innerHTML=[...E].sort((a,b)=>(gold.has(a)-gold.has(b))||(mine(a)-mine(b))).map(e=>{const a=at[e[0]],b=at[e[1]],y=(b[1]-a[2]),m=Math.min(60,Math.max(22,y*.5)),on=fqSel===-1||mine(e),g=gold.get(e);return`<path d="M${a[0]} ${a[2]}C${a[0]} ${a[2]+m} ${b[0]} ${b[1]-m} ${b[0]} ${b[1]}" stroke="${fqSel!==-1&&on?'#26211a':g||'#cbb68c'}" stroke-width="${fqSel!==-1&&on?2.4:g?3:e[2]?1.1:1.8}" opacity="${on?1:.18}"/>`}).join('')
- const near=new Set(E.filter(mine).flatMap(e=>[e[0],e[1]]));for(const k in at){const id=isNaN(k)?k:+k,b=at[k][3];b.classList.toggle('dim',fqSel!==-1&&id!==fqSel&&!near.has(id));b.setAttribute('aria-pressed',id===fqSel)}}
+ const on=sel!==-1,mine=e=>e[0]===sel||e[1]===sel
+ s.innerHTML=E.sort((a,b)=>(main.has(a)-main.has(b))||(mine(a)-mine(b))).map(e=>{const a=p[e[0]],b=p[e[1]],m=Math.min(60,Math.max(18,(b[1]-a[2])*.5)),g=main.get(e),me=on&&mine(e);return`<path d="M${a[0]} ${a[2]}C${a[0]} ${a[2]+m} ${b[0]} ${b[1]-m} ${b[0]} ${b[1]}" stroke="${me?'#26211a':g||'#d9c8a4'}" stroke-width="${me?2.4:g?3:e[2]?1:1.6}" opacity="${!on||me?1:.2}"/>`}).join('')
+ const near=new Set(E.filter(mine).flatMap(e=>[e[0],e[1]]));for(const k in p){const id=isNaN(k)?k:+k,b=p[k][3];b.classList.toggle('dim',on&&id!==sel&&!near.has(id));b.setAttribute('aria-pressed',id===sel)}}
+function see(){if(sel===-1)return;const T=$('#ft'),b=$(`.fn[data-p="${sel}"]`);if(b){const r=b.getBoundingClientRect(),lo=small()?$('#fp').getBoundingClientRect().top:H;if(r.bottom>lo-90||r.top<$('#fh').getBoundingClientRect().bottom)T.scrollTo({top:T.scrollTop+r.top-Math.max(lo-190,lo*.45),behavior:calm?'auto':'smooth'})}}
 
-// ---- the map
-const fStops=()=>{const m=fMad();return m?[...new Set(m.S.slice(0).map(s=>s.p))]:['madinah',...FQ.o.L.map(o=>o[0]),'baghdad','khurasan','maghrib']}
-function fCards(){const m=fMad(),C=$('#fc');if(fCity()){C.innerHTML='';fLay=[];return}
- const seen=new Set(m?m.S.slice(0,fqStep+1).map(s=>s.p):[])
- fLay=fStops().map(k=>{const p=FQ.pl[k],c=FQ.c[k],now=m&&m.S[fqStep].p===k,h=m?`<b>${t(p[2],p[3])}</b><span class="fnn">${m.S.map((s,i)=>s.p===k?`<u class="${i===fqStep?'on':i<fqStep?'dn':''}">${yr(i+1)}</u>`:'').join('')}</span>`:`<b>${t(p[2],p[3])}</b>${c.s.length?`<small>${c.s.slice(0,fSm()?1:2).map(x=>ar(fName(x))).join(t('، ',', '))}</small>`:''}`
-  return{k,x:fX(p[0]),y:fY(p[1]),now,off:m&&!seen.has(k),h,mh:m?'':fHome[k]||''}})
- C.innerHTML=fLay.map(b=>`<i class="fdot${b.now?' now':''}${b.off?' off':''}" style="--m:${m?m.c:'#26211a'}"></i><div dir="${L==='ar'?'rtl':'ltr'}" class="fcd${b.now?' now':''}${b.off?' off':''}" style="--m:${m?m.c:'#26211a'}"><button ${m?`data-c="${b.k}"`:`data-t="${b.k}"`}>${b.h}</button>${b.mh?`<button class="mh" data-t="${b.mh}" style="--m:${FQ.m[b.mh].c}">${t('المذهب '+FQ.m[b.mh].n[0],FQ.m[b.mh].n[1])}</button>`:''}</div>`).join('')
- const e=C.children;fLay.forEach((b,i)=>{b.d=e[i*2];b.c=e[i*2+1];b.w=b.c.offsetWidth;b.hh=b.c.offsetHeight;b.dx=b.dy=0;b.first=1})}
-function fArea(){const M=$('#fm'),w=M.clientWidth,h=M.clientHeight,top=($('#fh')?.offsetHeight||150)+4,bot=fSm()?(fqUp?Math.min(h*.5,460):66)+8:16;return{l:12,r:w-12,t:top,b:Math.max(top+120,h-bot),w,h}}
-function fFrame(ks,min){const A=fArea(),q=ks.map(k=>FQ.pl[k]),xs=q.map(p=>fX(p[0])),ys=q.map(p=>fY(p[1])),sm=fSm(),px=sm?62:110,py=sm?44:64,x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),s=Math.min((A.r-A.l-2*px)/Math.max(x1-x0,min),(A.b-A.t-2*py)/Math.max(y1-y0,min*.6));return{s:Math.max(.12,Math.min(2.2,s)),x:(x0+x1)/2-((A.l+A.r)/2-A.w/2)/s,y:(y0+y1)/2-((A.t+A.b)/2-A.h/2)/s}}
-const fView=()=>{const m=fMad();if(fCity())return fFrame([fqAt],260);if(m){const s=m.S[fqStep];return fFrame(s.f?[s.f,s.p]:[s.p,...(fqStep?[m.S[fqStep-1].p]:[])],700)}return fFrame(['misr','sham','kufa','basra','yemen','madinah'],300)}
-function fGo(ani){const to=fView();fT0=performance.now();if(!ani||fCalm){fC=to;fF=null}else fF={a:{...fC},b:to,t:performance.now(),d:900};fPlace(to);fTick()}
-// each card finds a free spot beside its dot; one with no room shows only the dot and the name comes on zooming in
-const fEnds=['sham','misr'] // little room beside these on a phone, so they choose first
-function fPlace(c){const A=fArea(),box=[],P_=b=>[(b.x-c.x)*c.s+A.w/2,(b.y-c.y)*c.s+A.h/2];for(const b of fLay){const[x,y]=P_(b);box.push([x-9,y-9,x+9,y+9])}
- const hit=q=>box.some(b=>q[0]<b[2]+3&&q[2]>b[0]-3&&q[1]<b[3]+3&&q[3]>b[1]-3)
- for(const b of[...fLay].sort((a,b)=>(b.now||0)-(a.now||0)||fEnds.indexOf(b.k)-fEnds.indexOf(a.k))){const[x,y]=P_(b),w=b.w,h=b.hh;b.free=false
-  if(x>A.l-10&&x<A.r+10&&y>A.t-10&&y<A.b+10)for(const g of[12,24,40,60,84]){for(let n=0;n<16&&!b.free;n++){const a=n*Math.PI/8-(n%2?.0:0),cx=Math.cos(a),sy=Math.sin(a),e=Math.min(w/2/Math.max(.001,Math.abs(cx)),h/2/Math.max(.001,Math.abs(sy))),X_=x+cx*(g+e),Y_=y+sy*(g+e),q=[X_-w/2,Y_-h/2,X_+w/2,Y_+h/2];if(q[0]<A.l||q[2]>A.r||q[1]<A.t||q[3]>A.b||hit(q))continue;b.tx=X_-x;b.ty=Y_-y;b.free=true;box.push(q)}if(b.free)break}
-  if(b.free&&b.first){b.dx=b.tx;b.dy=b.ty;b.first=0}}}
-function fTick(){if(!fRaf)fRaf=requestAnimationFrame(fPaint)}
-function fPaint(now){fRaf=0;if(!$('#fi'))return;let go=false
- if(fF){const u=Math.min(1,(now-fF.t)/fF.d),e=u<.5?4*u**3:1-(-2*u+2)**3/2,a=fF.a,b=fF.b;fC={s:Math.exp(Math.log(a.s)+(Math.log(b.s)-Math.log(a.s))*e),x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e};if(u>=1)fF=null;else go=true}
- const M=$('#fm'),w=M.clientWidth,h=M.clientHeight,X=x=>(x-fC.x)*fC.s+w/2,Y=y=>(y-fC.y)*fC.s+h/2;$('#fi').style.transform=`translate(${X(0)}px,${Y(0)}px) scale(${fC.s})`
- let sv='';const m=fMad(),arc=(a,b,col,u,wd,dash)=>{if(u<=0)return;const A=[X(fX(FQ.pl[a][0])),Y(fY(FQ.pl[a][1]))],B=[X(fX(FQ.pl[b][0])),Y(fY(FQ.pl[b][1]))],dx=B[0]-A[0],dy=B[1]-A[1],k=.14*(dx<0?1:-1),c=[(A[0]+B[0])/2-dy*k,(A[1]+B[1])/2+dx*k],e=1-(1-Math.min(1,u))**3,c2=[A[0]+(c[0]-A[0])*e,A[1]+(c[1]-A[1])*e],pt=v=>[(1-v)**2*A[0]+2*v*(1-v)*c[0]+v*v*B[0],(1-v)**2*A[1]+2*v*(1-v)*c[1]+v*v*B[1]],E=pt(e),d=`M${A}Q${c2} ${E}`
-   sv+=`<path d="${d}" stroke="#fffcf5" stroke-width="${wd+3}" opacity=".85"/><path d="${d}" stroke="${col}" stroke-width="${wd}"${dash?' stroke-dasharray="1 7"':''}/>`
-   if(u>=1&&Math.hypot(dx,dy)>40){const p=pt(.55),q=pt(.58),r=Math.atan2(q[1]-p[1],q[0]-p[0])*180/Math.PI;sv+=`<path d="M6 0L-5 -5.5L-5 5.5Z" fill="${col}" stroke="none" transform="translate(${p}) rotate(${r})"/>`}}
- const age=fCalm?1e5:now-fT0
- if(m){m.S.forEach((s,i)=>{if(s.f&&s.f!==s.p&&i<=fqStep)arc(s.f,s.p,m.c,i<fqStep?9:(age-500)/900,i===fqStep?3.4:2,i<fqStep)});if(age<1500)go=true}
- else if(!fCity()){FQ.o.L.forEach(([k],i)=>arc('madinah',k,'#a87a12',(age-500-i*130)/900,2.6));if(age<2400)go=true}
- for(const b of fLay){const x=X(b.x),y=Y(b.y),q=fCalm||b.first?1:.2;if(b.free&&(Math.abs(b.tx-b.dx)+Math.abs(b.ty-b.dy)>.6)){b.dx+=(b.tx-b.dx)*q;b.dy+=(b.ty-b.dy)*q;go=true}
-  b.d.style.transform=`translate(${x}px,${y}px)`;b.c.style.transform=`translate(${x+b.dx-b.w/2}px,${y+b.dy-b.hh/2}px)`;b.c.classList.toggle('hid',!b.free)
-  if(b.free){const l=x+b.dx-b.w/2,r=l+b.w,t_=y+b.dy-b.hh/2,B=t_+b.hh;sv+=`<path d="M${x} ${y}L${Math.max(l,Math.min(r,x))} ${Math.max(t_,Math.min(B,y))}" stroke="#8f7a52" stroke-width="1.4" opacity="${b.off?.3:.8}"/>`}}
- $('#fs').innerHTML=sv;if(go)fTick()}
-function fBound(){fC.s=Math.max(.1,Math.min(3,fC.s));fC.x=Math.max(0,Math.min(fW,fC.x));fC.y=Math.max(0,Math.min(fH,fC.y))}
-function fZoom(k,x,y,d){const M=$('#fm'),s=Math.max(.1,Math.min(3,fC.s*k)),f=s/fC.s,b={s,x:fC.x+(x-M.clientWidth/2)/fC.s*(1-1/f),y:fC.y+(y-M.clientHeight/2)/fC.s*(1-1/f)};if(d)fF={a:{...fC},b,t:performance.now(),d};else{fF=null;fC=b;fBound()}fPlace(b);fTick()}
-const fp_=new Map;let fMv=0
-$('#fm').addEventListener('pointerdown',e=>{if(!FQ||fCity()||e.target.closest('#fh'))return;fp_.set(e.pointerId,[e.clientX,e.clientY]);if(fp_.size===1)fMv=0;fF=null})
-addEventListener('pointermove',e=>{const o=fp_.get(e.pointerId);if(!o)return;const x=e.clientX,y=e.clientY,r=$('#fm').getBoundingClientRect();if(fp_.size===1){fMv+=Math.abs(x-o[0])+Math.abs(y-o[1]);if(fMv>6){fC.x-=(x-o[0])/fC.s;fC.y-=(y-o[1])/fC.s;fBound();fTick()}}else{const q=[...fp_].find(p=>p[0]!==e.pointerId)[1],a=Math.hypot(o[0]-q[0],o[1]-q[1]),b=Math.hypot(x-q[0],y-q[1]);fMv=99;if(a>0)fZoom(b/a,(x+q[0])/2-r.left,(y+q[1])/2-r.top)}o[0]=x;o[1]=y})
-const fUp=e=>{if(!fp_.delete(e.pointerId)||fp_.size)return;if(fMv>6){fPlace(fC);fTick()}}
-addEventListener('pointerup',fUp);addEventListener('pointercancel',fUp)
-$('#fm').addEventListener('click',e=>{if(fMv>6){e.stopPropagation();e.preventDefault();fMv=0}},true)
-$('#fm').addEventListener('wheel',e=>{if(!FQ||fCity()||e.target.closest('#fh'))return;e.preventDefault();const r=$('#fm').getBoundingClientRect();fZoom(Math.exp(-Math.max(-120,Math.min(120,e.deltaY*(e.deltaMode?30:1)))*(e.ctrlKey?.01:.002)),e.clientX-r.left,e.clientY-r.top)},{passive:false})
-let fRz;addEventListener('resize',()=>{if(FQ){clearTimeout(fRz);fRz=setTimeout(()=>{fqDraw();fGo(false)},120)}})
+// ---- the map. The relief is one layer and the routes and names another. Dragging only moves the two layers, so
+// the browser has nothing to repaint; the routes are drawn again only while they grow or the zoom changes.
+let W=0,H=0,D=1,cx=false,A={l:0,r:1,t:0,b:1},C={s:.3,x:1400,y:800},flight=null,aim=null,vel=null,raf=0,t0=0,was=0,Ls=[],drawn=null
+const SIDE={madinah:'l',makkah:'r',kufa:'l',basra:'b',sham:'l',misr:'b',yemen:'r',baghdad:'t',khurasan:'t',maghrib:'b',andalus:'b'}
+function size(){const M=$('#fm');W=M.clientWidth;H=M.clientHeight;D=Math.max(1,devicePixelRatio||1);$('#im').style.width=fW/D+'px';cx=true;drawn=null}
+function area(){const p=$('#fp'),on=p.classList.contains('on'),r=on?p.getBoundingClientRect():0,top=$('#fh').offsetHeight,sm=small();A={l:14,r:W-14,t:top+6,b:H-14};if(on&&sm)A.b=Math.max(A.t+150,H-r.height-20);else if(on){if(L==='ar')A.l=r.width+34;else A.r=W-r.width-34}}
+function labels(){const m=mad(),B=$('#fc');if(city()){B.innerHTML='';Ls=[];return}
+ const ks=m?[...new Set(m.S.map(s=>s.p))]:['madinah',...FQ.o.L.map(o=>o[0]),'baghdad','khurasan','maghrib'].filter((k,i,a)=>a.indexOf(k)===i),seen=new Set(m?m.S.slice(0,step+1).map(s=>s.p):ks)
+ Ls=ks.map(k=>{const p=FQ.pl[k];return{k,x:fX(p[0]),y:fY(p[1]),now:!!m&&m.S[step].p===k,off:!seen.has(k),c:m?m.c:HOME[k]?FQ.m[HOME[k]].c:'#26211a',side:SIDE[k]}})
+ B.innerHTML=Ls.map(b=>`<i class="dt${b.now?' now':''}${b.off?' off':''}" style="--m:${b.c}"></i><button class="lb${b.now?' now':''}${b.off?' off':''}" style="--m:${b.c}" ${m?`data-c="${b.k}"`:`data-t="${b.k}"`}>${{sham:t('الشام','Sham'),maghrib:t('القيروان','Qayrawan'),andalus:t('الأندلس','al-Andalus')}[b.k]||pl(b.k)}</button>`).join('')
+ const ms=()=>{drawn=null;Ls.forEach((b,i)=>{b.d=B.children[i*2];b.e=B.children[i*2+1];b.w=b.e.offsetWidth;b.h=b.e.offsetHeight;b.v=''})};ms();if(document.fonts&&document.fonts.status!=='loaded')document.fonts.ready.then(()=>{if(Ls.length*2===B.children.length){ms();tick()}})}
+function frame(ks,min){const q=ks.map(k=>FQ.pl[k]),xs=q.map(p=>fX(p[0])),ys=q.map(p=>fY(p[1])),px=small()?46:110,py=small()?46:70,x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),s=Math.max(.12,Math.min(2,(A.r-A.l-2*px)/Math.max(x1-x0,min),(A.b-A.t-2*py)/Math.max(y1-y0,min*.6)));return{s,x:(x0+x1)/2-((A.l+A.r)/2-W/2)/s,y:(y0+y1)/2-((A.t+A.b)/2-H/2)/s}}
+function view(){const m=mad();if(m){const s=m.S[step];return frame(s.f?[s.f,s.p]:[s.p,...(step?[m.S[step-1].p]:[])],700)}return frame(small()?['misr','sham','kufa','basra','yemen','madinah']:['misr','sham','kufa','basra','yemen','madinah','khurasan','maghrib'],300)}
+function fly(ani){if(city())return;const b=view();t0=performance.now();aim=vel=null;if(!ani||calm){C=b;flight=null}else flight={a:{...C},b,t:t0,d:850};tick()}
+const tick=()=>{if(!raf)raf=requestAnimationFrame(paint)},keep=c=>{c.s=Math.max(.1,Math.min(2.6,c.s));c.x=Math.max(0,Math.min(fW,c.x));c.y=Math.max(0,Math.min(fH,c.y));return c}
+function paint(now){raf=0;if(!cx||city()){was=0;return}const dt=was?Math.min(50,now-was):16;was=now;let more=false
+ if(flight){const u=Math.min(1,Math.max(0,now-flight.t)/flight.d),e=u<.5?4*u**3:1-(-2*u+2)**3/2,a=flight.a,b=flight.b;C={s:a.s*(b.s/a.s)**e,x:a.x+(b.x-a.x)*e,y:a.y+(b.y-a.y)*e};if(u>=1)flight=null;else more=true}
+ else if(aim){const s=aim.s,e=1-Math.exp(-dt/75),n=Math.abs(Math.log(s/C.s))<.002?s:C.s*(s/C.s)**e;C=keep({s:n,x:aim.wx-(aim.px-W/2)/n,y:aim.wy-(aim.py-H/2)/n});if(n===s)aim=null;else more=true}
+ else if(vel){C.x-=vel[0]*dt/C.s;C.y-=vel[1]*dt/C.s;keep(C);const f=Math.exp(-dt/260);vel=[vel[0]*f,vel[1]*f];if(Math.hypot(...vel)<.02)vel=null;else more=true}
+ const m=mad(),age=calm?1e5:now-t0,grow=age<(m?1300:1800),s=C.s,ox=W/2-C.x*s,oy=H/2-C.y*s;if(grow)more=true
+ $('#im').style.transform=`translate(${ox}px,${oy}px) scale(${s*D})`
+ $('#ov').style.transform=`translate(${more?ox:Math.round(ox*D)/D}px,${more?oy:Math.round(oy*D)/D}px)`
+ // from here on, positions are inside the second layer
+ const fresh=!drawn||drawn!==s||grow||!more
+ if(fresh){let v='';const arc=(a,b,col,u,w,dash)=>{if(u<=0)return;const p=FQ.pl[a],q=FQ.pl[b],ax=fX(p[0])*s,ay=fY(p[1])*s,bx=fX(q[0])*s,by=fY(q[1])*s,k=.14*(bx<ax?1:-1),kx=(ax+bx)/2-(by-ay)*k,ky=(ay+by)/2+(bx-ax)*k,e=1-(1-Math.min(1,u))**3
+   const d=`M${ax} ${ay}Q${ax+(kx-ax)*e} ${ay+(ky-ay)*e} ${(1-e)**2*ax+2*e*(1-e)*kx+e*e*bx} ${(1-e)**2*ay+2*e*(1-e)*ky+e*e*by}`
+   v+=(dash?'':`<path d="${d}" stroke="#fffcf5" stroke-width="${w+3}" opacity=".8"/>`)+`<path d="${d}" stroke="${col}" stroke-width="${w}"${dash?' stroke-dasharray="1 7"':''}/>`}
+  if(m)m.S.forEach((q,i)=>{if(q.f&&q.f!==q.p&&i<=step)arc(q.f,q.p,m.c,i<step?9:(age-450)/800,i===step?3.6:2.2,i<step)})
+  else FQ.o.L.forEach(([k],i)=>arc('madinah',k,'#a87a12',(age-300-i*110)/800,2.4))
+  $('#ln').innerHTML=v}
+ for(const b of Ls){const x=b.x*s,y=b.y*s;let lx=b.side==='l'?x-13-b.w:b.side==='r'?x+13:x-b.w/2,ly=b.side==='t'?y-13-b.h:b.side==='b'?y+13:y-b.h/2
+  if(!m){if(lx+ox<A.l&&b.k==='maghrib')ly-=52;lx=Math.max(A.l-ox,Math.min(A.r-b.w-ox,lx));ly=Math.max(A.t-oy,Math.min(A.b-b.h-oy,ly))} // a city outside the picture keeps its name at the edge
+  const at_=`translate(${Math.round(lx*D)/D}px,${Math.round(ly*D)/D}px)`;if(at_!==b.v)b.e.style.transform=b.v=at_
+  if(fresh)b.d.style.transform=`translate(${x}px,${y}px)`}
+ drawn=s
+ if(more)tick();else was=0}
 
-function fPlayOff(){clearInterval(fPlay);fPlay=0}
-function fStepTo(i){const m=fMad();if(!m||!m.S[i])return;fqStep=i;fCards();fPanel();fGo(true)}
-function fSee(){if(fqSel===-1||!fSm())return;const T=$('#ft'),b=$(`.fn[data-p="${fqSel}"]`);if(b)T.scrollTo({top:T.scrollTop+b.getBoundingClientRect().top-$('#fh').getBoundingClientRect().bottom-18,behavior:fCalm?'auto':'smooth'})}
-$('#fq').onclick=e=>{const b=e.target.closest('button');if(!b){if(fqSel!==-1&&e.target.closest('#ft'))go(fqAt);return}const d=b.dataset,id=v=>isNaN(v)?v:+v
- if(b.id==='fe'){fqUp=!fqUp;$('#fp').classList.toggle('up',fqUp);$('#fm').classList.toggle('up',fqUp);b.ariaExpanded=fqUp;b.querySelector('em').firstChild.data=fqUp?fBack():t('اقرأ','Read');$('#fp').scrollTop=0;if(!fCity())fGo(true)}
- else if(d.t!==undefined)go(d.t)
- else if(d.z)fZoom(+d.z,$('#fm').clientWidth/2,$('#fm').clientHeight/2,250)
- else if(d.p)go(fqAt,id(d.p)===fqSel?undefined:id(d.p))
- else if(d.w){const k=id(d.w),s=fCity()?fqAt:fMad()&&fMad().S[fqStep].p,c=fHas(s,k)?s:Object.keys(FQ.c).find(c=>fHas(c,k));if(c)go(c,k)}
- else if(d.c){const m=fMad(),n=m.S.map((s,i)=>s.p===d.c?i:-1).filter(i=>i>=0);fPlayOff();fStepTo(n.find(i=>i>fqStep)??n[0])}
- else if(d.s){fPlayOff();fStepTo(fqStep+ +d.s)}else if(d.i){fPlayOff();fStepTo(+d.i)}
- else if(d.a==='city')go(fqAt)
+// ---- moving the map
+function zoom(k,px,py){flight=vel=null;const s=Math.max(.1,Math.min(2.6,(aim?aim.s:C.s)*k));aim={s,px,py,wx:C.x+(px-W/2)/C.s,wy:C.y+(py-H/2)/C.s};tick()}
+const pt=new Map;let moved=0,box=null,last=0
+$('#fm').addEventListener('pointerdown',e=>{if(!pt.size)moved=0;if(!cx||city()||e.target.closest('#fh'))return;box=$('#fm').getBoundingClientRect();pt.set(e.pointerId,[e.clientX,e.clientY]);flight=aim=vel=null})
+addEventListener('pointermove',e=>{const o=pt.get(e.pointerId);if(!o)return;const x=e.clientX,y=e.clientY
+ if(pt.size===1){const dx=x-o[0],dy=y-o[1];moved+=Math.abs(dx)+Math.abs(dy);if(moved>6){C.x-=dx/C.s;C.y-=dy/C.s;keep(C);const n=performance.now(),d=Math.max(8,n-last),v=vel_||[0,0];vel_=[v[0]*.6+dx/d*.4,v[1]*.6+dy/d*.4];last=n;tick()}}
+ else{const q=[...pt].find(p=>p[0]!==e.pointerId)[1],a=Math.hypot(o[0]-q[0],o[1]-q[1]),b=Math.hypot(x-q[0],y-q[1]);moved=99;vel_=null;if(a>0){const px=(o[0]+q[0])/2-box.left,py=(o[1]+q[1])/2-box.top,nx=(x+q[0])/2-box.left,ny=(y+q[1])/2-box.top,wx=C.x+(px-W/2)/C.s,wy=C.y+(py-H/2)/C.s,s=Math.max(.1,Math.min(2.6,C.s*b/a));C=keep({s,x:wx-(nx-W/2)/s,y:wy-(ny-H/2)/s});tick()}}
+ o[0]=x;o[1]=y})
+let vel_=null
+const up=e=>{if(!pt.delete(e.pointerId)||pt.size)return;if(moved>6&&vel_&&performance.now()-last<60&&!calm){vel=vel_;tick()}vel_=null}
+addEventListener('pointerup',up);addEventListener('pointercancel',up)
+$('#fm').addEventListener('click',e=>{if(moved>6){e.stopPropagation();e.preventDefault();moved=0}},true)
+$('#fm').addEventListener('wheel',e=>{if(!cx||city()||e.target.closest('#fh'))return;e.preventDefault();const r=$('#fm').getBoundingClientRect();zoom(Math.exp(-Math.max(-120,Math.min(120,e.deltaY*(e.deltaMode?30:1)))*(e.ctrlKey?.01:.0022)),e.clientX-r.left,e.clientY-r.top)},{passive:false})
+let rz;addEventListener('resize',()=>{if(cx){clearTimeout(rz);rz=setTimeout(()=>{size();draw();fly(false)},120)}})
+
+function stop(){clearInterval(play);play=0}
+function to(i){if(!mad()?.S[i])return;step=i;labels();card();fly(true)}
+$('#fq').onclick=e=>{const b=e.target.closest('button');if(!b){if(sel!==-1&&e.target.closest('#ft'))go(at);return}const d=b.dataset,id=v=>isNaN(v)?v:+v,m=mad()
+ if(d.t!==undefined)go(d.t)
+ else if(d.p)go(at,id(d.p)===sel?undefined:id(d.p))
+ else if(d.w){const k=id(d.w),s=m&&m.S[step].p,c=has(s,k)?s:Object.keys(FQ.c).find(c=>has(c,k));if(c)go(c,k)}
+ else if(d.c){const n=m.S.map((s,i)=>s.p===d.c?i:-1).filter(i=>i>=0);stop();to(n.find(i=>i>step)??n[0])}
+ else if(d.s){stop();to(step+ +d.s)}else if(d.i){stop();to(+d.i)}
+ else if(d.a==='text'){open=!open;card();see();if(m)fly(true)}
+ else if(d.a==='info'){info=!info;card()}
  else if(d.a==='lang')setLang(L==='ar'?'en':'ar',true)
  else if(d.a==='again')load()
- else if(d.a==='play'){if(fPlay)fPlayOff();else{fPlay=setInterval(()=>{if(fqStep<fMad().S.length-1)fStepTo(fqStep+1);else{fPlayOff();fPanel()}},7000);if(fqStep===fMad().S.length-1)return fStepTo(0);if(fqStep<fMad().S.length-1)return fStepTo(fqStep+1)}fPanel()}}
+ else if(d.a==='play'){if(play){stop();card()}else{play=setInterval(()=>{if(step<mad().S.length-1)to(step+1);else{stop();card()}},open?8000:3800);to(step===m.S.length-1?0:step+1)}}}
 lang();load()

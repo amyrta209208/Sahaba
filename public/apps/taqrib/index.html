@@ -143,7 +143,7 @@ header{grid-template-columns:1fr auto;padding:8px 12px 0;gap:6px 8px}#top{grid-c
 <section id="nt" aria-label=""><div id="nm"></div><aside id="tl" aria-live="polite"></aside></section>
 <section id="p" aria-live="polite"></section><div id="tip"></div>
 <script>
-const $=s=>document.querySelector(s), cv=$('#v'), cx=cv.getContext('2d')
+const $=s=>document.querySelector(s), cv=$('#v'), cx=cv.getContext('2d',{alpha:false})
 let L='ar'; try{if(localStorage.getItem('quraysh-lang')==='en')L='en'}catch{}
 const t=(a,e)=>L==='ar'?a:e, num=n=>n.toLocaleString(L==='ar'?'ar-EG':'en-US'), yr=n=>L==='ar'?n.toLocaleString('ar-EG',{useGrouping:false}):''+n
 const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'), ar=s=>`<span lang="ar" dir="rtl">${esc(s)}</span>`
@@ -253,17 +253,26 @@ function lines(p){if(p.l)return p.l;const w=p.t.split(' '),o=[[]],two=/^(عبد|
  const cut=(a,k)=>{let n=k;while(two.test(a[n-1])&&a[n])n++;return a.slice(0,n).join(' ')},r=o.slice(0,3).map((a,k)=>cut(a,k?2:1))
  if(o.length<3){const e=o.at(-1),z=cut(e,o.length>1?2:1).split(' ').length;if(e[z])r.push(e[z])}
  return p.l=r}
+// Thousands of circles are slow to draw, so they go on a sheet a little larger than the screen. While the map moves
+// the sheet is moved or stretched, and it is drawn afresh, sharp, once the map rests or runs off its edge.
+let SH=null,shAt='',rest=0
+function drawDots(g,ox,oy,w,h,s=S){const r=Math.max(1.1,DOT*s),big=r>=19,vis=Array.from({length:13},()=>[]),dim=[]
+ for(let i=0;i<N;i++){const x=X[i]*s+ox,y=Y[i]*s+oy;if(x<-r||y<-r||x>w+r||y>h+r)continue;(ok[i]?vis[P[i].r]:dim).push(i)}
+ const blob=(a,c)=>{if(!a.length)return;g.fillStyle=c;g.beginPath();for(const i of a){const x=X[i]*s+ox,y=Y[i]*s+oy;g.moveTo(x+r,y);g.arc(x,y,r,0,TW)}g.fill()}
+ blob(dim,'#eee6d6');vis.forEach((a,k)=>blob(a,big?TINT[k]:COL[k]));return vis}
+function sheet(){const m=Math.round(Math.min(W,H)*.3),w=W+2*m,h=H+2*m,c=SH?SH.c:document.createElement('canvas'),q=Math.round(w*dpr),z=Math.round(h*dpr);if(c.width!==q||c.height!==z){c.width=q;c.height=z}const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,q,z);g.setTransform(dpr,0,0,dpr,0,0);drawDots(g,OX+m,OY+m,w,h);SH={c,m,s:S,x:OX,y:OY,w:q/dpr,h:z/dpr}}
+function stamp(){const at=S+','+OX+','+OY,moving=at!==shAt;shAt=at;clearTimeout(rest);let k=1,x,y,good=false
+ if(SH&&moving){k=S/SH.s;x=OX-(SH.x+SH.m)*k;y=OY-(SH.y+SH.m)*k;let l=1e9,t=1e9,r=-1e9,b=-1e9;for(const a of GR){l=Math.min(l,a.x-a.R);r=Math.max(r,a.x+a.R);t=Math.min(t,a.y-a.R);b=Math.max(b,a.y+a.R)}
+  good=k>.62&&k<1.7&&x<=Math.max(0,l*S+OX-9)&&y<=Math.max(0,t*S+OY-9)&&x+SH.w*k>=Math.min(W,r*S+OX+9)&&y+SH.h*k>=Math.min(H,b*S+OY+9)}
+ if(!good){sheet();k=1;x=y=-SH.m}
+ cx.drawImage(SH.c,x,y,SH.w*k,SH.h*k);if(good)rest=setTimeout(draw,150)}
 function paint(now){pend=0;let go=false
  if(fl){const k=Math.min(1,(now-fl.a)/fl.ms),e=io(Math.max(0,k));if(k>=1){S=fl.s;OX=fl.x;OY=fl.y;fl=null}else{S=Math.exp(Math.log(fl.s0)+(Math.log(fl.s)-Math.log(fl.s0))*e);
    // move the centre in step with the zoom, so that the target stays in sight
    const d=fl.s/fl.s0,g=Math.abs(d-1)<.02?e:(1/fl.s0-1/S)/(1/fl.s0-1/fl.s);OX=W/2-(fl.w.x+(fl.v.x-fl.w.x)*g)*S;OY=H/2-(fl.w.y+(fl.v.y-fl.w.y)*g)*S;go=true}}
  if(mt<1){mt=Math.min(1,(now-m0)/850);const e=ease(Math.max(0,mt));for(let i=0;i<N;i++){X[i]=X0[i]+(X1[i]-X0[i])*e;Y[i]=Y0[i]+(Y1[i]-Y0[i])*e}if(mt<1)go=true}
- cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H)
- const r=Math.max(1.1,DOT*S),big=r>=19,vis=Array.from({length:13},()=>[]),dim=[];
- for(let i=0;i<N;i++){const x=X[i]*S+OX,y=Y[i]*S+OY;if(x<-r||y<-r||x>W+r||y>H+r)continue;(ok[i]?vis[P[i].r]:dim).push(i)}
- const blob=(a,c)=>{if(!a.length)return;cx.fillStyle=c;cx.beginPath();for(const i of a){const x=X[i]*S+OX,y=Y[i]*S+OY;cx.moveTo(x+r,y);cx.arc(x,y,r,0,TW)}cx.fill()}
- blob(dim,'#eee6d6')
- vis.forEach((a,k)=>blob(a,big?TINT[k]:COL[k]))
+ cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle='#fbf7ee';cx.fillRect(0,0,W,H)
+ const r=Math.max(1.1,DOT*S),big=r>=19;let vis;if(big||mt<1||N<1){vis=drawDots(cx,OX,OY,W,H);shAt=''}else stamp()
  if(big){cx.textAlign='center';cx.textBaseline='middle';cx.direction='rtl';const al=Math.min(1,(r-19)/8)
   vis.forEach((a,k)=>{cx.strokeStyle=COL[k];cx.lineWidth=Math.min(3,r*.055);cx.beginPath();for(const i of a){const x=X[i]*S+OX,y=Y[i]*S+OY;cx.moveTo(x+r-1,y);cx.arc(x,y,r-1,0,TW)}cx.stroke()})
   cx.fillStyle='#26211a';cx.globalAlpha=al
@@ -587,6 +596,6 @@ $('#res').onclick=e=>{const b=e.target.closest('[data-h]');if(b)pick(+b.dataset.
 $('#q').onkeydown=e=>{const d={ArrowDown:1,ArrowUp:-1}[e.key];if(d&&hits.length){e.preventDefault();const b=$('#res').querySelectorAll('button');b[sel]?.setAttribute('aria-selected','false');sel=(sel+d+hits.length)%hits.length;b[sel].setAttribute('aria-selected','true');b[sel].scrollIntoView({block:'nearest'})}else if(e.key==='Enter'){clearTimeout(tm);if(!$('#res').classList.contains('on'))results();pick(sel)}}
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#s'))$('#res').classList.remove('on')})
 
-function size(){W=innerWidth;H=innerHeight;dpr=Math.min(2.5,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;if(N){const c=cur;arrange('still');if(c>=0)toPoint(X[c],Y[c],S,1);else fit(true)}}
+function size(){W=innerWidth;H=innerHeight;dpr=Math.min(2,devicePixelRatio||1);shAt='';cv.width=W*dpr;cv.height=H*dpr;if(N){const c=cur;arrange('still');if(c>=0)toPoint(X[c],Y[c],S,1);else fit(true)}}
 ui();size();addEventListener('resize',size);document.fonts?.ready.then(draw)
 </script></body></html>
