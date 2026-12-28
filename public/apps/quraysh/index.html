@@ -554,7 +554,7 @@ let lw=0;function size(){W=innerWidth;H=innerHeight;DPR=Math.min(2,devicePixelRa
 addEventListener('resize',size);size();
 async function boot(){try{const r=await fetch('data.json');D=await r.json()}catch(e){$('p').textContent=L=='ar'?'تعذر تحميل بيانات الخريطة. أعد فتح الصفحة.':'The map data did not load. Reopen the page.';return}
  let dl=0;for(const p of D.people){P[p.id]=p;p.dl=dl++%19*16;p.w=[];if(p.p)(KID[p.p]??=[]).push(p.id);p.nm=l=>p[l];p.z=nz(p.ar+' '+(p.sa||'')+' '+p.en+' '+p.id)}
- for(const h of D.homes)for(const c of h[2])if(typeof c=='string')PH[c]??=[h[0],h[1]];
+ for(const h of D.homes)for(const c of h[2])if(typeof c=='string')PH[c]??=[typeof h[0]=='string'?h[0]:null,h[1]];
  for(const[a,b,s]of D.marriages){P[a].w.push([b,s]);P[b].w.push([a,s])}
  Object.assign(C,D.clans,{khuzaa:{id:'khuzaa',ar:'خزاعة',en:"Khuza'a",R:300},qays:{id:'qays',ar:'قيس وهوازن',en:'Qays and Hawazin',R:300},quraysh:{id:'quraysh',ar:'قريش',en:'Quraysh',R:300}});for(const i in C){const c=C[i];c.nm=l=>c[l];c.sh=l=>i=='amrawf'?c[l].replace(/^(بنو|Banu) /,''):c[l].replace(/ (بن|ibn) .*/,'');c.x=c.y=0;c.k=.05;c.a=0}
  await Promise.race([Promise.all(['600 20px Alexandria','500 16px "IBM Plex Sans Arabic"','600 16px "IBM Plex Sans Arabic"'].map(f=>document.fonts.load(f,'قريش Aa'))),new Promise(r=>setTimeout(r,2500))]).catch(()=>{});
