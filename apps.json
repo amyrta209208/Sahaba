@@ -3,9 +3,9 @@
     "id": "quraysh",
     "path": "/",
     "ready": true,
-    "ar": "بطون قريش",
-    "en": "Clans map",
-    "title": "خريطة بطون قريش والمدينة",
+    "ar": "السيرة",
+    "en": "Sirah",
+    "title": "السيرة",
     "about": "خريطة تفاعلية لبطون قريش والمدينة وأنسابهم · An interactive map of the clans of Quraysh and Madinah",
     "icon": "<circle cx='12' cy='5' r='2.6'/><circle cx='5' cy='18.5' r='2.6'/><circle cx='19' cy='18.5' r='2.6'/><path d='M12 7.6V12M5 15.9V12h14v3.9'/>"
   },
@@ -18,5 +18,15 @@
     "title": "تقريب التهذيب",
     "about": "رواة الحديث من كتاب تقريب التهذيب لابن حجر · The hadith narrators of Ibn Hajar's Taqrib al-Tahdhib",
     "icon": "<path d='M12 6.5C10 5 7 4.5 3.5 4.8v13.4c3.5-.3 6.5.2 8.5 1.7 2-1.5 5-2 8.5-1.7V4.8C17 4.5 14 5 12 6.5zM12 6.5v13.4'/>"
+  },
+  {
+    "id": "madaris",
+    "path": "/madaris/",
+    "ready": true,
+    "ar": "المدارس",
+    "en": "Schools",
+    "title": "المدارس",
+    "about": "خريطة مدن الفقه وكيف نشأت المذاهب الأربعة · A map of the cities of fiqh and how the four madhahib came to be",
+    "icon": "<path d='M4 20h16M5.5 20v-8.5h13V20M12 4c-3.2 1.8-4.8 4-4.8 7.5h9.6C16.8 8 15.2 5.8 12 4zM10 20v-3.2a2 2 0 0 1 4 0V20'/>"
   }
 ]

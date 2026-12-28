@@ -6,6 +6,7 @@ step, database or keys. Vercel serves it as set in `vercel.json`.
 
 - `public/apps/<id>/` holds each app's own files. `quraysh` is the map of the
   clans of Quraysh and Madinah. `taqrib` is Ibn Hajar's Taqrib al-Tahdhib.
+  `madaris` is the map of the cities of fiqh and the four madhahib.
 - `apps.json` lists the apps in the sidebar. After changing it, run
   `python3 tools/pages.py`, which writes the public page of each app.
 - `public/shell.css` and `public/shell.js` are the sidebar.
@@ -31,3 +32,13 @@ unclear.
 `life.json` feeds the page on teachers, students and timelines. Its sentences are quoted
 word for word, with volume and page, from the OpenITI copies of Tahdhib al-Kamal and of
 al-Dhahabi's Siyar A'lam al-Nubala'. A script collected them; no scholar has reviewed them.
+
+In `public/apps/madaris/`, `fiqh.json` holds the cities, their teachers and students, the
+steps of each madhhab and the quotes. The quotes are word for word, with the page, from
+OpenITI copies of al-Shirazi's Tabaqat al-Fuqaha, Ibn al-Qayyim's I'lam al-Muwaqqi'in,
+Ibn al-Madini's al-'Ilal, Qadi 'Iyad's Tartib al-Madarik, al-Saymari's Akhbar Abi Hanifah,
+al-Bayhaqi's Manaqib al-Shafi'i, Ibn al-Jawzi's Manaqib Ahmad, Ibn Khaldun's Muqaddimah
+and al-Dhahabi's Siyar. Each teacher line is in al-Mizzi's lists or in one of these books.
+The summaries were written by a computer; no scholar has reviewed them. The relief in
+`fiqh.webp` is drawn from the [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)
+elevation data and [Natural Earth](https://www.naturalearthdata.com/) coastlines.
