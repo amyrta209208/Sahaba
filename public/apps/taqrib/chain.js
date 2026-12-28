@@ -33,7 +33,7 @@ function load(people){
   return o})
 }
 // "عمر بن عبد الله بن الزبير القرشي" -> first: عمر, line: [عبد الله, الزبير], rest: [القرشي]
-function toNames(w){let k=0;const take=()=>{let a=w[k++];if(a==='عبد'||a==='عبيد'&&w[k]==='الله'||a==='ابو'||a==='ام')a+=' '+(w[k]?w[k++]:'');if(a==='ابو عبد'||a==='ام عبد')a+=' '+(w[k]?w[k++]:'');return a.includes(' ')?a:de(a)}
+function toNames(w){let k=0;const take=()=>{let a=w[k++]||'';if(a==='عبد'||a==='عبيد'&&w[k]==='الله'||a==='ابو'||a==='ام')a+=' '+(w[k]?w[k++]:'');if(a==='ابو عبد'||a==='ام عبد')a+=' '+(w[k]?w[k++]:'');return a.includes(' ')?a:de(a)}
  const o={kunya:'',first:'',line:[],rest:[]};if(!w.length)return o
  if((w[0]==='ابو'||w[0]==='ام')){o.kunya=w[k++]+' '+(w[k]||'');k++;if(w[k-1]==='عبد'&&w[k])o.kunya+=' '+w[k++];if(k<w.length&&w[k]!=='بن'&&w[k]!=='بنت'&&w[k]!=='مولي'&&(!isAl(w[k])||w[k+1]==='بن'))o.first=take()}
  else if(w[0]==='بن'||w[0]==='بنت'){k++;o.son=take()}else{if(isAl(w[0]))o.nis=w[0];o.first=take()}
