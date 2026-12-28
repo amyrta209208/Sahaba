@@ -33,6 +33,12 @@ unclear.
 word for word, with volume and page, from the OpenITI copies of Tahdhib al-Kamal and of
 al-Dhahabi's Siyar A'lam al-Nubala'. A script collected them; no scholar has reviewed them.
 
+`books.json` in the Taqrib app adds four books: Ibn Hajar's Ta'rif Ahl al-Taqdis and
+al-'Ijli's Ma'rifat al-Thiqat (OpenITI copies), and al-Rawd al-Basim and al-Salsabil
+al-Naqi by Nayif al-Mansuri (Dar al-'Asimah, 1432 AH). The last two are in copyright: only
+names, death years, short verdicts and page references are kept, with a link to each entry at
+al-Maktaba al-Shamela. A script matched the names; no scholar has reviewed it.
+
 In `public/apps/madaris/`, `fiqh.json` holds the cities, their teachers and students, the
 steps of each madhhab and the quotes. The quotes are word for word, with the page, from
 OpenITI copies of al-Shirazi's Tabaqat al-Fuqaha, Ibn al-Qayyim's I'lam al-Muwaqqi'in,
