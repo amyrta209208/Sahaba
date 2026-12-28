@@ -22,3 +22,8 @@ The fonts, Alexandria and IBM Plex Sans Arabic, are under the SIL Open Font Lice
 The text of Taqrib al-Tahdhib is from the [OpenITI](https://github.com/OpenITI/0875AH)
 corpus (the 1406 AH Dar al-Rashid edition). In `public/apps/taqrib/`, `people.json` holds
 what a script read out of each entry and `text.json` holds the entries themselves.
+
+Paste a hadith into the Taqrib app and `chain.js` finds each narrator. `links.json` holds
+who narrated from whom, read by a script from the OpenITI copy of al-Mizzi's Tahdhib
+al-Kamal. A computer matches the names, so the page shows other candidates when a name is
+unclear.

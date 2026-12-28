@@ -14,7 +14,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ink);outline-of
 svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;width:19px;height:19px}
 #v{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;outline:none;-webkit-user-select:none;user-select:none}
 #v.g{cursor:grabbing}#v.p{cursor:pointer}
-header{position:fixed;inset-inline:0;top:0;display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,440px) minmax(200px,1fr);gap:10px 14px;align-items:center;padding:12px 16px;pointer-events:none;z-index:3}
+header{position:fixed;inset-inline:0;top:0;display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,620px) minmax(200px,1fr);gap:10px 14px;align-items:center;padding:12px 16px;pointer-events:none;z-index:3}
 header>*{pointer-events:auto}
 header::before{content:'';position:absolute;inset:0 0 -14px;z-index:-1;background:linear-gradient(#fbf7eef5 60%,#fbf7ee00);pointer-events:none}
 h1{font:600 19px/1.25 var(--h);margin:0;pointer-events:none}h1 small{display:block;font:400 13px/1.5 "IBM Plex Sans Arabic",sans-serif;color:var(--mut)}
@@ -22,12 +22,13 @@ h1{font:600 19px/1.25 var(--h);margin:0;pointer-events:none}h1 small{display:blo
 .b:active{transform:scale(.95)}
 #tools{display:flex;gap:8px;justify-content:end}
 #inf{padding:0;font:600 17px/1 var(--h)}
-#s{position:relative}
+#top{display:grid;grid-template-columns:1fr 1fr;gap:10px}#s{position:relative}
+#ho{height:46px;border-radius:23px;background:#2f5d4a;color:#fff;box-shadow:var(--sh);padding:0 16px;display:flex;align-items:center;gap:10px;font-size:16px;font-weight:500;text-align:start;white-space:nowrap;transition:transform .15s}#ho:active{transform:scale(.97)}#ho svg{flex:none}
 #q{width:100%;height:46px;border:0;border-radius:23px;background:var(--card);box-shadow:var(--sh);padding:0 46px;font-size:16px;outline-offset:0}
 #q::placeholder{color:#7d7364}#q::-webkit-search-cancel-button{display:none}
 #s>svg{position:absolute;inset-inline-start:16px;top:14px;color:var(--mut);pointer-events:none}
 #qx{position:absolute;inset-inline-end:3px;top:1px;width:44px;height:44px;display:none;place-items:center}#s.has #qx{display:grid}
-#res{position:absolute;inset-inline:0;top:54px;background:var(--card);border-radius:22px;box-shadow:0 1px 2px #5a431f1f,0 18px 50px #5a431f2b;max-height:min(60vh,520px);overflow-y:auto;overscroll-behavior:contain;padding:6px;display:none}
+#res{position:absolute;inset-inline-start:0;width:calc(200% + 10px);top:54px;background:var(--card);border-radius:22px;box-shadow:0 1px 2px #5a431f1f,0 18px 50px #5a431f2b;max-height:min(60vh,520px);overflow-y:auto;overscroll-behavior:contain;padding:6px;display:none}
 #res.on{display:block}
 #res button,.ref{display:grid;grid-template-columns:12px 1fr;gap:0 11px;width:100%;text-align:start;padding:9px 12px;border-radius:16px;align-items:center}
 #res button b,.ref b{font-weight:500;line-height:1.45}#res small,.ref small{grid-column:2;color:var(--mut);font-size:13px;line-height:1.45}
@@ -69,7 +70,7 @@ h3{font:500 13.5px/1.4 var(--h);color:var(--mut);margin:18px 0 6px}
 #p p.t{margin:9px 0 0}
 #load{position:fixed;inset:0;display:grid;place-items:center;color:var(--mut);pointer-events:none;transition:opacity .4s}
 @media(max-width:760px){
-header{grid-template-columns:1fr auto;padding:8px 12px 0;gap:6px 8px}#s{grid-column:1/-1;grid-row:2}h1{font-size:17px}h1 small{font-size:12px}
+header{grid-template-columns:1fr auto;padding:8px 12px 0;gap:6px 8px}#top{grid-column:1/-1;grid-row:2;gap:8px}#res{width:calc(200% + 8px)}#ho{padding:0 13px;gap:8px;font-size:15.5px}#q{padding:0 42px 0 12px}[dir=rtl] #q{padding:0 42px 0 12px}[dir=ltr] #q{padding:0 12px 0 42px}#s.has #q{padding-inline-end:42px}h1{font-size:17px}h1 small{font-size:12px}
 #view{top:112px}#view button{padding:0 17px;min-height:38px}
 #z{display:none}
 #p{inset-inline:0;top:auto;bottom:0;width:auto;max-height:66%;border-radius:26px 26px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));transform:translateY(40px)}
@@ -80,16 +81,38 @@ header{grid-template-columns:1fr auto;padding:8px 12px 0;gap:6px 8px}#s{grid-col
 @media(min-width:761px) and (max-width:1180px){#pan{display:block}.row{justify-content:center;flex-wrap:wrap}.row+.row{border:0;margin:0;padding:0}}
 @media(min-width:761px) and (max-width:1500px){[lang=en] #pan{display:block}[lang=en] .row{justify-content:center}[lang=en] .row+.row{border:0;margin:0;padding:0}[lang=en] #z{bottom:160px}}
 @media(max-width:760px){#p.gp{max-height:48%}}
+#hd{position:fixed;inset:0;background:var(--bg);z-index:4;overflow-y:auto;overscroll-behavior:contain;visibility:hidden;opacity:0;transform:translateY(14px);transition:opacity .22s,transform .3s cubic-bezier(.2,.9,.25,1),visibility .22s}#hd.on{visibility:visible;opacity:1;transform:none}
+#hb{max-width:660px;margin:0 auto;padding:16px 18px calc(48px + env(safe-area-inset-bottom,0px))}#hb.w{max-width:1000px}
+.ht{display:flex;align-items:center;justify-content:space-between;gap:12px}.ht h2{font-size:22px}
+#hx{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;background:var(--card);box-shadow:var(--sh);flex:none}
+#ha{display:block;width:100%;min-height:148px;margin:12px 0 0;padding:14px 18px;border:1.5px solid #d8cbb1;border-radius:22px;background:var(--card);color:var(--ink);font:18px/1.95 "IBM Plex Sans Arabic",sans-serif;resize:vertical}#ha:focus{outline:0;border-color:#2f5d4a;box-shadow:0 0 0 3px #2f5d4a26}#ha::placeholder{color:#7d7364}#ha.s{min-height:0;height:92px}
+.ha{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;align-items:center}.ha .b{box-shadow:none;background:#f1e8d6;font-size:14.5px}.ha #hg{background:#2f5d4a;color:#fff;font-size:16px;padding:0 24px}
+.hn{margin:20px 0 0;color:var(--mut);font-size:14.5px;line-height:1.7}.hm{margin:22px 0 0;font-size:17px;line-height:1.8}
+#hr{display:grid;gap:26px 30px;margin-top:14px}#hr h3{margin:0 0 8px;font-size:15px;color:var(--ink)}
+.w #hr{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.ch{list-style:none;margin:0;padding:0}.ch>li{position:relative;padding:0 0 20px}
+.ch>li:not(:last-child)::before{content:'';position:absolute;inset-inline-start:20px;top:22px;bottom:-22px;border-inline-start:3px solid #cdbfa5;margin-inline-start:-1.5px}
+.ch>li.br:not(:last-child)::before{border-inline-start-style:dotted}
+.nr{position:relative;display:grid;grid-template-columns:41px 1fr;gap:0 13px;align-items:start}.wi{position:relative;margin:9px 0;padding:2px 12px;margin-inline-start:54px;width:max-content;border-radius:10px;background:#f1e8d6;color:#574f42;font-size:13px}
+.nr>i{width:41px;height:41px;border-radius:50%;margin-top:1px;box-shadow:0 0 0 5px var(--bg)}.nr>i.no{background:var(--bg);border:2.5px dashed #aa9e8a}
+.nb{display:block;text-align:start;width:100%;border-radius:12px}.nb b{display:block;font:600 17.5px/1.5 var(--h)}
+.ti{display:inline-block;margin:5px 0 0;padding:4px 13px;border-radius:14px;color:#fff;font-weight:500;font-size:15.5px;line-height:1.5}.ti.dk{color:var(--ink)}
+.nb small{display:block;margin-top:4px;color:var(--mut);font-size:13.5px;line-height:1.5}
+.lk{color:#6b4a12;font-size:14px;line-height:1.55;margin:6px 0 0}.chg{min-height:32px;color:var(--mut);font-size:13.5px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#c9bca3}
+.al{display:grid;gap:4px;margin:6px 0 0}.al button{display:grid;grid-template-columns:14px 1fr;gap:10px;align-items:center;text-align:start;min-height:44px;padding:6px 12px;background:var(--card);border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);font-size:15px;line-height:1.45}.al i{width:14px;height:14px;border-radius:50%}.al small{color:var(--mut);font-size:13px}
+@media(min-width:1100px){body.hc #hb{margin-inline-start:440px;margin-inline-end:24px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
 <canvas id="v" tabindex="0"></canvas>
 <div id="load"></div>
 <header><h1></h1>
-<div id="s" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-controls="res" aria-expanded="false"><button id="qx"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="res" role="listbox"></div></div>
+<div id="top"><div id="s" role="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false" role="combobox" aria-controls="res" aria-expanded="false"><button id="qx"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="res" role="listbox"></div></div>
+<button id="ho"><svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="12" cy="19.5" r="2.2"/><path d="M12 6.9v2.7M12 14.4v2.7"/></svg><span></span></button></div>
 <div id="tools"><button class="b" id="inf">i</button><button class="b" id="lang"></button></div></header>
 <div id="view" role="group"></div>
 <div id="z"><button class="b" id="zi"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button class="b" id="zo"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><button class="b" id="zf"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 <footer><div id="cnt" aria-live="polite"></div><div id="pan"><div class="row" id="books"></div><div class="row" id="key"></div></div></footer>
+<section id="hd" aria-label=""><div id="hb"></div></section>
 <section id="p" aria-live="polite"></section><div id="tip"></div>
 <script>
 const $=s=>document.querySelector(s), cv=$('#v'), cx=cv.getContext('2d')
@@ -239,7 +262,7 @@ function filter(){for(let i=0;i<N;i++)ok[i]=(book<0||P[i].m>>book&1)&&(key<0||KE
 // ---- controls
 function ui(){document.documentElement.lang=L;document.documentElement.dir=L==='ar'?'rtl':'ltr'
  $('h1').innerHTML=t('تقريب التهذيب<small>ابن حجر العسقلاني</small>','Taqrib al-Tahdhib<small>Ibn Hajar al-‘Asqalani</small>');document.title=t('تقريب التهذيب','Taqrib al-Tahdhib')
- $('#lang').textContent=t('English','العربية');$('#inf').ariaLabel=t('عن الكتاب','About');$('#q').placeholder=t('ابحث عن راوٍ','Search a narrator in Arabic');$('#q').ariaLabel=$('#q').placeholder;$('#qx').ariaLabel=t('مسح','Clear')
+ $('#lang').textContent=t('English','العربية');$('#inf').ariaLabel=t('عن الكتاب','About');$('#ho span').textContent=t('الصق حديثًا','Paste a hadith');$('#q').placeholder=t('ابحث عن راوٍ','Search names');$('#q').ariaLabel=$('#q').placeholder;$('#qx').ariaLabel=t('مسح','Clear')
  $('#zi').ariaLabel=t('تكبير','Zoom in');$('#zo').ariaLabel=t('تصغير','Zoom out');$('#zf').ariaLabel=t('عرض الكل','Show all')
  $('#view').innerHTML=VIEWS.map(v=>`<button data-v="${v[0]}" aria-pressed="${v[0]===view}">${t(v[1],v[2])}</button>`).join('')
  $('#books').innerHTML=[[0,'كل الكتب','All books'],...SIX].map((b,i)=>`<button data-b="${i-1}" aria-pressed="${i-1===book}">${t(b[1],b[2])}</button>`).join('')
@@ -248,7 +271,7 @@ function ui(){document.documentElement.lang=L;document.documentElement.dir=L==='
 $('#view').onclick=e=>{const b=e.target.closest('[data-v]');if(!b||b.dataset.v===view)return;view=b.dataset.v;ui();if(cur<0)shut();arrange();if(cur>=0)toPoint(X1[cur],Y1[cur],Math.max(S,5));else fit()}
 $('#books').onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;book=+b.dataset.b;ui();filter()}
 $('#key').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;key=key===+b.dataset.k?-1:+b.dataset.k;ui();filter()}
-function setLang(l,save){if(l===L)return;L=l;if(save)try{localStorage.setItem('quraysh-lang',L)}catch{}ui();arrange('still');if(cur>=0){card(cur);toPoint(X[cur],Y[cur],Math.max(S,5),1)}else{shut();fit(true)}}
+function setLang(l,save){if(l===L)return;L=l;if(save)try{localStorage.setItem('quraysh-lang',L)}catch{}ui();arrange('still');if(cur>=0){card(cur);toPoint(X[cur],Y[cur],Math.max(S,5),1)}else{shut();fit(true)}if(hdOn)hdDraw()}
 $('#lang').onclick=()=>setLang(L==='ar'?'en':'ar',true)
 addEventListener('storage',e=>{if(e.key==='quraysh-lang')setLang(e.newValue==='en'?'en':'ar')})
 $('#zi').onclick=()=>zoomAt(W/2,H/2,2,300);$('#zo').onclick=()=>zoomAt(W/2,H/2,.5,300);$('#zf').onclick=()=>{close();fit()}
@@ -277,16 +300,16 @@ function hover(e){const r=DOT*S,i=r>=2.4?at(e.clientX,e.clientY,1):-1,T=$('#tip'
  const p=P[i];T.innerHTML=ar(p.t)+`<small>${p.w?ar(p.w):t(RANK[p.r][0],RANK[p.r][1])}</small>`;const w=T.offsetWidth;T.style.transform=`translate(${Math.max(8,Math.min(W-w-8,e.clientX-w/2))}px,${e.clientY-T.offsetHeight-14}px)`;T.style.opacity=1}
 cv.onpointerleave=()=>$('#tip').style.opacity=0
 cv.onkeydown=e=>{const k={ArrowLeft:[80,0],ArrowRight:[-80,0],ArrowUp:[0,80],ArrowDown:[0,-80]}[e.key];if(k){OX+=k[0];OY+=k[1];bound();draw()}else if(e.key==='+'||e.key==='=')zoomAt(W/2,H/2,1.5,200);else if(e.key==='-')zoomAt(W/2,H/2,.66,200)}
-addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#res').classList.contains('on'))$('#res').classList.remove('on');else close()}else if(e.key==='/'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus()}})
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#res').classList.contains('on'))$('#res').classList.remove('on');else close()}else if(e.key==='/'&&!hdOn&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus()}})
 
 // ---- panel
-const panel=(h,gp)=>{const p=$('#p');p.classList.toggle('gp',!!gp);p.innerHTML=`<button id="x" aria-label="${t('إغلاق','Close')}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`+h;p.scrollTop=0;p.classList.add('on')}
-function shut(){$('#p').classList.remove('on');cur=-1;draw()}
-function close(){shut();if(location.hash)location.hash=''}
+const panel=(h,gp)=>{const p=$('#p');p.classList.toggle('gp',!!gp);p.innerHTML=`<button id="x" aria-label="${t('إغلاق','Close')}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>`+h;p.scrollTop=0;p.classList.add('on');document.body.classList.toggle('hc',hdOn)}
+function shut(){$('#p').classList.remove('on');document.body.classList.remove('hc');cur=-1;draw()}
+function close(){shut();const h=hdOn?'hadith':'';if(location.hash.slice(1)!==h)location.hash=h}
 $('#p').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='x')close();else if(b.dataset.o)open(+b.dataset.o);else if(b.id==='cp'){const p=P[cur];navigator.clipboard.writeText(`${TX[cur]}\n(${'تقريب التهذيب'}، ابن حجر العسقلاني، رقم ${p.n}، ص ${p.pg})`).then(()=>b.textContent=t('نُسخ','Copied'),()=>b.textContent=t('تعذر النسخ','Could not copy'))}}
 function open(i){location.hash==='#'+P[i].id?show(i):location.hash=P[i].id}
 function show(i){cur=i;card(i);toPoint(X1[i],Y1[i],Math.max(Math.min(S,11),W<761?6.5:7.5))}
-function route(){const i=byId.get(location.hash.slice(1));if(i!==undefined)show(i);else if(cur>=0)shut()}
+function route(){const h=location.hash.slice(1),i=byId.get(h);if(i!==undefined)return show(i);if(cur>=0)shut();if(h==='hadith')hdShow();else if(hdOn)hdHide()}
 addEventListener('hashchange',route)
 const dots=(n,v,c)=>`<div class="st" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i${i+1===v?` class="on" style="background:${c}"`:''}></i>`).join('')}</div>`
 const ORDF=['','الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة','التاسعة','العاشرة','الحادية عشرة','الثانية عشرة'],ORDE=['','1st','2nd','3rd','4th','5th','6th','7th','8th','9th','10th','11th','12th']
@@ -320,7 +343,51 @@ function about(){cur=-1;panel(`<h2>${t('عن هذا التطبيق','About this 
 <p class="t">${t('«تقريب التهذيب» كتاب الحافظ ابن حجر العسقلاني (ت ٨٥٢ هـ) في رواة الحديث. حكم فيه على كل راوٍ بعبارة قصيرة، وجعلهم اثنتي عشرة مرتبة واثنتي عشرة طبقة.','Taqrib al-Tahdhib is the book of Ibn Hajar al-‘Asqalani (d. 852 AH) on the narrators of hadith. He judges each narrator in a short phrase, and sorts them into twelve ranks and twelve generations.')}</p>
 <h3>${t('كيف تستعمله','How to use it')}</h3><p class="t">${t('كل نقطة ترجمة، ولونها حكم ابن حجر. اضغط مجموعة لتقترب منها، ثم اضغط راويًا. واختر كتابًا أو لونًا من الأسفل لترى رواته وحدهم.','Each dot is one entry, coloured by Ibn Hajar’s judgement. Press a group to go closer, then press a narrator. Pick a book or a colour at the bottom to see only those narrators.')}</p>
 <h3>${t('من أين النص','Where the text comes from')}</h3><p class="t">${t('النص من نسخة OpenITI الرقمية لطبعة دار الرشيد (١٤٠٦ هـ، تحقيق محمد عوامة)، والأرقام والصفحات منها. وقابلنا المراتب والطبقات والوفيات بطبعة ثانية (تحقيق مصطفى عطا) في أكثر التراجم، ونبهنا على الخلاف في موضعه.','The text is the OpenITI digital copy of the Dar al-Rashid edition (1406 AH, ed. Muhammad ‘Awwama), and the numbers and pages are from it. Ranks, generations and death years were compared with a second edition (ed. Mustafa ‘Ata) for most entries; differences are noted on the entry.')} <a href="https://github.com/OpenITI/0875AH" target="_blank" rel="noopener" style="color:inherit">OpenITI</a></p>
+<h3>${t('رجال الحديث','People of a hadith')}</h3><p class="t">${t('الصق حديثًا بإسناده فيظهر رجاله بأحكام ابن حجر. يستعين التطبيق بأسماء الشيوخ والتلاميذ في «تهذيب الكمال» للمزي (نسخة OpenITI الرقمية) ليميز بين من تشابهت أسماؤهم. النص الذي تلصقه لا يغادر جهازك.','Paste a hadith with its chain to see its people with Ibn Hajar’s judgements. To tell apart people with the same name, the app uses the lists of teachers and students in al-Mizzi’s Tahdhib al-Kamal (OpenITI digital copy). The text you paste does not leave your device.')}</p>
 <h3>${t('ما ليس من الكتاب','What is not from the book')}</h3><p class="t">${t('وضع الراوي في مرتبة بلونها عمل آلي من عبارة ابن حجر، ولم يراجعه أهل العلم. وكذلك إضافة المئات إلى سنة الوفاة. فإن أشكل عليك شيء فالعبرة بنصه المكتوب في كل ترجمة.','A computer placed each narrator in a rank from Ibn Hajar’s wording, and added the hundreds to the death years. No scholar has reviewed this. If something looks wrong, go by his own text, shown on every entry.')}${L==='en'?' Names and his text stay in Arabic; only the headings and scales are translated.':''}</p>`)}
+
+// ---- a hadith's chain
+let hdOn=false,HT='',HC=null,hBusy=false,hFix=[],hOpen='',hReady=null
+const EX=[['إنما الأعمال بالنيات','Actions are by intentions','حدثنا الحميدي عبد الله بن الزبير قال حدثنا سفيان قال حدثنا يحيى بن سعيد الأنصاري قال أخبرني محمد بن إبراهيم التيمي أنه سمع علقمة بن وقاص الليثي يقول سمعت عمر بن الخطاب رضي الله عنه على المنبر قال سمعت رسول الله صلى الله عليه وسلم يقول إنما الأعمال بالنيات وإنما لكل امرئ ما نوى'],
+['طلب العلم فريضة','Seeking knowledge','حدثنا هشام بن عمار حدثنا حفص بن سليمان حدثنا كثير بن شنظير عن محمد بن سيرين عن أنس بن مالك قال قال رسول الله صلى الله عليه وسلم طلب العلم فريضة على كل مسلم']]
+// the names, and who narrated from whom, are only fetched when the box is opened
+const hLoad=()=>hReady=hReady||Promise.all([textReady,fetch('links.json').then(r=>{if(!r.ok)throw 0;return r.json()}),window.Chain||new Promise((y,n)=>{const e=document.createElement('script');e.src='chain.js';e.onload=y;e.onerror=n;document.head.append(e)})]).then(([,k])=>{
+ const from=k.from.map(a=>{let v=0;return a.map(x=>v+=x)}),deg=from.map(a=>a.length);from.forEach(a=>a.forEach(x=>deg[x]++))
+ const names=new Map;for(const r of REF)if(r[2]>=0&&r[1]<=32&&!/صواب|وهم|غلط|خطأ/.test(r[0])){const n=r[0].split(/ (?:هو|اسمه|صوابه|هي|عن|بضم|بفتح|بكسر|جماعة) /)[0];(names.get(r[2])||names.set(r[2],[]).get(r[2])).push(n)}
+ Chain.load(P.map((p,i)=>({t:p.t,x:TX[i],aka:p.aka,extra:k.names[i],refs:names.get(i),g:p.g,y:p.y,s:Math.log2(1+deg[i])/6+(p.s.includes('ع')?.35:0)})))
+ Chain.setKufa(byId.get('3613'),k.kufa);Chain.setShort(k.short);Chain.setLinks(from)}).catch(e=>{hReady=null;throw e})
+function hdShow(){if(!hdOn){hdOn=true;$('#hd').classList.add('on');hdDraw();if(!HT&&matchMedia('(hover:hover)').matches)$('#ha').focus();setTimeout(()=>hLoad().catch(()=>{}),350)}}
+function hdHide(){hdOn=false;$('#hd').classList.remove('on')}
+$('#ho').onclick=()=>{location.hash='hadith'}
+function hdDraw(){const B=$('#hb'),w=HC&&HC.chains.length>1;B.classList.toggle('w',!!w);$('#hd').ariaLabel=t('رجال الحديث','People of the hadith')
+ B.innerHTML=`<div class="ht"><h2>${t('رجال الحديث','People of the hadith')}</h2><button id="hx" aria-label="${t('إغلاق','Close')}"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<textarea id="ha" class="${HC&&HC.chains.length?'s':''}" lang="ar" dir="${HT||L==='ar'?'rtl':'ltr'}" spellcheck="false" aria-label="${t('نص الحديث بإسناده','The hadith with its chain, in Arabic')}" placeholder="${t('الصق الحديث هنا مع إسناده: حدثنا فلان عن فلان…','Paste the hadith here in Arabic, with its chain of names')}">${esc(HT)}</textarea>
+<div class="ha"><button class="b" id="hg">${t('أظهر رجاله','Show its people')}</button>${HT?`<button class="b" id="hc">${t('مسح','Clear')}</button>`:`<span class="k">${t('أو جرّب:','Or try:')}</span>`+EX.map((e,i)=>`<button class="b" data-e="${i}">${t(e[0],e[1])}</button>`).join('')}</div>
+<div id="hz" aria-live="polite">${hBusy?`<p class="hm">${t('لحظة…','One moment…')}</p>`:HC?chains():''}</div>`}
+function chains(){if(HC.fail)return`<p class="hm">${t('تعذر تحميل البيانات. تحقق من الاتصال ثم أعد المحاولة.','The data could not be loaded. Check your connection and try again.')}</p>`
+ if(!HC.chains.length)return`<p class="hm">${/[\u0621-\u064a]/.test(HT)?t('لم أجد إسنادًا في هذا النص. الصق الحديث مع أسماء رواته، مثل: حدثنا فلان عن فلان.','I found no chain in this text. Paste the hadith together with the names of its narrators, such as: حدثنا … عن …'):t('الصق النص العربي للحديث مع إسناده.','Paste the Arabic text of the hadith, with its chain.')}</p>`
+ const many=HC.chains.length>1
+ return`<p class="hn">${t('اللون والعبارة حكم ابن حجر في كل راوٍ وحده، وليسا حكمًا على الحديث. اضغط الاسم لترى ترجمته.','The colour and title are Ibn Hajar’s judgement of each person alone. They do not grade the hadith. Press a name for the full entry.')}</p>
+<div id="hr">${HC.chains.map((c,a)=>`<div>${many?`<h3>${t('الإسناد '+(ORDF[a+1]?.replace(/ى$/,'ى').replace('الأولى','الأول').replace(/ة$/,'')||num(a+1)),'Chain '+(a+1))}</h3>`:''}<ol class="ch">${c.steps.map((s,k)=>`<li class="${s.people.some(p=>p.down)?'':'br'}">${s.people.map((p,j)=>(j?`<p class="wi">${t('ومعه في الموضع نفسه','Together with, in the same place')}</p>`:'')+person(p,a,k,j)).join('')}</li>`).join('')}</ol></div>`).join('')}</div>
+<p class="hn">${t('الخط المتصل: ذكر المزي في «تهذيب الكمال» أن هذا روى عن الذي بعده. والخط المنقط: لم أجد ذلك في النسخة الرقمية. مطابقة الأسماء آلية وقد تخطئ، فراجعها.','A solid line means al-Mizzi’s Tahdhib al-Kamal lists the first as narrating from the next. A dotted line means I did not find that in the digital copy. A computer matches the names and can be wrong, so check them.')}</p>`}
+const mini=i=>{const p=P[i];return[p.w?ar(p.w):t(RANK[p.r][0],RANK[p.r][1]),p.y?died(p):p.g?t('الطبقة '+GEN[p.g][0],GEN[p.g][1]+' generation'):''].filter(Boolean).join(' · ')}
+function person(m,a,k,j){const id=a+'.'+k+'.'+j
+ if(m.p<0)return`<div class="nr"><i class="no"></i><div class="nb"><b>${ar(m.name)}</b><small>${m.vague?t('لم يُسمَّ في الإسناد','Not named in the chain'):t('لم أجده في التقريب','Not found in the Taqrib')}</small></div></div>`
+ const p=P[m.p],pin=hFix[a]&&hFix[a][k+'.'+j]!=null,open=hOpen===id||(!m.sure&&!pin),o=[...new Set([...(m.alt||[]),...(m.rel?[]:Chain.others(m.name,m.p))])].filter(i=>i!==m.p).slice(0,m.sure||pin||hOpen===id?8:Math.max(1,m.alt.length))
+ return`<div class="nr"><i style="background:${COL[p.r]}"></i><div><button class="nb" data-o="${m.p}"><b>${ar(p.t)}</b><span class="ti${DARK.has(p.r)?' dk':''}" style="background:${COL[p.r]}">${p.w?ar(p.w):t(RANK[p.r][0],RANK[p.r][1])}</span><small>${[p.r===1&&!p.w?'':L==='en'?RANK[p.r][1]:'',p.g?t('الطبقة '+GEN[p.g][0],GEN[p.g][1]+' generation'):'',died(p)&&t('ت ','d. ')+died(p)].filter(Boolean).join(' · ')}</small></button>
+${pin?`<p class="lk">${t('أنت اخترته','You chose this person')}</p>`:!m.sure?`<p class="lk">${t('الاسم في الإسناد يصلح لأكثر من واحد، وقد يكون:','The name in the chain fits more than one person. It could also be:')}</p>`:m.sure===1?`<p class="lk">${t('الأرجح أنه هو','Most likely this person')}</p>`:''}
+${open&&o.length?`<div class="al">${o.map(i=>`<button data-f="${id}.${i}"><i style="background:${COL[P[i].r]}"></i><span>${ar(P[i].t)}<br><small>${mini(i)}</small></span></button>`).join('')}</div>`:o.length?`<button class="chg" data-c="${id}">${t('ليس هو؟','Not this person?')}</button>`:''}</div></div>`}
+let hRun=0
+function hdGo(){HT=$('#ha').value.trim();HC=null;hFix=[];hOpen='';if(!HT)return hdDraw();$('#ha').blur();hBusy=true;hdDraw();const me=++hRun
+ hLoad().then(()=>{if(me!==hRun)return;HC=Chain.run(HT,n=>byId.get(''+n))},()=>{if(me===hRun)HC={fail:1,chains:[]}}).then(()=>{if(me!==hRun)return;hBusy=false;hdDraw();$('#hd').scrollTo({top:0})})}
+$('#hd').addEventListener('paste',e=>{if(e.target.id==='ha')setTimeout(hdGo)})
+$('#hd').addEventListener('input',e=>{if(e.target.id==='ha')e.target.dir=e.target.value||L==='ar'?'rtl':'ltr'})
+$('#hd').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset
+ if(b.id==='hx'){if(cur>=0)shut();location.hash=''}else if(b.id==='hg')hdGo();else if(b.id==='hc'){HT='';HC=null;hRun++;hBusy=false;hdDraw();$('#ha').focus()}
+ else if(d.e){$('#ha').value=EX[d.e][2];hdGo()}else if(d.o)open(+d.o)
+ else if(d.c){hOpen=hOpen===d.c?'':d.c;redraw()}
+ else if(d.f){const[a,k,j,i]=d.f.split('.').map(Number);(hFix[a]=hFix[a]||{})[k+'.'+j]=i;hOpen='';HC.chains[a].steps=Chain.redo(HC.chains[a],hFix[a]);redraw()}}
+const redraw=()=>{HT=$('#ha').value;$('#hz').innerHTML=chains()}
 
 // ---- search
 let hits=[],sel=0,ST=null
