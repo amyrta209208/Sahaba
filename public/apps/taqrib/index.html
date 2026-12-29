@@ -210,6 +210,14 @@ const MAD=[['صاحب سنة','On the Sunnah','','',0],
 ['قدر','Qadari','القدرية من يزعم أن الشر فعل العبد وحده.','Those who claim that evil is the act of the person alone.',HS],
 ['رأي الخوارج','Khariji view','الذين أنكروا على علي التحكيم، وتبرءوا منه ومن عثمان وذريته، وقاتلوهم.','Those who rejected ‘Ali’s accepting arbitration, disowned him and ‘Uthman, and fought them.',HS],
 ['تجهم','Jahmi','من ينفي صفات الله تعالى التي أثبتها الكتاب والسنة، ويقول إن القرآن مخلوق.','Those who deny the attributes of Allah affirmed in the Quran and Sunnah, and say the Quran is created.',HS]]
+// where other books differ from al-'Ijli on someone's stance towards 'Ali, or report that it changed. Keyed by Taqrib number;
+// each quote: words, who said it, the book with volume and page. n: 1 = marked as disputed in the creeds view
+const SAID={2008:{n:1,s:['فيه خلاف. تلميذه عاصم يقول إنه كان يحب عليًا، بخلاف قول العجلي. ولم نجد في الكتب التي راجعناها أن رأيه تغيّر.','Disputed. His student ‘Asim says he loved ‘Ali, unlike what al-‘Ijli says. The books we checked do not report that his view changed.'],
+ q:[['وكان زر يحب عليا وكان أبو وائل يحب عثمان','عاصم بن أبي النجود','‘Asim ibn Abi al-Najud','«الطبقات» لابن سعد','Ibn Sa‘d, al-Tabaqat',6,162],['كان أبو وائل عثمانيا، وكان زر بن حبيش علويا','عاصم أيضًا، أي يفضّل عليًا','‘Asim again, meaning that he preferred ‘Ali','«سير أعلام النبلاء»','Siyar A‘lam al-Nubala’',4,168]]},
+1184:{n:1,s:['رُوي أنه ترك ذلك. واختلف النقل عنه: فنقل بعضهم أنه كان يسب عليًا، ونقل آخرون عنه أنه أنكر ذلك.','It is reported that he stopped. Reports about him differ: some say he used to insult ‘Ali, others heard him deny it.'],
+ q:[['كان حريز يتناول من رجل ثم ترك','أبو اليمان، ويعني بالرجل عليًا','Abu al-Yaman; the man meant is ‘Ali','«تهذيب الكمال»','Tahdhib al-Kamal',5,572],['وقد روي أنه رجع عن ذلك','ابن عساكر','Ibn ‘Asakir','«تاريخ دمشق»','Tarikh Dimashq',12,352],['والله ما أسبه، وما سببته قط','حريز نفسه، سمعه منه علي بن عياش','Hariz himself, heard by ‘Ali ibn ‘Ayyash','«تهذيب الكمال»','Tahdhib al-Kamal',5,578]]},
+3333:{s:['لم نجد في الكتب التي راجعناها أنه رجع عن ذلك.','The books we checked do not report that he changed.'],q:[]}}
+const saidBox=p=>{const d=p.ex?0:SAID[p.id];return d?`<div class="bx"><h3>${t('هل تغيّر رأيه في علي رضي الله عنه؟','Did his view of ‘Ali change?')}</h3><p>${t(d.s[0],d.s[1])}</p>${d.q.map(q=>`<p style="margin-top:9px">${ar('«'+q[0]+'»')}</p><p class="k" style="margin:0">${t(q[1],q[2])}<br>${t(q[3],q[4])} ${yr(q[5])}/${yr(q[6])}</p>`).join('')}</div>`:''}
 const RIJ=[0,['شيوخ الحاكم','Teachers of al-Hakim','الروض الباسم في تراجم شيوخ الحاكم','al-Rawd al-Basim','14463','h'],['شيوخ البيهقي','Teachers of al-Bayhaqi','السلسبيل النقي في تراجم شيوخ البيهقي','al-Salsabil al-Naqi','123667','b'],['شيوخهما معًا','Teachers of both']]
 const pal=()=>view==='tad'?TCOL:view==='mad'?MCOL:COL,cls=p=>view==='tad'?p.td?p.td[0]:0:view==='mad'?p.sc?p.sc[0][0]:0:p.r,shade=p=>pal()[cls(p)]
 const lum=c=>{const h=parseInt(c.slice(1),16);return(.299*(h>>16)+.587*(h>>8&255)+.114*(h&255))>150}
@@ -324,7 +332,7 @@ function paint(now){pend=0;let go=false
  cx.setTransform(dpr,0,0,dpr,0,0);cx.fillStyle='#fbf7ee';cx.fillRect(0,0,W,H)
  const r=Math.max(1.1,DOT*S),big=r>=19;let vis;if(big||mt<1||N<1){vis=drawDots(cx,OX,OY,W,H);shAt=''}else stamp()
  if(big){cx.textAlign='center';cx.textBaseline='middle';cx.direction='rtl';const al=Math.min(1,(r-19)/8)
-  vis.forEach((a,k)=>{cx.strokeStyle=pal()[k];cx.lineWidth=Math.min(3,r*.055);cx.beginPath();for(const i of a){const x=X[i]*S+OX,y=Y[i]*S+OY;cx.moveTo(x+r-1,y);cx.arc(x,y,r-1,0,TW)}cx.stroke()})
+  vis.forEach((a,k)=>{cx.strokeStyle=pal()[k];cx.lineWidth=Math.min(3,r*.055);cx.beginPath();const ds=[];for(const i of a){if(view==='mad'&&!P[i].ex&&SAID[P[i].id]?.n){ds.push(i);continue}const x=X[i]*S+OX,y=Y[i]*S+OY;cx.moveTo(x+r-1,y);cx.arc(x,y,r-1,0,TW)}cx.stroke();if(ds.length){cx.setLineDash([r*.16,r*.1]);cx.beginPath();for(const i of ds){const x=X[i]*S+OX,y=Y[i]*S+OY;cx.moveTo(x+r-1,y);cx.arc(x,y,r-1,0,TW)}cx.stroke();cx.setLineDash([])}})
   cx.fillStyle='#26211a';cx.globalAlpha=al
   for(const a of vis)for(const i of a){const l=lines(P[i]);let f=Math.min(15,r*.29);cx.font=`500 ${f}px "IBM Plex Sans Arabic"`;const lh=f*1.32,mw=r*1.72;l.forEach((s,j)=>cx.fillText(s,X[i]*S+OX,Y[i]*S+OY+(j-(l.length-1)/2)*lh,mw))}
   cx.globalAlpha=1}
@@ -424,7 +432,7 @@ function card(i){if(P[i].ex)return outCard(P[i]);const p=P[i],c=COL[p.r],o=OTHER
  const refs=BACK.get(i)||[]
  panel(`<h2>${ar(p.t)}</h2>${p.k&&!norm(p.t).startsWith(norm(p.k))?`<p class="k">${ar(p.k)}</p>`:''}${p.aka?`<p class="k">${t('المشهور باسم: ','Known as: ')}${ar(p.aka)}</p>`:''}
 ${p.ij||p.sc||p.td?`<h3>${t('حكم الحافظ ابن حجر في التقريب','Ibn Hajar’s verdict in the Taqrib')}</h3>`:''}<div class="g${DARK.has(p.r)?' dk':''}" style="background:${c}${p.ij||p.sc||p.td?';margin-top:0':''}"><div><b>${p.w?ar(p.w):p.r===1?t('من الصحابة','Companion'):t(RANK[p.r][0],RANK[p.r][1])}</b><span>${p.r?t(`المرتبة ${ORDF[p.r]} من اثنتي عشرة`,`${p.r===1?'Companion':RANK[p.r][1]} · rank ${p.r} of 12`):t('عبارة خارج ألفاظ المراتب الاثنتي عشرة، فاقرأ نصه','Outside his twelve set ranks; read his text')}</span></div></div>
-${ijBox(p)}${tadBox(p)}
+${ijBox(p)}${saidBox(p)}${tadBox(p)}
 <div class="two"><div><h3>${t('الطبقة','Generation')}</h3></div>${p.y?`<h3>${t('الوفاة','Died')}</h3>`:''}</div>
 ${dots(12,p.g,'#26211a')}<p class="two"><span>${p.g?`${t(GEN[p.g][0],GEN[p.g][1])}<small>${gs(p.g)}</small>`:t('لم يذكرها ابن حجر باسمها','Ibn Hajar does not name it')}</span>${p.y?`<b style="font:600 18px/1.5 var(--h);align-self:start">${died(p)}</b>`:''}</p>
 <h3>${t('حديثه في الكتب الستة','In the six hadith books')}</h3>
@@ -442,7 +450,7 @@ function group(a){shut();if(location.hash)history.replaceState(null,'',location.
  if(view==='abc'){const s=groupScale(a);fly(s,W/2-a.x*s,H/2+14-a.y*s);return}
  if(view==='tad'||view==='mad'||view==='rij'){const d=(view==='tad'?TAD:view==='mad'?MAD:RIJ)[a.id],h=a.m.filter(i=>ok[i]).map(i=>P[i]),bk=view==='rij'&&[1,2].filter(k=>a.id&k).map(k=>RIJ[k])
   panel(`<h2>${t(d[0],d[1])}</h2><p class="k">${t(a.on===1?'راوٍ واحد':num(a.on)+(view==='rij'?' شيخًا':a.on<11?' رواة':' راويًا'),num(a.on)+(view==='rij'?' teachers':a.on===1?' narrator':' narrators'))}</p>${bk?bk.map(b=>`<p class="t">${t('«'+b[2]+'»',b[3])}</p>`).join('')+`<p class="src">${t('تأليف نايف بن صلاح المنصوري، دار العاصمة، ١٤٣٢ هـ','By Nayif al-Mansuri, Dar al-‘Asimah, 1432 AH')}</p>`:d[2]?`<p class="def">${t(d[2],d[3])}</p><p class="src">${view==='tad'?a.id?t('ابن حجر، مقدمة «تعريف أهل التقديس»','Ibn Hajar, introduction to Ta‘rif Ahl al-Taqdis'):'':d[4]?t(d[4][0],d[4][1]):''}</p>`:''}
-${view==='rij'?'':`<div class="al" style="margin-top:14px">${h.map(p=>`<button data-o="${p.i}"><i style="background:${shade(p)}"></i><span>${ar(short(p))}</span></button>`).join('')}</div>`}`,true)
+${view==='mad'&&h.some(p=>!p.ex&&SAID[p.id]?.n)?`<p>${t('الدائرة المتقطعة: قوله هذا فيه خلاف، أو رُوي أنه تركه. اضغط الاسم لترى الأقوال.','Dashed circle: this is disputed, or he is reported to have stopped. Press the name to see what was said.')}</p>`:''}${view==='rij'?'':`<div class="al" style="margin-top:14px">${h.map(p=>`<button data-o="${p.i}"><i style="background:${shade(p)}"></i><span>${ar(short(p))}</span></button>`).join('')}</div>`}`,true)
   toPoint(a.x,a.y,groupScale(a));return}
  const g=view==='gen',d=g?GEN[a.id]:RANK[a.id],c=Array(13).fill(0);for(const i of a.m)if(ok[i])c[g?P[i].r:P[i].g]++
  const mx=Math.max(...c,1)
