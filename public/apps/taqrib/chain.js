@@ -9,11 +9,14 @@ const isAl=w=>w.startsWith('ال')&&w.length>4
 const GLOSS=/ (?:ثقه|صدوق|مقبول|مقبوله|مجهول|مجهوله|ضعيف|متروك|مستور|صحابي|صحابيه|لا يعرف|لين|مات|ماتت|من (?:كبار |صغار )?(?:الاولي|الثانيه|الثالثه|الرابعه|الخامسه|السادسه|السابعه|الثامنه|التاسعه|العاشره|الحاديه)) .*/
 
 let SHORT=new Map
-let N=0,PP=[],IDX=new Map,LINK=null,HASL=null
+let N=0,PP=[],IDX=new Map,LINK=null,HASL=null,TAQ=null,LATE=null,NT=0
 // people: [{t:title, x:entry text, aka, extra, refs:[names], g, s:weight}]
-function load(people){
- N=people.length;IDX=new Map
- PP=people.map((p,i)=>{
+// later: teachers of al-Hakim and al-Bayhaqi, who lived after the Taqrib's people. They are looked up apart from them
+function load(people,later=[]){
+ NT=people.length;N=NT+later.length;TAQ=new Map;LATE=new Map
+ PP=people.concat(later).map((p,i)=>{IDX=i<NT?TAQ:LATE;const hk=/^محمد بن عبد الله بن محمد بن حمدويه/.test(p.t);if(hk)p={...p,x:p.x+' الحافظ'}
+  if(i>=NT)p={...p,t:p.t.replace(/-[^-]*-/g,' ').replace('عبد الله بشران','عبد الله بن بشران'),x:p.x.replace(/-[^-]*-/g,' ').replace('عبد الله بشران','عبد الله بن بشران')} // whom al-Bayhaqi calls Abu 'Abdullah al-Hafiz
+
   const head=clean(p.x+' ').replace(GLOSS,' '),title=clean(p.t).split(' '),
    w=(title.join(' ')+' | '+head+' | '+clean(p.extra||'')).split(/\s+/),set=new Set(w),bi=new Set
   for(let k=0;k<w.length-1;k++)if(w[k]==='ابو'||w[k]==='بن'||w[k]==='ام'||w[k]==='بنت')bi.add(w[k]+' '+w[k+1]+(w[k+1]==='عبد'||w[k+1]==='ابو'?' '+w[k+2]:'')),bi.add(w[k]+' '+de(w[k+1])+(w[k+1]==='عبد'||w[k+1]==='ابو'?' '+w[k+2]:''))
@@ -23,14 +26,14 @@ function load(people){
   // ancestry as a list of names, "عبد الله" kept together
   const names=toNames((title.length>1?title:head.split(' ').slice(0,12)))
   const long=toNames(clean(p.extra||'').split(/[|]/)[0].split(' ').filter(Boolean).slice(0,30))
-  const known=[...(p.aka?clean(p.aka).split('،').map(s=>s.trim()):[]),...(p.refs||[]).map(clean)]
+  const known=[...(hk?['ابو عبد الله الحافظ','الحاكم']:[]),...(p.aka?clean(p.aka).split('،').map(s=>s.trim()):[]),...(p.refs||[]).map(clean)]
   for(const m of clean(p.x).matchAll(/(?:لقبه|يلقب|الملقب|المعروف|يعرف|المشهور) (?:ب(?=\S{3}))?(\S{3,})/g))if(!/^(?:بن|ابو|كان|هو|ايضا)$/.test(m[1])&&m[1]!=='ابو')known.push(m[1])
   const o={i,txt:clean(p.t+' | '+p.x+' | '+(p.aka||'')),first:names.first,line:names.line,line2:long.first===names.first?long.line:[],set,bi,own,known,g:p.g,y:p.y||0,bare:!p.extra,s:p.s||0,title}
   const keys=new Set([names.first,...[...own],...known.flatMap(k=>[k,de(k.split(' ')[0])]),...[...bi].filter(b=>b.startsWith('بن ')),...[...set].filter(isAl)])
   // "Zayd ibn Aslam, from a man": an entry about the unnamed man, not a second Zayd
-  if(!p.g&&p.x.startsWith(p.t+' عن '))keys.clear()
+  if(!p.g&&p.x.startsWith(p.t+' عن ')||p.skip)keys.clear()
   for(const k of keys){if(!IDX.has(k))IDX.set(k,[]);IDX.get(k).push(i)}
-  return o})
+  return o});IDX=TAQ
 }
 // "عمر بن عبد الله بن الزبير القرشي" -> first: عمر, line: [عبد الله, الزبير], rest: [القرشي]
 function toNames(w){let k=0;const take=()=>{let a=w[k++]||'';if(a==='عبد'||a==='عبيد'&&w[k]==='الله'||a==='ابو'||a==='ام')a+=' '+(w[k]?w[k++]:'');if(a==='ابو عبد'||a==='ام عبد')a+=' '+(w[k]?w[k++]:'');return a.includes(' ')?a:de(a)}
@@ -63,18 +66,39 @@ function match(name){let r=match1(name);if(r.length)return r
  if(/\S{3}ا$/.test(w[0])&&(r=match1([w[0].slice(0,-1),...w.slice(1)].join(' '))).length)return r // "سمعت انسا"
  return r}
 // the name with stray words after it: keep the longest beginning that is somebody's name
-function trim(name){let w=clean(name).split(' ');while(w.length>1){w=w.slice(0,-1);if(/^(?:بن|بنت|ابو|ام|عبد|مولي)$/.test(w.at(-1)))continue;const r=match(w.join(' '));if(r.length)return w.join(' ')}return name}
+function find(name){let r=match(name);if(r.length)return[name,r]
+ let w=clean(name).split(' ');while(w.length>1){w=w.slice(0,-1);if(/^(?:بن|بنت|ابو|ام|عبد|مولي)$/.test(w.at(-1)))continue;r=match(w.join(' '));if(r.length)return[w.join(' '),r]}
+ return[name,[]]}
+// the text says more than the part that fits him: another father, or a nisba nobody mentions of him.
+// Such a man is only kept when al-Mizzi links him to the people on both sides.
+const s0=l=>l.c&&l.c.length===1
+// his own first name, or the name he is known by, is the one in the text
+function kindred(raw,i){const q=toNames(clean(raw).split(' ')),p=PP[i];return!q.first||q.first===p.first||!!q.kunya||p.known.includes(q.first)||p.known.includes(clean(raw).split(' ')[0])}
+function clash(raw,name,i){if(raw===name)return false
+ const q=toNames(clean(raw).split(' ')),c=toNames(clean(name).split(' '));if(against(q,PP[i]))return true
+ return!c.line.length&&!c.son&&!c.rest.length&&!(c.first&&c.kunya)&&clean(raw).split(' ').slice(clean(name).split(' ').length).some(x=>isAl(x)&&!has(PP[i],x))}
+// his known line of fathers has another name where the text names an ancestor
+// one letter apart is a slip of the pen or the scan: قهزاذ and قهزاد
+function near1(a,b){if(a===b)return true;if(Math.min(a.length,b.length)<4||Math.abs(a.length-b.length)>1)return false
+ let i=0;while(a[i]===b[i]&&i<a.length)i++;return a.slice(i+1)===b.slice(i+1)||a.slice(i+1)===b.slice(i)||a.slice(i)===b.slice(i+1)}
+function against(q,p){const L=p.line2.length>p.line.length?p.line2:p.line;if(!q.line.length)return false
+ let k=0;for(const n of q.line){if(/^(?:اخي|اخت|عم|خال|خاله|ابنه)$/.test(n))break;const z=L.findIndex((x,a)=>a>=k&&near1(x,n));if(z>=0)k=z+1;else if(k<L.length&&!p.bi.has('بن '+n)&&!p.known.includes('بن '+n))return true;else k++}return false}
+// words such as "al-Harawi" in the text that nothing written about him mentions
+const strange=(name,i)=>{const q=toNames(clean(name).split(' '));const n=q.rest.filter(x=>isAl(x)&&!/^ال(?:عدل|حافظ|امام|شيخ|فقيه|قاضي|زاهد|ثقه|امين|معدل)$/.test(x));return n.length>0&&!n.some(x=>has(PP[i],x)||PP[i].txt.includes(x))}
 function match1(name){const w=clean(name).replace(/ (?:زوج النبي|صاحب (?:رسول|النبي)|خادم (?:رسول|النبي)|ام المومنين).*$/,'').split(' ').filter(Boolean);if(!w.length)return[]
  const q=toNames(w);q.full=w.join(' ');const c=new Set
  for(const k of [q.full,q.kunya,q.first,q.nis,q.son&&'بن '+q.son])if(k)for(const i of [...(IDX.get(k)||[]),...(SHORT.get(k)||[])])c.add(i)
  const o=[];for(const i of c){const s=score(q,PP[i]);if(s>=.5)o.push([i,s])}
- return o.sort((a,b)=>b[1]-a[1])}
+ o.sort((a,b)=>b[1]-a[1])
+ // a nisba in the text that is not his, and his father passed over as well: not offered when others fit better
+ if(o.length>1&&q.line.length&&q.rest.some(isAl)){const own=i=>PP[i].line[0]===q.line[0]||PP[i].line2[0]===q.line[0];if(o.some(([i])=>own(i)))return o.filter(([i])=>own(i)||!strange(name,i))}
+ return o}
 
 // ---- the chain
-const SAY='حدثناه|حدثنا|حدثني|حدثنيه|حدثه|حدثهم|حدثته|حدثها|حدثتني|حدثتنا|حدثاه|حدثانا|حدثاني|حدثوه|حدثونا|اخبرناه|اخبرنا|اخبرني|اخبرنيه|اخبره|اخبرهم|اخبرته|اخبرتني|اخبرتنا|اخبرها|اخبراه|اخبروه|انبانا|انباني|انباه|نبانا|خبرنا|ثنا|ثني|نا|انا|ابنا|عن|سمعت|سمع|سمعنا|سمعه|انه سمع|يحدث|ذكر|رايت|زعم'
+const SAY='حدثناه|حدثنا|حدثني|حدثنيه|حدثه|حدثهم|حدثته|حدثها|حدثتني|حدثتنا|حدثاه|حدثانا|حدثاني|حدثوه|حدثونا|اخبرناه|اخبرنا|اخبرني|اخبرنيه|اخبره|اخبرهم|اخبرته|اخبرتني|اخبرتنا|اخبرها|اخبراه|اخبروه|انبانا|انباني|انباه|انبا|نبانا|نبا|خبرنا|ثنا|ثني|نا|انا|ابنا|عن|سمعت|سمع|سمعنا|سمعه|انه سمع|يحدث|ذكر|رايت|زعم'
 const SAYS=new Set(SAY.split('|'))
 const PROPHET=/(?:رسول|نبي) الله|(?:^| )(?:ال|لل|بال)?نبي (?:صلي|ﷺ|عليه)|(?:^| )(?:عن|ان|قال|سمعت|الي|كان|علي) النبي(?= |$)|ﷺ|صلي الله عليه/
-const DROP=/ ?(?:رضي الله (?:تعالي )?(?:عنهما|عنهم|عنها|عنه|عنهن)|رحمه الله(?: تعالي)?|رحمهما الله|عليه السلام|عليهما السلام|كرم الله وجهه|واللفظ ل\S+(?: \S+)?|وهذا لفظه|وهذا حديث\S*|لفظا|قراءه عليه|املاء|بمكه|بمني|ببغداد|من كتابه|جميعا|كلهم|كلاهما|مرفوعا|موقوفا|ايضا)/g
+const DROP=/ ?(?:رضي الله (?:تعالي )?(?:عنهما|عنهم|عنها|عنه|عنهن)|رحمه الله(?: تعالي)?|رحمهما الله|عليه السلام|عليهما السلام|كرم الله وجهه|واللفظ ل\S+(?: \S+)?|وهذا لفظه|وهذا حديث\S*|لفظا|قراءه عليه|املاء|(?:بمكه|بمني|ببغداد|بمصر|بدمشق|بمرو|بنيسابور|باصبهان|بهمذان|ببخاري|بحمص|بواسط|بالرمله|بالكوفه|بالبصره|بالمدينه|بالري|بالرقه)(?= )|من كتابه|جميعا|كلهم|كلاهما|مرفوعا|موقوفا|ايضا)/g
 const END=new Set('قال قالا قالوا قالت يقول تقول يقولان ان انه انها انهم انهما كان كانت كنت قلت سال سالت سئل خرج دخل دخلت جاء اتي اتيت لما بينا بينما فقال فقالت عام يوم ليله لا ما من في علي الي اذا لو نهي امر راي صلي صليت كنا خطب خطبنا قرا كيف هل يا قوله فيما بمثله مثله نحوه بهذا بنحوه باسناده يرفعه يبلغ به رفعه روايه قدم اتيته سالته ذات ثم حين حتي حيث مع الذي التي وان وانه وقال وكان وكانت فلما ولما اخبر وقد يحلف يسال يقسم يخبر عند سمعوا وذكر وكنا وعنده وعندها يخطب يصلي يقرا'.split(' '))
 const SKIP=new Set('هو وهو يعني يعنيان المعروف الملقب ويقال له قال غيره صاحب مولي نحو نحوا'.split(' '))
 const REL={'ابيه':1,'ابوه':1,'ابي':1,'ابيها':1,'جده':1,'جدي':1,'جدته':1,'امه':1,'امها':1,'عمه':1,'عمته':1,'اخيه':1,'خالته':1,'خاله':1,'جدتي':1,'عمي':1,'امي':1,'خالتي':1,'اخي':1}
@@ -137,7 +161,7 @@ const KM=new Map
 function isKin(p,t,rel){const k=p+rel;let v=KM.get(k);if(!v)KM.set(k,v=new Set(kin(p,rel).map(x=>x[0])));return v.has(t)}
 // short names from Ibn Hajar's own lists, and nicknames: [name, [people]]
 function setShort(list){for(const [n,a,u] of list){const k=clean(n);SHORT.set(k,a);for(const i of a){const f=u?'usual':'short';(PP[i][f]=PP[i][f]||new Set).add(k)}}}
-function setLinks(links){KM.clear();LINK=links.map(a=>new Set(a));HASL=links.map(a=>a.length);HASS=new Uint16Array(N);links.forEach(a=>a.forEach(t=>HASS[t]++))}
+function setLinks(links){KM.clear();links=links.concat(Array.from({length:N-links.length},()=>[]));LINK=links.map(a=>new Set(a));HASL=links.map(a=>a.length);HASS=new Uint16Array(N);links.forEach(a=>a.forEach(t=>HASS[t]++))}
 let HASS=null,IBNM=null
 // his students in Kufa: when one of them says only "Abdullah" he means Ibn Mas'ud
 const setKufa=(t,s)=>{IBNM=[t,new Set(s)]}
@@ -151,13 +175,13 @@ function step(s,t){ // how well "s from t" fits: s is the student
  const a=PP[s].g,b=PP[t].g;if(a&&b&&(a<b-1))v-=1.5;if(a&&b&&a-b>5)v-=1;v-=far*.6
  return v}
 const COMP={'البخاري':5727,'مسلم':6623,'ابو داود':2533,'الترمذي':6206,'النسايي':47,'بن ماجه':6409}
-const K=60
+const K=60,fix_=(f,k,j)=>f[k+'.'+j]!=null
 const PRI=.8
 // Finds the likeliest person for every name in one chain, and says how sure it is.
 function solve(chain,start,fix={}){
- const L=chain.map((s,k)=>{let names=s.names.map(n=>VAGUE.test(n)||REL[n.split(' ')[0]]||match(n).length?n:trim(n)),rel=names.length===1&&REL[names[0].split(' ')[0]]&&names[0].split(' ').length<=2?names[0].split(' ')[0]:''
+ const L=chain.map((s,k)=>{let got=s.names.map(n=>VAGUE.test(n)||REL[n.split(' ')[0]]?[n,[]]:find(n)),names=got.map(x=>x[0]),rel=names.length===1&&REL[names[0].split(' ')[0]]&&names[0].split(' ').length<=2?names[0].split(' ')[0]:''
   if(names.length===1&&VAGUE.test(names[0]))return{...s,vague:1,c:[]}
-  return{...s,rel,c:rel?[]:names.map((n,j)=>fix[k+'.'+j]!=null?[[fix[k+'.'+j],2]]:match(n))}})
+  return{...s,cutTo:names,rel,c:rel?[]:names.map((n,j)=>fix[k+'.'+j]===-1?[]:fix[k+'.'+j]!=null?[[fix[k+'.'+j],2]]:VAGUE.test(n)||REL[n.split(' ')[0]]?match(n):got[j][1])}})
  // positions with several people side by side are solved for each person in turn
  const paths=[];const pick=L.map(l=>l.rel||l.vague?null:l.c.map(()=>null))
  const maxP=Math.max(1,...L.map(l=>l.c?.length||0))
@@ -180,12 +204,16 @@ function solve(chain,start,fix={}){
   return{say:l.say,people:Array.from({length:m},(_,j)=>{const seq=paths[Math.min(j,paths.length-1)],o=seq[k],z=l.c&&l.c[j]
    if(l.vague||o.p<0)return{name:names[j],p:-1,sure:0,alt:[],vague:!!l.vague,rel:l.rel}
    const prev=k?seq[k-1].p:start??-1,nx=k<L.length-1?seq[k+1].p:-1
-   const up=prev<0?null:heard(prev,o.p),down=nx<0?null:heard(o.p,nx),top=o.tot[0][1],alt=o.tot.slice(1).filter(x=>top-x[1]<2.0).slice(0,6).map(x=>x[0])
+   const up=prev<0||prev>=NT?null:heard(prev,o.p),down=nx<0?null:heard(o.p,nx),top=o.tot[0][1],alt=o.tot.slice(1).filter(x=>top-x[1]<2.0).slice(0,6).map(x=>x[0])
    const lone=o.tot.length===1,mar=o.tot.length>1?top-o.tot[1][1]:9,ev=(up?1:0)+(down?1:0)
    // sure: the name fits and al-Mizzi lists the links; likely: something is missing; open: another person fits as well
    let sure=2;if(mar<1.4)sure=0;else if(!ev&&!(lone&&z&&z[0]&&z[0][1]>=1.25))sure=1;else if(up===false||down===false)sure=1
    if(!sure&&!alt.length)sure=1
-   return{name:names[j],p:o.p,sure,alt,up,down,rel:l.rel}})}})}
+   // only the given name and the father fit, his nisba is unknown to the books, and no one links him to his neighbours: another man
+   const raw=names[j],kept=l.cutTo?.[j]||raw;const tied=up&&down!==false&&kindred(raw,o.p),nxt=nx>=0?PP[nx]:null,me=PP[o.p]
+   const early=prev<0&&!down&&nxt&&s0(l)&&toNames(clean(raw).split(' ')).line.length&&(me.y&&nxt.y?me.y<nxt.y-25:me.g&&nxt.g&&me.g<nxt.g-1) // died long before the man he is said to narrate from
+   if(!l.rel&&!fix_(fix,k,j)&&(early||!up&&!down&&strange(raw,o.p)||!tied&&clash(raw,kept,o.p)))return{name:raw,p:-1,sure:0,alt:[],odd:1}
+   return{name:names[j],p:o.p,sure,alt:l.rel?alt:alt.filter(i=>!clash(raw,kept,i)),up,down,rel:l.rel}})}})}
 // relatives, from the ancestry in the names themselves; two: "his father, from his grandfather"
 function kin(p,rel,two){const a=PP[p],hrd=i=>heard(p,i)||two&&two.some(q=>heard(q,i)),o=new Map,add=(i,z)=>{if(i!==p&&!(o.get(i)>=z))o.set(i,z)}
  const up=/^(?:ابيه|ابوه|ابي|ابيها)$/.test(rel)?0:/^(?:جده|جدي)$/.test(rel)?1:-1
@@ -205,11 +233,32 @@ function cut(st){const known=x=>x.people.filter(p=>p.p>=0),k=st.findIndex((x,i)=
  let n=st.length;if(k>=0){n=k+1;while(n<st.length&&known(st[n]).some(p=>p.sure&&p.up&&PP[p.p].g<=3&&PP[p.p].g>0))n++}
  st=st.slice(0,n);while(st.length&&!known(st.at(-1)).length&&!st.at(-1).people.some(p=>p.vague||p.rel))st.pop()
  return st}
-function run(text,num2idx){const r=read(text),s=r.comp?num2idx(COMP[r.comp]):null;return{comp:r.comp,chains:r.chains.map(c=>({raw:c,start:s,steps:cut(solve(c,s))})).filter(c=>c.steps.length)}}
+// A chain in al-Hakim or al-Bayhaqi begins with men later than the Taqrib. From the top down, as long as the men are late:
+// a name the Taqrib cannot carry, or carries without any link, is looked for among those teachers, if the years allow it.
+function late(name){IDX=LATE;try{const q=toNames(clean(name).split(' '));if(!q.line.length&&!(q.kunya&&q.rest.length))return[]
+  return match(name).filter(([i])=>i>=NT&&!against(q,PP[i])&&(PP[i].known.includes(clean(name))||!strange(name,i)))}finally{IDX=TAQ}}
+function whole(c,s,user={}){let fix={...user},st
+ // whoever is ruled out is no evidence for his neighbours either: solve again without him
+ const settle=()=>{for(let n=0;n<6;n++){st=solve(c,s,fix);let out=false;st.forEach((x,k)=>x.people.forEach((p,j)=>{if(p.odd&&fix[k+'.'+j]==null){fix[k+'.'+j]=-1;out=true}}));if(!out)break}};settle()
+ if(s!=null||!LATE.size)return st
+ const pick={}
+ for(let k=0;k<Math.min(3,c.length,st.length);k++){let any=false
+  c[k].names.forEach((n,j)=>{const id=k+'.'+j,m=st[k].people[j];if(!m||m.rel||m.vague)return;if(user[id]!=null){any=any||user[id]>=NT;return}
+   if(m.p>=0&&(m.down||m.sure===2))return
+   const r=late(n),q=toNames(clean(n).split(' '));if(!r.length||m.p>=0&&!(q.kunya&&q.rest.some(isAl)||q.kunya&&q.first&&q.line.length||q.line.length>1||q.line.length&&q.rest.some(isAl)))return
+   // the next man found must have lived near his time; without one, only a name the Taqrib cannot carry is looked up
+   let d=k+1;while(d<st.length&&!st[d].people.some(p=>p.p>=0))d++
+   const nx=(st[d]?.people||[]).filter(p=>p.p>=0),far=([i])=>{const y=PP[i].y||350;return nx.length?nx.every(p=>PP[p.p].y?y-PP[p.p].y>125+50*(d-k-1):PP[p.p].g&&PP[p.p].g<11-d+k):m.p>=0}
+   const o=r.filter(x=>!far(x));if(!o.length)return
+   const top=o[0][1],near=o.filter(x=>top-x[1]<.2);pick[id]={name:n,p:near[0][0],sure:near.length>1?0:2,alt:near.slice(1,7).map(x=>x[0]),up:null,down:null,late:1};fix[id]=near[0][0];any=true})
+  if(!any)break;settle()}
+ for(const id in pick){const[k,j]=id.split('.');if(st[k])st[k].people[j]=pick[id]}
+ return st}
+function run(text,num2idx){const r=read(text),s=r.comp?num2idx(COMP[r.comp]):null;return{comp:r.comp,chains:r.chains.map(c=>({raw:c,start:s,steps:cut(whole(c,s))})).filter(c=>c.steps.length)}}
 // the reader has chosen a person: work the chain out again around that choice. fix: {"step.place": person}
-const redo=(c,fix)=>cut(solve(c.raw,c.start,fix))
+const redo=(c,fix)=>cut(whole(c.raw,c.start,fix))
 // others who could carry this name
-const others=(name,p)=>match(name).filter(a=>a[0]!==p).sort((a,b)=>b[1]+PP[b[0]].s*.5-a[1]-PP[a[0]].s*.5).slice(0,8).map(a=>a[0])
+const others=(name,p)=>(p>=NT?late(name):match(name)).filter(a=>a[0]!==p).sort((a,b)=>b[1]+PP[b[0]].s*.5-a[1]-PP[a[0]].s*.5).slice(0,8).map(a=>a[0])
 const api={plain,clean,load,match,read,solve,setLinks,setShort,setKufa,run,redo,others,toNames,heard,get people(){return PP}}
 if(typeof module!=='undefined')module.exports=api;else root.Chain=api
 })(this)
