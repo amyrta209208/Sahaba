@@ -39,6 +39,12 @@ al-Naqi by Nayif al-Mansuri (Dar al-'Asimah, 1432 AH). The last two are in copyr
 names, death years, short verdicts and page references are kept, with a link to each entry at
 al-Maktaba al-Shamela. A script matched the names; no scholar has reviewed it.
 
+`siyar/` and `siyar.json` in the Taqrib app hold al-Dhahabi's Siyar A'lam al-Nubala' (ed. under
+Shu'ayb al-Arna'ut, OpenITI copy of Shamela book 10906): the entries, fetched only when a reader
+opens one, and which entry belongs to which person. On generations Ibn Hajar's Taqrib is put
+first and al-Dhahabi's own order is shown beside it. The 4,055 people who are in no other book
+of the app have a tab of their own. A script matched them; no scholar has reviewed them.
+
 `mizzi/` in the Taqrib app holds the entries of al-Mizzi's Tahdhib al-Kamal (ed. Bashar 'Awwad
 Ma'ruf, OpenITI copy of al-Maktaba al-Shamela book 3722), 25 people to a file, fetched when a
 reader opens one. Where al-Mizzi, the Taqrib and al-'Ijli differ, al-Mizzi's own word is put

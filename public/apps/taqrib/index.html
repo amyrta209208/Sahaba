@@ -36,7 +36,7 @@ h1{font:600 19px/1.25 var(--h);margin:0;pointer-events:none}h1 small{display:blo
 #res button[aria-selected=true]{background:#f3ead8}
 #res p{margin:0;padding:12px 14px;color:var(--mut)}#res mark{background:none;color:inherit}
 #view{position:fixed;top:74px;inset-inline:0;margin:auto;width:max-content;display:flex;background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:4px;z-index:2}
-#view button{min-height:40px;padding:0 20px;border-radius:18px;font:500 14.5px/1.2 var(--h);color:var(--mut);transition:color .25s,background .25s}
+#key:empty,#books:empty,#pan:has(#key:empty){display:none!important}#view button{min-height:40px;padding:0 20px;border-radius:18px;font:500 14.5px/1.2 var(--h);color:var(--mut);transition:color .25s,background .25s}
 #view button[aria-pressed=true]{background:var(--ink);color:#fff8ea}
 footer{position:fixed;inset-inline:0;bottom:0;padding:0 10px calc(12px + env(safe-area-inset-bottom,0px));pointer-events:none;display:grid;justify-items:center;gap:8px;z-index:2}
 #pan{pointer-events:auto;background:var(--card);border-radius:22px;box-shadow:0 1px 2px #5a431f1f,0 10px 34px #5a431f1c;max-width:100%;padding:5px}
@@ -77,7 +77,7 @@ h3{font:500 13.5px/1.4 var(--h);color:var(--mut);margin:18px 0 6px}
 #load{position:fixed;inset:0;display:grid;place-items:center;color:var(--mut);pointer-events:none;transition:opacity .4s}
 @media(max-width:760px){
 header{grid-template-columns:1fr auto;padding:8px 12px 0;gap:6px 8px}#top{grid-column:1/-1;grid-row:2;gap:8px;grid-template-columns:1fr 1fr}#s{grid-column:1/-1}#res{width:100%}#ho,#no{height:44px;padding:0 10px;gap:8px;font-size:15px;justify-content:center}#q{padding:0 42px 0 12px}[dir=rtl] #q{padding:0 42px 0 12px}[dir=ltr] #q{padding:0 12px 0 42px}#s.has #q{padding-inline-end:42px}h1{font-size:17px}h1 small{font-size:12px}
-#view{top:163px;display:grid;grid-template-columns:repeat(3,auto)}#view button{padding:0 15px;min-height:35px;font-size:14px}
+#view{top:163px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 16px)}#view button{padding:0 10px;min-height:36px;font-size:14px}
 #z{display:none}
 #p{inset-inline:0;top:auto;bottom:0;width:auto;max-height:66%;border-radius:26px 26px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));transform:translateY(40px)}
 #res{max-height:56vh}
@@ -189,7 +189,7 @@ const gs=g=>GEN[g][2].split(' · ')[L==='ar'?0:1]||''
 const SIX=[['خ','البخاري','Bukhari'],['م','مسلم','Muslim'],['د','أبو داود','Abu Dawud'],['ت','الترمذي','Tirmidhi'],['س','النسائي','Nasa’i'],['ق','ابن ماجه','Ibn Majah']]
 const MORE={'خت':['البخاري تعليقًا','Bukhari, without full chain'],'بخ':['الأدب المفرد للبخاري','Bukhari’s al-Adab al-Mufrad'],'عخ':['خلق أفعال العباد للبخاري','Bukhari’s Khalq Af‘al al-‘Ibad'],'ر':['جزء القراءة للبخاري','Bukhari’s Juz’ al-Qira’a'],'ز':['جزء القراءة للبخاري','Bukhari’s Juz’ al-Qira’a'],'ي':['رفع اليدين للبخاري','Bukhari’s Raf‘ al-Yadayn'],'مق':['مقدمة صحيح مسلم','the introduction of Sahih Muslim'],'مد':['المراسيل لأبي داود','Abu Dawud’s Marasil'],'صد':['فضائل الأنصار لأبي داود','Abu Dawud’s Fada’il al-Ansar'],'خد':['الناسخ لأبي داود','Abu Dawud’s al-Nasikh'],'قد':['القدر لأبي داود','Abu Dawud’s al-Qadar'],'ف':['التفرد لأبي داود','Abu Dawud’s al-Tafarrud'],'ل':['المسائل لأبي داود','Abu Dawud’s Masa’il'],'كد':['مسند مالك لأبي داود','Abu Dawud’s Musnad Malik'],'تم':['الشمائل للترمذي','Tirmidhi’s Shama’il'],'سي':['عمل اليوم والليلة للنسائي','Nasa’i’s ‘Amal al-Yawm wa-l-Layla'],'ص':['خصائص علي للنسائي','Nasa’i’s Khasa’is ‘Ali'],'عس':['مسند علي للنسائي','Nasa’i’s Musnad ‘Ali'],'كن':['مسند مالك للنسائي','Nasa’i’s Musnad Malik'],'فق':['التفسير لابن ماجه','Ibn Majah’s Tafsir']}
 const KEY=[[[1],'صحابي','Companion'],[[2,3],'ثقة','Trustworthy'],[[4,5],'صدوق','Truthful'],[[6,7],'مقبول ومستور','Accepted, little known'],[[8,9],'ضعيف ومجهول','Weak, unknown'],[[10,11,12],'متروك ومتهم','Abandoned, accused'],[[0],'عبارة أخرى','Other wording']]
-const VIEWS=[['gen','الطبقات','Generations'],['rank','المراتب','Ranks'],['abc','الحروف','Letters'],['tad','المدلسون','Tadlis'],['mad','المذاهب','Creeds'],['rij','شيوخ الحاكم والبيهقي','Later teachers']]
+const VIEWS=[['gen','الطبقات','Generations'],['rank','المراتب','Ranks'],['abc','الحروف','Letters'],['tad','المدلسون','Tadlis'],['mad','المذاهب','Creeds'],['rij','شيوخ الحاكم والبيهقي','Later teachers'],['siy','سير أعلام النبلاء','Siyar']]
 // Ibn Hajar's five ranks of those who practised tadlis, worded as in his introduction to Ta'rif Ahl al-Taqdis
 const TCOL=['#b5aea2','#58a9bd','#3a6fb0','#8a5bb5','#c4478d','#74142f']
 const TAD=[['ذكره التقريب وحده','Only in the Taqrib','وصفهم ابن حجر بالتدليس في «التقريب»، ولم يذكرهم في «مراتب المدلسين».','Ibn Hajar mentions tadlis for these in the Taqrib, but does not list them in his book on the ranks.'],
@@ -219,26 +219,27 @@ const SAID={2008:{n:1,s:['فيه خلاف. تلميذه عاصم يقول إنه
 3333:{s:['لم نجد في الكتب التي راجعناها أنه رجع عن ذلك.','The books we checked do not report that he changed.'],q:[]}}
 const saidBox=p=>{const d=p.ex?0:SAID[p.id];return d?`<div class="bx"><h3>${t('هل تغيّر رأيه في علي رضي الله عنه؟','Did his view of ‘Ali change?')}</h3><p>${t(d.s[0],d.s[1])}</p>${d.q.map(q=>`<p style="margin-top:9px">${ar('«'+q[0]+'»')}</p><p class="k" style="margin:0">${t(q[1],q[2])}<br>${t(q[3],q[4])} ${yr(q[5])}/${yr(q[6])}</p>`).join('')}</div>`:''}
 const RIJ=[0,['شيوخ الحاكم','Teachers of al-Hakim','الروض الباسم في تراجم شيوخ الحاكم','al-Rawd al-Basim','14463','h'],['شيوخ البيهقي','Teachers of al-Bayhaqi','السلسبيل النقي في تراجم شيوخ البيهقي','al-Salsabil al-Naqi','123667','b'],['شيوخهما معًا','Teachers of both']]
-const pal=()=>view==='tad'?TCOL:view==='mad'?MCOL:COL,cls=p=>view==='tad'?p.td?p.td[0]:0:view==='mad'?p.sc?p.sc[0][0]:0:p.r,shade=p=>pal()[cls(p)]
+const YCOL=['#6f8a83'] // people whom only the Siyar has: one colour, for al-Dhahabi sets no ranks
+const pal=()=>view==='siy'?YCOL:view==='tad'?TCOL:view==='mad'?MCOL:COL,cls=p=>view==='siy'?0:view==='tad'?p.td?p.td[0]:0:view==='mad'?p.sc?p.sc[0][0]:0:p.r,shade=p=>pal()[cls(p)]
 const lum=c=>{const h=parseInt(c.slice(1),16);return(.299*(h>>16)+.587*(h>>8&255)+.114*(h&255))>150}
-const keys=()=>view==='tad'?[1,2,3,4,5,0].map(i=>[[i],i?num(i)+' '+TAD[i][4]:TAD[0][0],i?i+' '+TAD[i][5]:TAD[0][1]]):view==='mad'?MAD.map((m,i)=>[[i],m[0],m[1]]):view==='rij'?KEY.slice(1):KEY
+const keys=()=>view==='siy'?[]:view==='tad'?[1,2,3,4,5,0].map(i=>[[i],i?num(i)+' '+TAD[i][4]:TAD[0][0],i?i+' '+TAD[i][5]:TAD[0][1]]):view==='mad'?MAD.map((m,i)=>[[i],m[0],m[1]]):view==='rij'?KEY.slice(1):KEY
 
 // ---- people
-let N=0,M=0,seen,P=[],TX=null,REF=[],BACK=new Map,OTHER={},MZ={},MD={},MP=[],SY={},FIX=new Map,byId=new Map,SEC=[],GR=[],cur=-1,view='gen',book=-1,key=-1,ok,nOk=0
+let N=0,M=0,seen,P=[],TX=null,REF=[],BACK=new Map,OTHER={},MZ={},MD={},MP=[],SY={},SI={yd:{}},FIX=new Map,byId=new Map,SEC=[],GR=[],cur=-1,view='gen',book=-1,key=-1,ok,nOk=0
 let X,Y,X0,Y0,X1,Y1,mt=1
 const LET=['أ','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','ه','و','لا','ي',['الكنى','Abu …'],['ابن فلان','Ibn …'],['الأنساب','Origins'],['الألقاب','Nicknames'],['المبهمات','Unnamed'],['النساء','Women']]
 const norm=s=>s.replace(/[\u064b-\u0652\u0670\u0640]/g,'').replace(/[إأآ]/g,'ا').replace(/ى/g,'ي').replace(/ئ/g,'ي').replace(/ؤ/g,'و').replace(/ة/g,'ه').replace(/ء/g,'').replace(/[٠-٩]/g,c=>c.charCodeAt()-1632).replace(/(^| )ابن(?= )/g,'$1بن').replace(/\s+/g,' ').trim()
 const textReady=fetch('text.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{TX=d.text;REF=d.refs;REF.forEach(r=>{if(r[2]>=0)(BACK.get(r[2])||BACK.set(r[2],[]).get(r[2])).push(r)});for(let i=0;i<N;i++)P[i].full=0;return d})
-Promise.all(['people.json','books.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([d,k])=>{
+Promise.all(['people.json','books.json','siyar.json'].map(f=>fetch(f).then(r=>{if(!r.ok)throw 0;return r.json()}))).then(([d,k,z])=>{
  OTHER=d.other;MZ=d.mz||{};MD=d.mzd||{};MP=d.mp||[];SY=d.sy||{};for(const f of d.fix||[])(FIX.get(f[0])||FIX.set(f[0],[]).get(f[0])).push(f)
  P=d.people.map((r,i)=>{const s=r[10]?r[10].split(' '):[],h=k=>s.includes(k);let m=0;SIX.forEach((b,j)=>{if(h(b[0])||h('ع')||(j>1&&h('4')))m|=1<<j})
   const o={i,n:r[0],id:r[0]+(r[1]?'b':''),t:r[2],k:r[3],r:r[4],g:r[5],y:r[6],q:r[7],alt:r[8],inf:r[9],s,c:r[11],pg:r[12],w:r[13],m,x:' '+norm(r[2]+' '+r[3])+' ',aka:d.aka[r[0]]||''};if(o.aka)o.ax=' '+norm(o.aka.replace('،',' '))+' ';byId.set(o.id,i);return o})
- N=P.length;more(k);M=P.length;ok=new Uint8Array(M).fill(1);seen=new Uint8Array(M);[X,Y,X0,Y0,X1,Y1]=Array.from({length:6},()=>new Float32Array(M))
+ N=P.length;more(k,z);M=P.length;ok=new Uint8Array(M).fill(1);seen=new Uint8Array(M);[X,Y,X0,Y0,X1,Y1]=Array.from({length:6},()=>new Float32Array(M))
  $('#load').style.opacity=0;ui();arrange(true);route()
 }).catch(()=>$('#load').textContent=t('تعذر تحميل الكتاب. حدّث الصفحة.','The book could not be loaded. Refresh the page.'))
 
 // ---- the other four books. People who are not in the Taqrib come after its entries, so that P[0…N-1] stays the Taqrib
-function more(k){
+function more(k,z){
  const sc=a=>a.map(x=>[MKEY.indexOf(x[0]),x[1],x[2]]).sort((a,b)=>(a[0]||99)-(b[0]||99))
  for(const i in k.mud){const m=k.mud[i];P[i].td=m}
  for(const i of k.only)P[i].td=[0]
@@ -250,13 +251,18 @@ function more(k){
  for(const[n,q,a]of k.sectx)add('j'+n,cut(q.replace(/ى (?=ثقة|ضعيف|تابعي)/g,'ي ')),{ij:[n,q,0],sc:sc(a.map(x=>[...x,n]))})
  const tag=x=>{const w=x[1].split('،').map(a=>a.trim()),a=w[0].split(/ بن /),two=q=>q.split(' ').slice(0,/^(عبد|عبيد|أبو|أبي)$/.test(q.split(' ')[0])?2:1).join(' '),z=w.slice(1).filter(q=>!q.startsWith('أبو '));return[two(a[0]),a[1]?'بن '+two(a[1]):'',z.length?z.at(-1).split(' ').at(-1):x[2]].filter(Boolean)}
  for(const x of k.rij)add((x[0]===2?'b':'h')+x[7],x[1].replace(/،/g,''),{full:x[1],k:x[2],y:x[3],q:x[4],w:x[5],r:x[6],rj:x,l:tag(x)})
+ // al-Dhahabi's Siyar: its entries for people above, then the people whom it alone has
+ SI=z;for(const i in z.p)P[i].si=z.p[i];for(const i in z.rj){const p=P[byId.get(i)];p.si=[z.rj[i][0]];p.sy=z.rj[i][1]||0}
+ for(const[j,k,n,y,q]of z.x){add('s'+(j+1),n,{k,y,q,si:[j],only:1});if(k)P.at(-1).x+=norm(k)+' '}
 }
+const tabOf=j=>{let k=SI.tab.length-1;while(SI.tab[k]>j)k--;return j>=SI.cal?0:SI.tn[k]}
 
 // ---- arranging the dots into groups
 const STEP=5.7,DOT=4.2
 let W,H,dpr,S=1,OX=0,OY=0,fitS=1
 const pads=()=>{const h=$('#view').getBoundingClientRect().bottom+8,f=H-$('footer').getBoundingClientRect().top+6;const z=W<761?12:70;return{t:h,b:f,l:L==='ar'?z:12,r:L==='ar'?12:z}}
 function groups(){
+ if(view==='siy'){const g=[];for(const p of P)if(p.only){const k=tabOf(p.si[0]);(g[k]=g[k]||{id:k,m:[]}).m.push(p.i)}return g.filter(Boolean)}
  if(view==='tad'||view==='mad'||view==='rij'){const g=Array.from({length:10},(_,i)=>({id:i,m:[]}))
   for(const p of P)if(view==='rij'?p.rj:view==='tad'?p.td:p.sc)g[view==='rij'?p.rj[0]:cls(p)].m.push(p.i)
   g.forEach(a=>a.m.sort((a,b)=>view==='rij'?(P[a].r||6.5)-(P[b].r||6.5)||a-b:(P[a].g||13)-(P[b].g||13)||a-b))
@@ -277,8 +283,8 @@ function pack(g,vw,vh,w,lab,minw,wide){ // rows of circles, as wide as w
 function arrange(first){
  GR=groups();for(const a of GR)a.R=STEP*Math.sqrt(a.m.length)+4
  const p=pads(),vw=W-p.l-p.r,vh=H-p.t-p.b;let s=.3,best
- for(let k=0;k<4;k++){best=null;for(let w=300;w<5200;w+=60){const lab=(W<761?37:46)/s,r=pack(GR,vw,vh,w,lab,(W<761?view==='abc'?44:74:view==='abc'?58:110)/s,(W<761?88:110)/s);if(!best||r.s>best.s)best={...r,w,lab}}s=(s+best.s)/2}
- const f=pack(GR,vw,vh,best.w,(W<761?37:46)/s,(W<761?view==='abc'?44:74:view==='abc'?58:110)/s,(W<761?88:110)/s);fitS=f.s
+ for(let k=0;k<(view==='siy'?14:4);k++){best=null;for(let w=300;w<5200;w+=60){const lab=(W<761?37:46)/s,r=pack(GR,vw,vh,w,lab,(W<761?view==='abc'?44:view==='siy'?62:74:view==='abc'?58:view==='siy'?96:110)/s,(W<761?88:110)/s);if(!best||r.s>best.s)best={...r,w,lab}}s=(s+best.s)/2}
+ const f=pack(GR,vw,vh,best.w,(W<761?37:46)/s,(W<761?view==='abc'?44:view==='siy'?62:74:view==='abc'?58:view==='siy'?96:110)/s,(W<761?88:110)/s);fitS=f.s
  for(const a of GR)a.m.forEach((i,k)=>{const r=STEP*Math.sqrt(k+.4),h=k*2.399963;X1[i]=a.x+r*Math.cos(h);Y1[i]=a.y+r*Math.sin(h);P[i].gr=a;if(!seen[i]){X[i]=a.x;Y[i]=a.y}})
  seen.fill(0);for(const a of GR)for(const i of a.m)seen[i]=1;SH=null
  GR.h=f.h
@@ -348,11 +354,12 @@ function paint(now){pend=0;let go=false
   cx.globalAlpha=1}
  if(go)draw()
 }
-function label(a){if(view==='tad')return[t(TAD[a.id][0],TAD[a.id][1]),a.id?t(TAD[a.id][4],TAD[a.id][5]):''];if(view==='mad')return[t(MAD[a.id][0],MAD[a.id][1]),''];if(view==='rij')return[t(RIJ[a.id][0],RIJ[a.id][1]),'']
+function label(a){if(view==='siy')return[a.id?t('الطبقة '+num(a.id),'Class '+a.id):t('الصحابة','Companions'),'']
+ if(view==='tad')return[t(TAD[a.id][0],TAD[a.id][1]),a.id?t(TAD[a.id][4],TAD[a.id][5]):''];if(view==='mad')return[t(MAD[a.id][0],MAD[a.id][1]),''];if(view==='rij')return[t(RIJ[a.id][0],RIJ[a.id][1]),'']
  if(view==='gen')return[a.id?t((W<761?'':'الطبقة ')+GEN[a.id][0],GEN[a.id][1]+(W<761?'':' generation')):t(W<761?'لم تُذكر':'لم تُذكر طبقتهم',W<761?'Not stated':'Not stated'),a.id?gs(a.id):'']
  if(view==='rank')return[t(W<761?RANK[a.id][0].split('،')[0]:RANK[a.id][0],W<761?RANK[a.id][1].split(',')[0].split(' ').slice(0,2).join(' '):RANK[a.id][1]),''];const l=LET[a.id];return[Array.isArray(l)?l[L==='ar'?0:1]:l,'']}
 function counts(){nOk=0;let all=0;for(const a of GR)all+=a.m.length;for(const a of GR){a.on=0;for(const i of a.m)a.on+=ok[i];nOk+=a.on}
- $('#cnt').textContent=nOk===all?view==='tad'?t(`${num(all)} راويًا · الألوان مراتب التدليس`,`${num(all)} narrators · colours are the ranks of tadlis`):view==='mad'?t(`${num(all)} راويًا · المذهب من كلام العجلي`,`${num(all)} narrators · creed in al-‘Ijli’s words`):view==='rij'?t(`${num(all)} شيخًا · الألوان حكم المنصوري`,`${num(all)} teachers · colours are al-Mansuri’s verdicts`):t(`${num(all)} ترجمة · كل نقطة راوٍ`,`${num(all)} entries · each dot is a narrator`):t(`${num(nOk)} من ${num(all)}`,`${num(nOk)} of ${num(all)}`)}
+ $('#cnt').textContent=nOk===all?view==='tad'?t(`${num(all)} راويًا · الألوان مراتب التدليس`,`${num(all)} narrators · colours are the ranks of tadlis`):view==='mad'?t(`${num(all)} راويًا · المذهب من كلام العجلي`,`${num(all)} narrators · creed in al-‘Ijli’s words`):view==='siy'?t(`${num(all)} ممن ليسوا في التقريب · بترتيب الذهبي`,`${num(all)} people not in the Taqrib · in al-Dhahabi’s order`):view==='rij'?t(`${num(all)} شيخًا · الألوان حكم المنصوري`,`${num(all)} teachers · colours are al-Mansuri’s verdicts`):t(`${num(all)} ترجمة · كل نقطة راوٍ`,`${num(all)} entries · each dot is a narrator`):t(`${num(nOk)} من ${num(all)}`,`${num(nOk)} of ${num(all)}`)}
 function filter(){const K=keys();for(let i=0;i<M;i++){const p=P[i];ok[i]=(book<0||(view==='rij'?p.rj&&p.rj[0]&book+1:p.m>>book&1))&&(key<0||(view==='mad'?p.sc&&p.sc.some(x=>x[0]===key):K[key][0].includes(cls(p))))?1:0};counts();draw()}
 
 // ---- controls
@@ -361,7 +368,7 @@ function ui(){document.documentElement.lang=L;document.documentElement.dir=L==='
  $('#lang').textContent=t('English','العربية');$('#inf').ariaLabel=t('عن الكتاب','About');$('#ho span').textContent=t('الصق حديثًا','Paste a hadith');$('#no span').textContent=t('الشيوخ والتلاميذ',W<761?'Teachers, students':'Teachers and students');$('#q').placeholder=t('ابحث عن راوٍ','Search names');$('#q').ariaLabel=$('#q').placeholder;$('#qx').ariaLabel=t('مسح','Clear')
  $('#zi').ariaLabel=t('تكبير','Zoom in');$('#zo').ariaLabel=t('تصغير','Zoom out');$('#zf').ariaLabel=t('عرض الكل','Show all')
  $('#view').innerHTML=VIEWS.map(v=>`<button data-v="${v[0]}" aria-pressed="${v[0]===view}">${t(v[1],v[2])}</button>`).join('')
- $('#books').innerHTML=(view==='rij'?[[0,'الجميع','Everyone'],RIJ[1],RIJ[2]].map(x=>[0,x[0]===0?x[1]:x[0],x[0]===0?x[2]:x[1]]):[[0,'كل الكتب','All books'],...SIX]).map((b,i)=>`<button data-b="${i-1}" aria-pressed="${i-1===book}">${t(b[1],b[2])}</button>`).join('')
+ $('#books').innerHTML=(view==='siy'?[]:view==='rij'?[[0,'الجميع','Everyone'],RIJ[1],RIJ[2]].map(x=>[0,x[0]===0?x[1]:x[0],x[0]===0?x[2]:x[1]]):[[0,'كل الكتب','All books'],...SIX]).map((b,i)=>`<button data-b="${i-1}" aria-pressed="${i-1===book}">${t(b[1],b[2])}</button>`).join('')
  $('#key').innerHTML=keys().map((k,i)=>`<button data-k="${i}" aria-pressed="${i===key}"><i style="background:${k[0].length>1?`linear-gradient(90deg,${pal()[k[0][0]]} 50%,${pal()[k[0].at(-1)]} 50%)`:pal()[k[0][0]]}"></i>${t(k[1],k[2])}</button>`).join('')
  if(N)counts()}
 function setView(v,still){view=v;book=key=-1;ui();const K=still?'still':undefined;ok.fill(1);arrange(K)}
@@ -394,7 +401,7 @@ function tap(x,y,touch){const r=DOT*S,i=r>=(touch?8:4)?at(x,y,touch?10:4):-1;if(
  const f=groupScale(a);if(S<f*.8||y<(a.y-a.R)*S+OY)return group(a);zoomAt(x,y,3,450)}
 function groupScale(a){return Math.min((W<761?W:W-430)/(2*a.R+30),(H*(W<761?view==='abc'?.6:.3:.72))/(2*a.R+30),9)}
 function hover(e){const r=DOT*S,i=r>=2.4?at(e.clientX,e.clientY,1):-1,T=$('#tip');cv.classList.toggle('p',i>=0||!!grp(e.clientX,e.clientY));if(i<0||r>30){T.style.opacity=0;return}
- const p=P[i];T.innerHTML=ar(p.t)+`<small>${view==='tad'?t(TAD[p.td[0]][0],TAD[p.td[0]][1]):view==='mad'?p.sc.map(x=>t(MAD[x[0]][0],MAD[x[0]][1])).join(t('، ',', ')):p.w?ar(p.w):t(RANK[p.r][0],RANK[p.r][1])}</small>`;const w=T.offsetWidth;T.style.transform=`translate(${Math.max(8,Math.min(W-w-8,e.clientX-w/2))}px,${e.clientY-T.offsetHeight-14}px)`;T.style.opacity=1}
+ const p=P[i];T.innerHTML=ar(p.t)+`<small>${view==='tad'?t(TAD[p.td[0]][0],TAD[p.td[0]][1]):view==='mad'?p.sc.map(x=>t(MAD[x[0]][0],MAD[x[0]][1])).join(t('، ',', ')):p.only?died(p)||'':p.w?ar(p.w):t(RANK[p.r][0],RANK[p.r][1])}</small>`;const w=T.offsetWidth;T.style.transform=`translate(${Math.max(8,Math.min(W-w-8,e.clientX-w/2))}px,${e.clientY-T.offsetHeight-14}px)`;T.style.opacity=1}
 cv.onpointerleave=()=>$('#tip').style.opacity=0
 cv.onkeydown=e=>{const k={ArrowLeft:[80,0],ArrowRight:[-80,0],ArrowUp:[0,80],ArrowDown:[0,-80]}[e.key];if(k){OX+=k[0];OY+=k[1];bound();draw()}else if(e.key==='+'||e.key==='=')zoomAt(W/2,H/2,1.5,200);else if(e.key==='-')zoomAt(W/2,H/2,.66,200)}
 addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#res').classList.contains('on'))$('#res').classList.remove('on');else close()}else if(e.key==='/'&&!hdOn&&!ntOn&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus()}})
@@ -405,7 +412,7 @@ function shut(){$('#p').classList.remove('on');document.body.classList.remove('h
 function close(){shut();const h=hdOn?'hadith':ntOn?ntHash():'';if(location.hash.slice(1)!==h)location.hash=h}
 $('#p').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='x')close();else if(b.dataset.n)location.hash='net-'+b.dataset.n;else if(b.dataset.o)open(+b.dataset.o);else if(b.id==='cp'){const p=P[cur];navigator.clipboard.writeText(`${TX[cur]}\n(${'تقريب التهذيب'}، ابن حجر العسقلاني، رقم ${p.n}، ص ${p.pg})`).then(()=>b.textContent=t('نُسخ','Copied'),()=>b.textContent=t('تعذر النسخ','Could not copy'))}}
 function open(i){location.hash==='#'+P[i].id?show(i):location.hash=P[i].id}
-function show(i){cur=i;if(!seen[i])setView(P[i].rj?'rij':P[i].ex?P[i].td?'tad':'mad':'gen',1);card(i);toPoint(X1[i],Y1[i],Math.max(Math.min(S,11),W<761?6.5:7.5))}
+function show(i){cur=i;if(!seen[i])setView(P[i].only?'siy':P[i].rj?'rij':P[i].ex?P[i].td?'tad':'mad':'gen',1);card(i);toPoint(X1[i],Y1[i],Math.max(Math.min(S,11),W<761?6.5:7.5))}
 function route(){const h=location.hash.slice(1),i=byId.get(h);if(i!==undefined)return show(i);shut();if(h==='hadith')hdShow();else if(hdOn)hdHide();if(/^net/.test(h))ntShow(ntIn(byId.get(h.slice(4))));else if(ntOn)ntHide()}
 addEventListener('hashchange',route)
 const dots=(n,v,c)=>`<div class="st" aria-hidden="true">${Array.from({length:n},(_,i)=>`<i${i+1===v?` class="on" style="background:${c}"`:''}></i>`).join('')}</div>`
@@ -431,23 +438,32 @@ function mzText(d){const i=+d.dataset.mz,c=Math.floor(i/25),box=d.querySelector(
   box.innerHTML=x.map((q,j)=>{let h='';const slip=st===1&&MSL.has(i)&&/^و?روى عن: /.test(q);if(to(q)||slip){if(st!==2)h='تلاميذه';st=2}else if(fr(q)&&st<1){h='شيوخه';st=1}else if(j&&st!==3&&(st||j>0)&&!fr(q)){h=st?'ما قيل فيه':'';st=st?3:0}
    if(p_f(i))h=h==='تلاميذه'?'من روى عنها':h==='شيوخه'?'من روت عنهم':h?'ما قيل فيها':'';return(h?`<h4>${h}</h4>`:'')+(slip?`<p class="k">كُتب في هذه النسخة «روى عن»، والصواب «روى عنه».</p>`:'')+`<p>${esc(q)}</p>`}).join('')+`<p class="src">${t('تهذيب الكمال، تحقيق بشار عواد معروف، ','Tahdhib al-Kamal, ed. Bashar ‘Awwad Ma‘ruf, ')}${L==='ar'?`${yr(v)}/${yr(a)}${b&&b!==a?'–'+yr(b):''}${n?'، رقم '+yr(n):''}`:`${v}/${a}${b&&b!==a?'–'+b:''}${n?', no. '+n:''}`}<br><a href="https://shamela.ws/book/3722" target="_blank" rel="noopener" style="color:inherit">${t('الكتاب في المكتبة الشاملة','The book at al-Maktaba al-Shamela')}</a></p>`
  }).catch(()=>{delete MZC[c];delete d.dataset.ok;box.textContent=t('تعذر تحميل النص. أغلقه وافتحه من جديد.','The text could not be loaded. Close it and open it again.')})}
+// al-Dhahabi: on generations Ibn Hajar's word comes first; where the death year differs both are shown
+const tabN=j=>{const k=tabOf(j);return k?t('الطبقة '+(ORDF[k]||num(k)),ORDE[k]||k+'th'):t('الصحابة','the Companions')}
+function siBox(p){if(!p.si)return'';const j=p.si[0],y=SI.yd[p.i]||(SY[p.i]?['مات '+SY[p.i][0]]:0),row=(h,x)=>`<p style="margin-top:8px"><span class="k">${h}</span><br>${x}</p>`
+ return`<div class="bx mz"><h3>${t('«سير أعلام النبلاء» للذهبي','Al-Dhahabi’s Siyar A‘lam al-Nubala’')}</h3>${p.i<N?row(t('الطبقة','Generation'),p.g?`<b>${t(GEN[p.g][0]+'، وهو قول ابن حجر',GEN[p.g][1]+', as Ibn Hajar says')}</b><br><span class="k">${t('وفي ترتيب الذهبي: ','In al-Dhahabi’s own order: ')}${tabN(j)}</span>`:`<b>${tabN(j)}</b><br><span class="k">${t('في ترتيب الذهبي، ولم يسمِّ ابن حجر طبقته','In al-Dhahabi’s order; Ibn Hajar names none')}</span>`):row(t('في ترتيب الذهبي','In al-Dhahabi’s order'),`<b>${tabN(j)}</b>`)}${y?row(t('الوفاة عنده','Death year there'),ar('«'+y[0]+'»')):p.sy&&!p.y?row(t('الوفاة عنده','Death year there'),`<b>${died({y:p.sy})}</b>`):''}${p.si.map((s,k)=>`<details data-si="${s}"><summary>${p.si.length>1?t(`نص الذهبي، الموضع ${k?'الثاني':'الأول'}`,`Al-Dhahabi’s entry, ${k?'second':'first'} place`):t('نص الذهبي كاملًا','Al-Dhahabi’s full entry')}</summary><div class="mzt" lang="ar" dir="rtl">…</div></details>`).join('')}</div>`}
+const SIC={}
+function siText(d){const s=+d.dataset.si,box=d.querySelector('.mzt');if(d.dataset.ok)return;d.dataset.ok=1;let c=SI.ch.length-1;while(SI.ch[c]>s)c--
+ ;(SIC[c]=SIC[c]||fetch(`siyar/${c}.json`).then(r=>{if(!r.ok)throw 0;return r.json()})).then(k=>{const[v,a,w,b,x]=k[s-SI.ch[c]],at=(v,a)=>L==='ar'?yr(v)+'/'+yr(a):v+'/'+a
+  box.innerHTML=x.map(q=>q[0]==='§'?`<h4>${esc(q.slice(1).trim())}</h4>`:`<p>${esc(q)}</p>`).join('')+`<p class="src">${t('سير أعلام النبلاء، تحقيق جماعة بإشراف شعيب الأرناؤوط، ','Siyar A‘lam al-Nubala’, ed. under Shu‘ayb al-Arna’ut, ')}${v?at(v,a)+(b!==a||w!==v?'–'+(w===v?(L==='ar'?yr(b):b):at(w,b)):''):t('مجلد سير الخلفاء الراشدين','volume on the four caliphs')}<br><a href="https://shamela.ws/book/10906" target="_blank" rel="noopener" style="color:inherit">${t('الكتاب في المكتبة الشاملة','The book at al-Maktaba al-Shamela')}</a></p>`
+ }).catch(()=>{delete SIC[c];delete d.dataset.ok;box.textContent=t('تعذر تحميل النص. أغلقه وافتحه من جديد.','The text could not be loaded. Close it and open it again.')})}
 const p_f=i=>P[i].c===34
-document.addEventListener('toggle',e=>{const d=e.target;if(d.open&&d.dataset&&d.dataset.mz)mzText(d)},true)
+document.addEventListener('toggle',e=>{const d=e.target;if(d.open&&d.dataset&&d.dataset.mz)mzText(d);else if(d.open&&d.dataset&&d.dataset.si)siText(d)},true)
 function outCard(p){const x=p.rj,nav=d=>{const j=P[p.i+d];return j&&j.ex&&!j.rj===!x&&j.id[0]===p.id[0]?`data-o="${j.i}"`:'disabled'}
  const src=(b,n,pg,u)=>`<p class="src">${t(`«${b[2]}»، رقم ${yr(n)}، ص ${esc(pg.replace(/\d/g,d=>num(+d)))}`,`${b[3]}, no. ${n}, p. ${esc(pg)}`)}<br><a href="https://shamela.ws/book/${b[4]}/${u}" target="_blank" rel="noopener" style="color:inherit">${t('الترجمة كاملة في المكتبة الشاملة','Full entry at al-Maktaba al-Shamela')}</a></p>`
  panel(`<h2>${ar(x?p.full:p.t)}</h2>${x?`<p class="k">${t(x[0]===3?'من شيوخ الحاكم والبيهقي':x[0]===1?'من شيوخ الحاكم':'من شيوخ البيهقي',x[0]===3?'A teacher of al-Hakim and al-Bayhaqi':x[0]===1?'A teacher of al-Hakim':'A teacher of al-Bayhaqi')}</p>
 <div class="g${DARK.has(p.r)?' dk':''}" style="background:${COL[p.r]}"><div><b>${p.w?ar(p.w):t('لم يذكر المؤلف حكمًا','The author gives no verdict')}</b><span>${t('حكم المؤلف نايف المنصوري، لا ابن حجر','Verdict of the author, Nayif al-Mansuri, not Ibn Hajar')}</span></div></div>${x[13]?`<p>${t('وفي «السلسبيل النقي»: ','In al-Salsabil al-Naqi: ')}${ar(x[13])}</p>`:''}
 ${p.y?`<h3>${t('الوفاة','Died')}</h3><p class="t"><b style="font:600 18px/1.5 var(--h)">${died(p)}</b></p>`:''}
-<h3>${t('المصدر','Source')}</h3>${src(RIJ[x[0]===2?2:1],x[7],x[8],x[9])}${x[0]===3?src(RIJ[2],x[10],x[11],x[12]):''}`:`<p class="k">${t('ليس في «تقريب التهذيب»، أو لم نجده فيه','Not in the Taqrib, or not found there')}</p>`}
-${tadBox(p)}${ijBox(p)}<div class="nav"><button class="b" ${nav(-1)}>${t('السابق','Previous')}</button><button class="b" ${nav(1)}>${t('التالي','Next')}</button></div>`)}
+<h3>${t('المصدر','Source')}</h3>${src(RIJ[x[0]===2?2:1],x[7],x[8],x[9])}${x[0]===3?src(RIJ[2],x[10],x[11],x[12]):''}`:`${p.k?`<p class="k">${ar(p.k)}</p>`:''}<p class="k">${t('ليس في «تقريب التهذيب»، أو لم نجده فيه','Not in the Taqrib, or not found there')}</p>${p.only&&p.y?`<h3>${t('الوفاة','Died')}</h3><p class="t"><b style="font:600 18px/1.5 var(--h)">${died(p)}</b></p>`:''}`}
+${siBox(p)}${tadBox(p)}${ijBox(p)}<div class="nav"><button class="b" ${nav(-1)}>${t('السابق','Previous')}</button><button class="b" ${nav(1)}>${t('التالي','Next')}</button></div>`)}
 // slips of the digital copy that were put right, and years on which al-Mizzi differs: always said beside his text
-function fixes(i){return(FIX.get(i)||[]).map(([,a,b,s])=>'<br>'+(s==='s'?t('صُححت رموز الكتب من طبعة عطا ومن «تهذيب الكمال».','The book signs were corrected from the ‘Ata edition and Tahdhib al-Kamal.'):t(`في النسخة الرقمية «${esc(a)}»، وصُحح إلى «${esc(b)}» من ${s==='m'?'«تهذيب الكمال»':'نسخة أخرى للتقريب'}.`,`The digital copy has ${ar('«'+a+'»')}; corrected to ${ar('«'+b+'»')} from ${s==='m'?'Tahdhib al-Kamal':'another copy of the Taqrib'}.`))).join('')+(MZ[i]?'<br>'+t(`وفي «تهذيب الكمال» للمزي: ${esc(MZ[i])}.`,`Al-Mizzi’s Tahdhib al-Kamal has: ${ar(MZ[i])}.`):'')+(SY[i]?'<br>'+t(`وعند الذهبي في «سير أعلام النبلاء» (${yr(SY[i][1])}/${yr(SY[i][2])}): مات ${SY[i][0]}.`,`Al-Dhahabi’s Siyar A‘lam al-Nubala’ (${SY[i][1]}/${SY[i][2]}) has: ${ar('مات '+SY[i][0])}.`):'')}
+function fixes(i){return(FIX.get(i)||[]).map(([,a,b,s])=>'<br>'+(s==='s'?t('صُححت رموز الكتب من طبعة عطا ومن «تهذيب الكمال».','The book signs were corrected from the ‘Ata edition and Tahdhib al-Kamal.'):t(`في النسخة الرقمية «${esc(a)}»، وصُحح إلى «${esc(b)}» من ${s==='m'?'«تهذيب الكمال»':'نسخة أخرى للتقريب'}.`,`The digital copy has ${ar('«'+a+'»')}; corrected to ${ar('«'+b+'»')} from ${s==='m'?'Tahdhib al-Kamal':'another copy of the Taqrib'}.`))).join('')+(MZ[i]?'<br>'+t(`وفي «تهذيب الكمال» للمزي: ${esc(MZ[i])}.`,`Al-Mizzi’s Tahdhib al-Kamal has: ${ar(MZ[i])}.`):'')+(SY[i]&&!P[i].si?'<br>'+t(`وعند الذهبي في «سير أعلام النبلاء» (${yr(SY[i][1])}/${yr(SY[i][2])}): مات ${SY[i][0]}.`,`Al-Dhahabi’s Siyar A‘lam al-Nubala’ (${SY[i][1]}/${SY[i][2]}) has: ${ar('مات '+SY[i][0])}.`):'')}
 function card(i){if(P[i].ex)return outCard(P[i]);const p=P[i],md=MD[i]||{},mr=md.r,c=COL[p.r],o=OTHER[p.n]&&!p.id.endsWith('b')?OTHER[p.n]:null
  const more=p.s.filter(x=>MORE[x]).map(x=>MORE[x][L==='ar'?0:1]),tam=p.s.includes('تمييز')
  const refs=BACK.get(i)||[]
  panel(`<h2>${ar(p.t)}</h2>${p.k&&!norm(p.t).startsWith(norm(p.k))?`<p class="k">${ar(p.k)}</p>`:''}${p.aka?`<p class="k">${t('المشهور باسم: ','Known as: ')}${ar(p.aka)}</p>`:''}
 <h3>${mr?t('قول المزي في «تهذيب الكمال»','Al-Mizzi in Tahdhib al-Kamal'):t('حكم الحافظ ابن حجر في التقريب','Ibn Hajar’s verdict in the Taqrib')}</h3><div class="g${DARK.has(p.r)?' dk':''}" style="background:${c};margin-top:0"><div><b>${p.w?ar(p.w):p.r===1?t('من الصحابة','Companion'):t(RANK[p.r][0],RANK[p.r][1])}</b><span>${mr?t('المقدَّم عند الاختلاف','Put first where the books differ'):p.r?t(`المرتبة ${ORDF[p.r]} من اثنتي عشرة`,`${p.r===1?'Companion':RANK[p.r][1]} · rank ${p.r} of 12`):t('عبارة خارج ألفاظ المراتب الاثنتي عشرة، فاقرأ نصه','Outside his twelve set ranks; read his text')}</span></div></div>
-${mzBox(p)}${ijBox(p)}${saidBox(p)}${tadBox(p)}
+${mzBox(p)}${siBox(p)}${ijBox(p)}${saidBox(p)}${tadBox(p)}
 <div class="two"><div><h3>${t('الطبقة','Generation')}</h3></div>${p.y?`<h3>${t('الوفاة','Died')}</h3>`:''}</div>
 ${dots(12,p.g,'#26211a')}<p class="two"><span>${p.g?`${t(GEN[p.g][0],GEN[p.g][1])}<small>${gs(p.g)}</small>`:t('لم يذكرها ابن حجر باسمها','Ibn Hajar does not name it')}</span>${p.y?`<b style="font:600 18px/1.5 var(--h);align-self:start">${died(p)}</b>`:''}</p>
 <h3>${t('حديثه في الكتب الستة','In the six hadith books')}</h3>
@@ -463,6 +479,9 @@ ${dots(12,p.g,'#26211a')}<p class="two"><span>${p.g?`${t(GEN[p.g][0],GEN[p.g][1]
  TX?fill():textReady.then(fill,()=>{if(cur===i)$('#tx').textContent=t('تعذر تحميل النص. حدّث الصفحة.','The text could not be loaded. Refresh the page.')})}
 function group(a){shut();if(location.hash)history.replaceState(null,'',location.pathname)
  if(view==='abc'){const s=groupScale(a);fly(s,W/2-a.x*s,H/2+14-a.y*s);return}
+ if(view==='siy'){const w=a.id?t('الطبقة '+(ORDF[a.id]||num(a.id)),ORDE[a.id]||a.id+'th'):t('الصحابة','the Companions')
+  panel(`<h2>${a.id?t(w+' عند الذهبي','Al-Dhahabi’s '+w+' class'):t('الصحابة','Companions')}</h2><p class="k">${t(num(a.on)+' ترجمة',num(a.on)+' entries')}</p><p class="def">${t('من ترجم لهم الذهبي وليسوا في «التقريب». وأما رواة «التقريب» فطبقاتهم على قول ابن حجر.','People in the Siyar who are not in the Taqrib. The Taqrib’s narrators stay in Ibn Hajar’s generations.')}</p>`,true)
+  toPoint(a.x,a.y,groupScale(a));return}
  if(view==='tad'||view==='mad'||view==='rij'){const d=(view==='tad'?TAD:view==='mad'?MAD:RIJ)[a.id],h=a.m.filter(i=>ok[i]).map(i=>P[i]),bk=view==='rij'&&[1,2].filter(k=>a.id&k).map(k=>RIJ[k])
   panel(`<h2>${t(d[0],d[1])}</h2><p class="k">${t(a.on===1?'راوٍ واحد':num(a.on)+(view==='rij'?' شيخًا':a.on<11?' رواة':' راويًا'),num(a.on)+(view==='rij'?' teachers':a.on===1?' narrator':' narrators'))}</p>${bk?bk.map(b=>`<p class="t">${t('«'+b[2]+'»',b[3])}</p>`).join('')+`<p class="src">${t('تأليف نايف بن صلاح المنصوري، دار العاصمة، ١٤٣٢ هـ','By Nayif al-Mansuri, Dar al-‘Asimah, 1432 AH')}</p>`:d[2]?`<p class="def">${t(d[2],d[3])}</p><p class="src">${view==='tad'?a.id?t('ابن حجر، مقدمة «تعريف أهل التقديس»','Ibn Hajar, introduction to Ta‘rif Ahl al-Taqdis'):'':d[4]?t(d[4][0],d[4][1]):''}</p>`:''}
 ${view==='mad'&&h.some(p=>!p.ex&&SAID[p.id]?.n)?`<p>${t('الدائرة المتقطعة: قوله هذا فيه خلاف، أو رُوي أنه تركه. اضغط الاسم لترى الأقوال.','Dashed circle: this is disputed, or he is reported to have stopped. Press the name to see what was said.')}</p>`:''}${view==='rij'?'':`<div class="al" style="margin-top:14px">${h.map(p=>`<button data-o="${p.i}"><i style="background:${shade(p)}"></i><span>${ar(short(p))}</span></button>`).join('')}</div>`}`,true)
@@ -477,6 +496,7 @@ function about(){cur=-1;panel(`<h2>${t('عن هذا التطبيق','About this 
 <p class="t">${t('«تقريب التهذيب» كتاب الحافظ ابن حجر العسقلاني (ت ٨٥٢ هـ) في رواة الحديث. حكم فيه على كل راوٍ بعبارة قصيرة، وجعلهم اثنتي عشرة مرتبة واثنتي عشرة طبقة.','Taqrib al-Tahdhib is the book of Ibn Hajar al-‘Asqalani (d. 852 AH) on the narrators of hadith. He judges each narrator in a short phrase, and sorts them into twelve ranks and twelve generations.')}</p>
 <h3>${t('كيف تستعمله','How to use it')}</h3><p class="t">${t('كل نقطة ترجمة، ولونها حكم ابن حجر. اضغط مجموعة لتقترب منها، ثم اضغط راويًا. واختر كتابًا أو لونًا من الأسفل لترى رواته وحدهم.','Each dot is one entry, coloured by Ibn Hajar’s judgement. Press a group to go closer, then press a narrator. Pick a book or a colour at the bottom to see only those narrators.')}</p>
 <h3>${t('من أين النص','Where the text comes from')}</h3><p class="t">${t('النص من نسخة OpenITI الرقمية لطبعة دار الرشيد (١٤٠٦ هـ، تحقيق محمد عوامة)، والأرقام والصفحات منها. وقابلنا المراتب والطبقات والوفيات بطبعة ثانية (تحقيق مصطفى عطا) في أكثر التراجم، ونبهنا على الخلاف في موضعه. وما ظهر من أخطاء النسخ الرقمي في الأسماء والسنوات والرموز صُحح من نسخة أخرى أو من «تهذيب الكمال»، مع التنبيه عليه في ترجمته.','The text is the OpenITI digital copy of the Dar al-Rashid edition (1406 AH, ed. Muhammad ‘Awwama), and the numbers and pages are from it. Ranks, generations and death years were compared with a second edition (ed. Mustafa ‘Ata) for most entries; differences are noted on the entry. Copying slips found in names, years and book signs were corrected from another copy or from Tahdhib al-Kamal, and each entry says so.')} <a href="https://github.com/OpenITI/0875AH" target="_blank" rel="noopener" style="color:inherit">OpenITI</a></p>
+<h3>${t('سير أعلام النبلاء للذهبي','Al-Dhahabi’s Siyar A‘lam al-Nubala’')}</h3><p class="t">${t('أضيف كتاب الحافظ الذهبي (ت ٧٤٨ هـ) كاملًا، بإشراف شعيب الأرناؤوط، مؤسسة الرسالة، ١٤٠٥ هـ، من نسخة المكتبة الشاملة عبر OpenITI. قسّم الذهبي كتابه خمسًا وثلاثين طبقة إلى زمانه، وتقسيمه غير تقسيم ابن حجر، فإذا اختلفا قُدِّم قول ابن حجر وذُكر ترتيب الذهبي معه. وإذا اختلفت سنة الوفاة ذُكر قول الذهبي في مربعه، ولم تتغير السنة الأولى. ومن ليس في «التقريب» تجده في تبويب «سير أعلام النبلاء»، بلون واحد، لأن الذهبي لم يضع لهم مراتب. طابق التراجم برنامج، ولم يراجعها أهل العلم.','The whole book of al-Dhahabi (d. 748 AH) is included, ed. under Shu‘ayb al-Arna’ut, Mu’assasat al-Risalah, 1405 AH, from the al-Maktaba al-Shamela copy through OpenITI. He divides it into thirty-five classes down to his own time, a different count from Ibn Hajar’s. Where they differ Ibn Hajar’s generation is put first and al-Dhahabi’s order is shown beside it. Where a death year differs, al-Dhahabi’s is shown in his box and the first year stays. People who are not in the Taqrib are under the Siyar tab, in one colour, because al-Dhahabi sets no ranks. A program matched the entries; no scholar has reviewed them.')}</p>
 <h3>${t('تهذيب الكمال للمزي','Al-Mizzi’s Tahdhib al-Kamal')}</h3><p class="t">${t('في بطاقة كل راوٍ نصه من «تهذيب الكمال» للحافظ المزي (ت ٧٤٢ هـ)، بتحقيق بشار عواد معروف، من نسخة المكتبة الشاملة عبر OpenITI. وإذا اختلف المزي و«التقريب» والعجلي قُدِّم قول المزي، وذُكر قول الآخر معه. والمزي ينقل أقوال النقاد في الغالب ولا يحكم بنفسه، فلا يُجعل قول ناقد نقله حكمًا له، ويبقى اللون حينئذ حكم ابن حجر. قابل بينها برنامج، ولم يراجعها أهل العلم.','Each narrator’s card has the entry from Tahdhib al-Kamal by al-Mizzi (d. 742 AH), ed. Bashar ‘Awwad Ma‘ruf, from the al-Maktaba al-Shamela copy through OpenITI. Where al-Mizzi, the Taqrib and al-‘Ijli differ, al-Mizzi’s word is put first and the other is shown beside it. Al-Mizzi mostly relays what critics said without judging himself, so a critic he quotes is not taken as his own verdict; the colour then stays Ibn Hajar’s. A program compared the books and no scholar has reviewed it.')} <a href="https://shamela.ws/book/3722" target="_blank" rel="noopener" style="color:inherit">${t('الكتاب في الشاملة','The book at Shamela')}</a></p>
 <h3>${t('رجال الحديث','People of a hadith')}</h3><p class="t">${t('الصق حديثًا بإسناده فيظهر رجاله بأحكام ابن حجر. يستعين التطبيق بأسماء الشيوخ والتلاميذ في «تهذيب الكمال» للمزي (نسخة OpenITI الرقمية) ليميز بين من تشابهت أسماؤهم. النص الذي تلصقه لا يغادر جهازك.','Paste a hadith with its chain to see its people with Ibn Hajar’s judgements. To tell apart people with the same name, the app uses the lists of teachers and students in al-Mizzi’s Tahdhib al-Kamal (OpenITI digital copy). The text you paste does not leave your device.')}</p>
 <h3>${t('الشيوخ والتلاميذ وخط الحياة','Teachers, students and timelines')}</h3><p class="t">${t('الشيوخ والتلاميذ من قوائم المزي في «تهذيب الكمال». والأحداث منقولة بنصها، مع الجزء والصفحة، من «تهذيب الكمال» ومن «سير أعلام النبلاء» للذهبي (نسختا OpenITI الرقميتان). استخرجها برنامج، ولم يراجعها أهل العلم، وقد يفوته شيء أو يخطئ في اسم.','Teachers and students are from the lists in al-Mizzi’s Tahdhib al-Kamal. The events are quoted word for word, with volume and page, from that book and from al-Dhahabi’s Siyar A‘lam al-Nubala’ (OpenITI digital copies). A program collected them and no scholar has reviewed them, so it may miss something or mistake a name.')}</p>
@@ -493,11 +513,11 @@ const EX=[['إنما الأعمال بالنيات','Actions are by intentions',
 // the names, and who narrated from whom, are only fetched when the box is opened
 let kReady=null
 const kLoad=()=>kReady=kReady||fetch('links.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(k=>({...k,from:k.from.map(a=>{let v=0;return a.map(x=>v+=x)})})).catch(e=>{kReady=null;throw e})
-const hLoad=()=>hReady=hReady||Promise.all([textReady,kLoad(),window.Chain||new Promise((y,n)=>{const e=document.createElement('script');e.src='chain.js';e.onload=y;e.onerror=n;document.head.append(e)})]).then(([,k])=>{
- const from=k.from,deg=from.map(a=>a.length);from.forEach(a=>a.forEach(x=>deg[x]++))
+const hLoad=()=>hReady=hReady||Promise.all([textReady,kLoad(),fetch('siyar/names.json').then(r=>{if(!r.ok)throw 0;return r.json()}),window.Chain||new Promise((y,n)=>{const e=document.createElement('script');e.src='chain.js';e.onload=y;e.onerror=n;document.head.append(e)})]).then(([,k,sn])=>{
+ const from=k.from,late=n=>p=>{const z=p.only?n[p.si[0]]:0;return{t:p.rj?p.full.split('،')[0]:z?z[0]:p.t,x:p.rj?p.full.replace(/،/g,' '):z?z[1]:p.t,aka:z&&z[2]||'',g:0,y:p.y||p.sy||0,s:0,skip:!p.rj&&!z}},deg=from.map(a=>a.length);from.forEach(a=>a.forEach(x=>deg[x]++))
  const names=new Map;for(const r of REF)if(r[2]>=0&&r[1]<=32&&!/صواب|وهم|غلط|خطأ/.test(r[0])){const n=r[0].split(/ (?:هو|اسمه|صوابه|هي|عن|بضم|بفتح|بكسر|جماعة) /)[0];(names.get(r[2])||names.set(r[2],[]).get(r[2])).push(n)}
  Chain.load(P.slice(0,N).map((p,i)=>({t:p.t,x:TX[i],aka:p.aka,extra:k.names[i],refs:names.get(i),g:p.g,y:p.y,s:Math.log2(1+deg[i])/6+(p.s.includes('ع')?.35:0)})),
-  P.slice(N).map(p=>({t:p.rj?p.full.split('،')[0]:p.t,x:p.rj?p.full.replace(/،/g,' '):p.t,g:0,y:p.y,s:0,skip:!p.rj})))
+  P.slice(N).map(late(sn)))
  Chain.setKufa(byId.get('3613'),k.kufa);Chain.setShort(k.short);Chain.setLinks(from)}).catch(e=>{hReady=null;throw e})
 function hdShow(){if(!hdOn){hdOn=true;$('#hd').classList.add('on');hdDraw();if(!HT&&matchMedia('(hover:hover)').matches)$('#ha').focus();setTimeout(()=>hLoad().catch(()=>{}),350)}}
 function hdHide(){hdOn=false;$('#hd').classList.remove('on')}
@@ -513,13 +533,13 @@ function chains(){if(HC.fail)return`<p class="hm">${t('تعذر تحميل ال�
  return`<p class="hn">${t('اللون والعبارة حكم ابن حجر في كل راوٍ وحده، وليسا حكمًا على الحديث. اضغط الاسم لترى ترجمته.','The colour and title are Ibn Hajar’s judgement of each person alone. They do not grade the hadith. Press a name for the full entry.')}</p>
 <div id="hr">${HC.chains.map((c,a)=>`<div>${many?`<h3>${t('الإسناد '+(ORDF[a+1]?.replace(/ى$/,'ى').replace('الأولى','الأول').replace(/ة$/,'')||num(a+1)),'Chain '+(a+1))}</h3>`:''}<ol class="ch">${c.steps.map((s,k)=>`<li class="${s.people.some(p=>p.down)?'':'br'}">${s.people.map((p,j)=>(j?`<p class="wi">${t('ومعه في الموضع نفسه','Together with, in the same place')}</p>`:'')+person(p,a,k,j)).join('')}</li>`).join('')}</ol></div>`).join('')}</div>
 <p class="hn">${t('الخط المتصل: ذكر المزي في «تهذيب الكمال» أن هذا روى عن الذي بعده. والخط المنقط: لم أجد ذلك في النسخة الرقمية. مطابقة الأسماء آلية وقد تخطئ، فراجعها.','A solid line means al-Mizzi’s Tahdhib al-Kamal lists the first as narrating from the next. A dotted line means I did not find that in the digital copy. A computer matches the names and can be wrong, so check them.')}</p>`}
-const mini=i=>{const p=P[i];return[p.w?ar(p.w):t(RANK[p.r][0],RANK[p.r][1]),p.y?died(p):p.g?t('الطبقة '+GEN[p.g][0],GEN[p.g][1]+' generation'):''].filter(Boolean).join(' · ')}
+const own=p=>p.only?YCOL[0]:COL[p.r],mini=i=>{const p=P[i];return[p.only?t('من «سير أعلام النبلاء»','From the Siyar'):p.w?ar(p.w):t(RANK[p.r][0],RANK[p.r][1]),p.y?died(p):p.g?t('الطبقة '+GEN[p.g][0],GEN[p.g][1]+' generation'):''].filter(Boolean).join(' · ')}
 function person(m,a,k,j){const id=a+'.'+k+'.'+j
  if(m.p<0)return`<div class="nr"><i class="no"></i><div class="nb"><b>${ar(m.name)}</b><small>${m.vague?t('لم يُسمَّ في الإسناد','Not named in the chain'):t('لم أجده في كتب هذا التطبيق','Not found in this app’s books')}</small></div></div>`
  const p=P[m.p],nm=p.rj?p.full.split('،')[0].replace(/ *-[^-]*-/g,'').split(' بن ').slice(0,3).join(' بن ')+(p.k?'، '+p.k:''):p.t,vd=p.rj?p.w.split('،')[0]:p.w,pin=hFix[a]&&hFix[a][k+'.'+j]!=null,open=hOpen===id||(!m.sure&&!pin),o=[...new Set([...(m.alt||[]),...(m.rel?[]:Chain.others(m.name,m.p))])].filter(i=>i!==m.p).slice(0,m.sure||pin||hOpen===id?8:Math.max(1,m.alt.length))
- return`<div class="nr"><i style="background:${COL[p.r]}"></i><div><button class="nb" data-o="${m.p}"><b>${ar(nm)}</b><span class="ti${DARK.has(p.r)?' dk':''}" style="background:${COL[p.r]}">${vd?ar(vd):t(RANK[p.r][0],RANK[p.r][1])}</span>${p.td&&p.td[0]?`<span class="td" style="--c:${TCOL[p.td[0]]}">${t('مدلس، '+TAD[p.td[0]][0],'Tadlis, rank '+p.td[0])}</span>`:''}<small>${[p.r===1&&!p.w?'':L==='en'?RANK[p.r][1]:'',p.g?t('الطبقة '+GEN[p.g][0],GEN[p.g][1]+' generation'):'',died(p)&&t('ت ','d. ')+died(p),p.rj?t(`من شيوخ ${p.rj[0]===2?'البيهقي':'الحاكم'}، والحكم من كتاب المنصوري`,`A teacher of ${p.rj[0]===2?'al-Bayhaqi':'al-Hakim'}; the verdict is al-Mansuri’s`):''].filter(Boolean).join(' · ')}</small></button>
+ return`<div class="nr"><i style="background:${own(p)}"></i><div><button class="nb" data-o="${m.p}"><b>${ar(nm)}</b><span class="ti${DARK.has(p.r)?' dk':''}" style="background:${own(p)}">${p.only?t('من «سير أعلام النبلاء»','From the Siyar'):vd?ar(vd):t(RANK[p.r][0],RANK[p.r][1])}</span>${p.td&&p.td[0]?`<span class="td" style="--c:${TCOL[p.td[0]]}">${t('مدلس، '+TAD[p.td[0]][0],'Tadlis, rank '+p.td[0])}</span>`:''}<small>${[p.only||p.r===1&&!p.w?'':L==='en'?RANK[p.r][1]:'',p.g?t('الطبقة '+GEN[p.g][0],GEN[p.g][1]+' generation'):'',died(p)&&t('ت ','d. ')+died(p),p.rj?t(`من شيوخ ${p.rj[0]===2?'البيهقي':'الحاكم'}، والحكم من كتاب المنصوري`,`A teacher of ${p.rj[0]===2?'al-Bayhaqi':'al-Hakim'}; the verdict is al-Mansuri’s`):''].filter(Boolean).join(' · ')}</small></button>
 ${pin?`<p class="lk">${t('أنت اخترته','You chose this person')}</p>`:!m.sure?`<p class="lk">${t('الاسم في الإسناد يصلح لأكثر من واحد، وقد يكون:','The name in the chain fits more than one person. It could also be:')}</p>`:m.sure===1?`<p class="lk">${t('الأرجح أنه هو','Most likely this person')}</p>`:''}
-${open&&o.length?`<div class="al">${o.map(i=>`<button data-f="${id}.${i}"><i style="background:${COL[P[i].r]}"></i><span>${ar(P[i].t)}<br><small>${mini(i)}</small></span></button>`).join('')}</div>`:o.length?`<button class="chg" data-c="${id}">${t('ليس هو؟','Not this person?')}</button>`:''}</div></div>`}
+${open&&o.length?`<div class="al">${o.map(i=>`<button data-f="${id}.${i}"><i style="background:${own(P[i])}"></i><span>${ar(P[i].t)}<br><small>${mini(i)}</small></span></button>`).join('')}</div>`:o.length?`<button class="chg" data-c="${id}">${t('ليس هو؟','Not this person?')}</button>`:''}</div></div>`}
 let hRun=0
 function hdGo(){HT=$('#ha').value.trim();HC=null;hFix=[];hOpen='';if(!HT)return hdDraw();$('#ha').blur();hBusy=true;hdDraw();const me=++hRun
  hLoad().then(()=>{if(me!==hRun)return;HC=Chain.run(HT,n=>byId.get(''+n))},()=>{if(me===hRun)HC={fail:1,chains:[]}}).then(()=>{if(me!==hRun)return;hBusy=false;hdDraw();$('#hd').scrollTo({top:0})})}
@@ -678,6 +698,7 @@ function find(q){const w=norm(q).split(' ').filter(Boolean);if(!w.length)return[
  if(/^\d+$/.test(w[0])&&w.length===1){const i=byId.get(w[0]);return i===undefined?[]:[{i}]}
  const j=' '+w.join(' ');
  for(const p of P){let s=0;if(w.every(x=>p.x.includes(' '+x))){s=p.x.startsWith(j+' ')?60:p.x.startsWith(j)?50:p.x.includes(j+' ')?42:p.x.includes(j)?36:20+(w.length>1?0:-6)}
+  if(p.only&&p.k){const k=' '+norm(p.k)+' ';if(k.startsWith(j+' '))s=Math.max(s,70)}
   if(p.ax&&w.every(x=>p.ax.includes(' '+x)))s=p.ax.startsWith(j+' ')?75:Math.max(s,55)
   if(s)o.push({i:p.i,s:s+(p.m===63?4:p.m?2:0)+(p.r===1?2:0)-(p.ex?9:0)-p.x.length/200})}
  if(TX){ST=ST||TX.map(x=>' '+norm(x)+' ');const h=new Set(o.map(a=>a.i));for(let i=0;i<N;i++)if(!h.has(i)&&w.every(x=>ST[i].includes(' '+x)))o.push({i,s:10+(ST[i].includes(j+' ')?8:0)+(P[i].m===63?4:P[i].m?2:0)})
@@ -686,7 +707,7 @@ function find(q){const w=norm(q).split(' ').filter(Boolean);if(!w.length)return[
 function results(){const q=$('#q').value.trim();$('#s').classList.toggle('has',!!$('#q').value);const R=$('#res');if(!q){R.classList.remove('on');$('#q').ariaExpanded='false';return}
  hits=find(q);sel=0
  R.innerHTML=hits.length?hits.map((h,k)=>{if(h.r)return`<button role="option" data-h="${k}" aria-selected="${!k}"><i style="border:2px solid #b5aea2"></i><b>${ar(h.r[0])}</b><small>${t('إحالة في الكتاب','A cross-reference in the book')}</small></button>`
-  const p=P[h.i];return`<button role="option" data-h="${k}" aria-selected="${!k}"><i style="background:${p.ex&&p.td?TCOL[p.td[0]]:p.ex&&p.sc?MCOL[p.sc[0][0]]:COL[p.r]}"></i><b>${ar(p.t)}</b><small>${[p.aka?ar(p.aka):'',p.rj?t(RIJ[p.rj[0]][0],RIJ[p.rj[0]][1]):p.k&&!p.t.startsWith(p.k)?ar(p.k):'',p.w?ar(p.w):'',p.ex&&!p.rj?t('ليس في التقريب','Not in the Taqrib'):'',p.y?died(p):p.g?t('الطبقة '+GEN[p.g][0],GEN[p.g][1]+' generation'):''].filter(Boolean).join(' · ')}</small></button>`}).join(''):`<p>${/[a-z]/i.test(q)?t('اكتب الاسم بالعربية.','Type the name in Arabic, for example مالك بن أنس.'):t('لا نتيجة. جرّب جزءًا من الاسم.','No match. Try part of the name.')}</p>`
+  const p=P[h.i];return`<button role="option" data-h="${k}" aria-selected="${!k}"><i style="background:${p.ex&&p.td?TCOL[p.td[0]]:p.ex&&p.sc?MCOL[p.sc[0][0]]:own(p)}"></i><b>${ar(p.t)}</b><small>${[p.aka?ar(p.aka):'',p.rj?t(RIJ[p.rj[0]][0],RIJ[p.rj[0]][1]):p.k&&!p.t.startsWith(p.k)?ar(p.k):'',p.w?ar(p.w):'',p.ex&&!p.rj?t('ليس في التقريب','Not in the Taqrib'):'',p.y?died(p):p.g?t('الطبقة '+GEN[p.g][0],GEN[p.g][1]+' generation'):''].filter(Boolean).join(' · ')}</small></button>`}).join(''):`<p>${/[a-z]/i.test(q)?t('اكتب الاسم بالعربية.','Type the name in Arabic, for example مالك بن أنس.'):t('لا نتيجة. جرّب جزءًا من الاسم.','No match. Try part of the name.')}</p>`
  R.scrollTop=0;R.classList.add('on');$('#q').ariaExpanded='true'}
 let tm;$('#q').oninput=()=>{clearTimeout(tm);tm=setTimeout(results,90)}
 $('#q').onfocus=()=>{if($('#q').value)results()}

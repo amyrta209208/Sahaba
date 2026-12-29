@@ -235,8 +235,8 @@ function cut(st){const known=x=>x.people.filter(p=>p.p>=0),k=st.findIndex((x,i)=
  return st}
 // A chain in al-Hakim or al-Bayhaqi begins with men later than the Taqrib. From the top down, as long as the men are late:
 // a name the Taqrib cannot carry, or carries without any link, is looked for among those teachers, if the years allow it.
-function late(name){IDX=LATE;try{const q=toNames(clean(name).split(' '));if(!q.line.length&&!(q.kunya&&q.rest.length))return[]
-  return match(name).filter(([i])=>i>=NT&&!against(q,PP[i])&&(PP[i].known.includes(clean(name))||!strange(name,i)))}finally{IDX=TAQ}}
+function late(name){IDX=LATE;try{const q=toNames(clean(name).split(' '));if(!q.line.length&&!(q.kunya&&q.rest.length)){const k=clean(name);return k.includes(' ')?[]:(LATE.get(k)||[]).filter(i=>PP[i].known[0]===k).map(i=>[i,1])}
+  return match(name).filter(([i])=>i>=NT&&(!q.line.length||!q.first||q.first===PP[i].first)&&!against(q,PP[i])&&(PP[i].known.includes(clean(name))||!strange(name,i)))}finally{IDX=TAQ}}
 function whole(c,s,user={}){let fix={...user},st
  // whoever is ruled out is no evidence for his neighbours either: solve again without him
  const settle=()=>{for(let n=0;n<6;n++){st=solve(c,s,fix);let out=false;st.forEach((x,k)=>x.people.forEach((p,j)=>{if(p.odd&&fix[k+'.'+j]==null){fix[k+'.'+j]=-1;out=true}}));if(!out)break}};settle()
@@ -244,11 +244,14 @@ function whole(c,s,user={}){let fix={...user},st
  const pick={}
  for(let k=0;k<Math.min(3,c.length,st.length);k++){let any=false
   c[k].names.forEach((n,j)=>{const id=k+'.'+j,m=st[k].people[j];if(!m||m.rel||m.vague)return;if(user[id]!=null){any=any||user[id]>=NT;return}
-   if(m.p>=0&&(m.down||m.sure===2))return
-   const r=late(n),q=toNames(clean(n).split(' '));if(!r.length||m.p>=0&&!(q.kunya&&q.rest.some(isAl)||q.kunya&&q.first&&q.line.length||q.line.length>1||q.line.length&&q.rest.some(isAl)))return
+   const q=toNames(clean(n).split(' ')),nis=q.first&&q.line.length?q.rest.filter(isAl):[]
+   // «إسحاق بن إبراهيم الدبري»: the Taqrib's man lacks this nisba and a later man carries it
+   const has1=i=>nis.length&&nis.every(x=>PP[i].set.has(x)),told=m.p>=0&&!m.sure&&nis.length&&!has1(m.p)
+   if(m.p>=0&&!told&&(m.down||m.sure===2))return
+   let r=late(n);if(told)r=r.filter(([i])=>has1(i));if(!r.length||m.p>=0&&!(q.kunya&&q.rest.some(isAl)||q.kunya&&q.first&&q.line.length||q.line.length>1||q.line.length&&q.rest.some(isAl)))return
    // the next man found must have lived near his time; without one, only a name the Taqrib cannot carry is looked up
    let d=k+1;while(d<st.length&&!st[d].people.some(p=>p.p>=0))d++
-   const nx=(st[d]?.people||[]).filter(p=>p.p>=0),far=([i])=>{const y=PP[i].y||350;return nx.length?nx.every(p=>PP[p.p].y?y-PP[p.p].y>125+50*(d-k-1):PP[p.p].g&&PP[p.p].g<11-d+k):m.p>=0}
+   const nx=(st[d]?.people||[]).filter(p=>p.p>=0),far=([i])=>{const y=PP[i].y||350;return nx.length?nx.every(p=>PP[p.p].y?y-PP[p.p].y>125+50*(d-k-1)||y-PP[p.p].y<-12:PP[p.p].g&&PP[p.p].g<11-d+k):m.p>=0}
    const o=r.filter(x=>!far(x));if(!o.length)return
    const top=o[0][1],near=o.filter(x=>top-x[1]<.2);pick[id]={name:n,p:near[0][0],sure:near.length>1?0:2,alt:near.slice(1,7).map(x=>x[0]),up:null,down:null,late:1};fix[id]=near[0][0];any=true})
   if(!any)break;settle()}
