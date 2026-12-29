@@ -39,6 +39,12 @@ al-Naqi by Nayif al-Mansuri (Dar al-'Asimah, 1432 AH). The last two are in copyr
 names, death years, short verdicts and page references are kept, with a link to each entry at
 al-Maktaba al-Shamela. A script matched the names; no scholar has reviewed it.
 
+`mizzi/` in the Taqrib app holds the entries of al-Mizzi's Tahdhib al-Kamal (ed. Bashar 'Awwad
+Ma'ruf, OpenITI copy of al-Maktaba al-Shamela book 3722), 25 people to a file, fetched when a
+reader opens one. Where al-Mizzi, the Taqrib and al-'Ijli differ, al-Mizzi's own word is put
+first; `mzd` in `people.json` keeps what the Taqrib has. Critics he only quotes are not counted
+as his verdict. A script matched the books; no scholar has reviewed it.
+
 In `public/apps/madaris/`, `fiqh.json` holds the cities, their teachers and students, the
 steps of each madhhab and the quotes. The quotes are word for word, with the page, from
 OpenITI copies of al-Shirazi's Tabaqat al-Fuqaha, Ibn al-Qayyim's I'lam al-Muwaqqi'in,
