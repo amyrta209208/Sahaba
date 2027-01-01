@@ -16,6 +16,25 @@ def names(app):
     return f'<span lang="ar" dir="rtl">{app["ar"]}</span><span lang="en" dir="ltr">{app["en"]}</span>'
 
 
+def both(ar, en):
+    return names({'ar': ar, 'en': en})
+
+
+NOTE = f'''<footer>
+<p>{both('ليس كل ما هنا مدقَّقًا. إن وجدت خطأً فأبلغنا به.', 'Not everything is fact checked. If you find a mistake, please report it.')}</p>
+<button type="button" id="report">{both('أبلغ عن خطأ', 'Report a mistake')}</button>
+</footer>
+<dialog aria-labelledby="rt">
+<form method="dialog">
+<h2 id="rt">{both('أبلغ عن خطأ', 'Report a mistake')}</h2>
+<label for="mistake">{both('ما الخطأ، وما الصواب؟ اذكر المصدر إن عرفته.', 'What is wrong, and what is right? Add the source if you know it.')}</label>
+<textarea id="mistake" dir="auto" rows="5" minlength="3" maxlength="2000" required></textarea>
+<p role="status"></p>
+<div><button type="submit" class="send">{both('أرسل', 'Send')}</button><button type="button" class="close">{both('إغلاق', 'Close')}</button></div>
+</form>
+</dialog>'''
+
+
 def item(app, current):
     inside = f'<svg viewBox="0 0 24 24" aria-hidden="true">{app["icon"]}</svg><b>{names(app)}</b>'
     if not app['ready']:
@@ -47,6 +66,7 @@ for app in APPS:
 </head><body>
 <nav>{''.join(item(a, app) for a in APPS)}</nav>
 <iframe title="{title}" data-src="{source}"></iframe>
+{NOTE}
 <script src="/shell.js"></script>
 </body></html>
 '''

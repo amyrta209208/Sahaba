@@ -2,9 +2,25 @@
 @view-transition{navigation:auto}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;overflow:hidden;background:#fbf7ee;color:#26211a}
-body{display:flex;height:100dvh;direction:ltr}
-nav{flex:none;width:92px;display:flex;flex-direction:column;gap:6px;padding:14px 8px;background:#f3ebda;border-right:1px solid #e6dcc8;overflow-y:auto}
-iframe{flex:1;min-width:0;min-height:0;border:0;display:block}
+body{display:grid;grid-template:minmax(0,1fr) auto/92px minmax(0,1fr);height:100dvh;direction:ltr}
+nav{grid-row:1/3;display:flex;flex-direction:column;gap:6px;padding:14px 8px;background:#f3ebda;border-right:1px solid #e6dcc8;overflow-y:auto}
+iframe{width:100%;height:100%;border:0;display:block}
+button,textarea{font:inherit;color:inherit}
+button{border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,textarea:focus-visible{outline:2px solid #26211a;outline-offset:2px}
+footer{display:flex;align-items:center;justify-content:center;gap:6px 14px;padding:6px 14px calc(6px + env(safe-area-inset-bottom,0px));background:#f3ebda;border-top:1px solid #e6dcc8;color:#5f5748;font:13.5px/1.45 "IBM Plex Sans Arabic",system-ui,sans-serif}
+footer p{margin:0}
+#report{flex:none;min-height:34px;padding:0 15px;border-radius:17px;background:#fffdf8;color:#26211a;font-weight:500;box-shadow:0 1px 2px #5a431f2e}
+dialog{width:min(460px,calc(100vw - 28px));border:0;border-radius:24px;padding:22px;background:#fffdf8;color:#26211a;box-shadow:0 24px 70px #5a431f59;font:16px/1.6 "IBM Plex Sans Arabic",system-ui,sans-serif}
+dialog::backdrop{background:#26211a66}
+dialog h2{margin:0 0 6px;font:600 20px/1.3 Alexandria,"IBM Plex Sans Arabic",sans-serif}
+dialog label{display:block;margin-bottom:10px;color:#5f5748;font-size:15px}
+dialog textarea{display:block;width:100%;padding:11px 14px;border:1px solid #d8cbb0;border-radius:14px;background:#fff;resize:vertical}
+dialog p{margin:10px 0;min-height:1.6em;font-size:15px}
+dialog p.bad{color:#a3262a}dialog p.good{color:#0f5a4c}
+dialog div{display:flex;gap:8px}
+dialog button{min-height:44px;padding:0 22px;border-radius:22px;background:#f3ebda;font-weight:500}
+.send{background:#26211a;color:#fff8ea}.send:disabled{opacity:.5;cursor:default}
 .app{display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 4px;border-radius:16px;color:#5f5748;text-align:center;text-decoration:none;font:500 12.5px/1.35 "IBM Plex Sans Arabic",system-ui,sans-serif;transition:background .2s,color .2s,transform .2s;-webkit-tap-highlight-color:transparent}
 .app b{font-weight:inherit}
 .app svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
@@ -14,12 +30,14 @@ a.app:active{transform:scale(.96)}
 a.app:focus-visible{outline:2px solid #26211a;outline-offset:2px}
 @media(hover:hover){a.app:not([aria-current]):hover{background:#e9dec7;color:#26211a}}
 .soon svg,.soon b{opacity:.75}
-html[lang=ar] nav [lang=en],html[lang=en] nav [lang=ar]{display:none}
+html[lang=ar] span[lang=en],html[lang=en] span[lang=ar]{display:none}
+html[lang=ar] :is(footer,dialog){direction:rtl}
 @media(max-width:700px){
-body{flex-direction:column}
-nav{width:auto;height:52px;flex-direction:row;padding:6px 8px;border-right:0;border-bottom:1px solid #e6dcc8;overflow:auto hidden;scrollbar-width:none}
+body{grid-template:52px minmax(0,1fr) auto/minmax(0,1fr)}
+nav{grid-row:auto;flex-direction:row;padding:6px 8px;border-right:0;border-bottom:1px solid #e6dcc8;overflow:auto hidden;scrollbar-width:none}
 html[lang=ar] nav{direction:rtl}
 .app{flex:none;flex-direction:row;gap:7px;padding:0 13px;border-radius:20px;font-size:14px;white-space:nowrap}
 .app svg{width:20px;height:20px}
+footer{justify-content:space-between;padding-inline:12px;font-size:12.5px}
 }
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}.app{transition:none}}
