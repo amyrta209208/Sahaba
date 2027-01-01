@@ -17,6 +17,16 @@
 <iframe title="المدارس" data-src="/apps/madaris/"></iframe>
 <footer>
 <p><span lang="ar" dir="rtl">ليس كل ما هنا مدقَّقًا. إن وجدت خطأً فأبلغنا به.</span><span lang="en" dir="ltr">Not everything is fact checked. If you find a mistake, please report it.</span></p>
+<button type="button" id="report"><span lang="ar" dir="rtl">أبلغ عن خطأ</span><span lang="en" dir="ltr">Report a mistake</span></button>
 </footer>
+<dialog aria-labelledby="rt">
+<form method="dialog">
+<h2 id="rt"><span lang="ar" dir="rtl">أبلغ عن خطأ</span><span lang="en" dir="ltr">Report a mistake</span></h2>
+<label for="mistake"><span lang="ar" dir="rtl">ما الخطأ، وما الصواب؟ اذكر المصدر إن عرفته.</span><span lang="en" dir="ltr">What is wrong, and what is right? Add the source if you know it.</span></label>
+<textarea id="mistake" dir="auto" rows="5" minlength="3" maxlength="2000" required></textarea>
+<p role="status"></p>
+<div><button type="submit" class="send"><span lang="ar" dir="rtl">أرسل</span><span lang="en" dir="ltr">Send</span></button><button type="button" class="close"><span lang="ar" dir="rtl">إغلاق</span><span lang="en" dir="ltr">Close</span></button></div>
+</form>
+</dialog>
 <script src="/shell.js"></script>
 </body></html>

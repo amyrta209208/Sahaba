@@ -22,7 +22,17 @@ def both(ar, en):
 
 NOTE = f'''<footer>
 <p>{both('ليس كل ما هنا مدقَّقًا. إن وجدت خطأً فأبلغنا به.', 'Not everything is fact checked. If you find a mistake, please report it.')}</p>
-</footer>'''
+<button type="button" id="report">{both('أبلغ عن خطأ', 'Report a mistake')}</button>
+</footer>
+<dialog aria-labelledby="rt">
+<form method="dialog">
+<h2 id="rt">{both('أبلغ عن خطأ', 'Report a mistake')}</h2>
+<label for="mistake">{both('ما الخطأ، وما الصواب؟ اذكر المصدر إن عرفته.', 'What is wrong, and what is right? Add the source if you know it.')}</label>
+<textarea id="mistake" dir="auto" rows="5" minlength="3" maxlength="2000" required></textarea>
+<p role="status"></p>
+<div><button type="submit" class="send">{both('أرسل', 'Send')}</button><button type="button" class="close">{both('إغلاق', 'Close')}</button></div>
+</form>
+</dialog>'''
 
 
 def item(app, current):
