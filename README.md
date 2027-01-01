@@ -2,17 +2,15 @@
 
 A website of interactive apps about the Companions and the narrators, in Arabic
 with an English option. It is the `public/` folder: plain files, with no build
-step. Vercel serves it as set in `vercel.json`.
+step, database or keys. Vercel serves it as set in `vercel.json`.
 
 - `public/apps/<id>/` holds each app's own files. `quraysh` is the map of the
   clans of Quraysh and Madinah. `taqrib` is Ibn Hajar's Taqrib al-Tahdhib.
   `madaris` is the map of the cities of fiqh and the four madhahib.
 - `apps.json` lists the apps in the sidebar. After changing it, run
   `python3 tools/pages.py`, which writes the public page of each app.
-- `public/shell.css` and `public/shell.js` are the sidebar, and the note at the bottom
-  with its "Report a mistake" form. Reports go to the `mistake_reports` table of the
-  Supabase project "sahaba". The key in `shell.js` is public: it can add a report, not
-  read any. `supabase/mistake_reports.sql` is how the table was made.
+- `public/shell.css` and `public/shell.js` are the sidebar. The note at the bottom of
+  each page is in `tools/pages.py`.
 
 To bring in a new version of the clans map, run this and commit the result:
 
